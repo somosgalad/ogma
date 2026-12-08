@@ -15,6 +15,8 @@ const linkAula = (a: (typeof aulas)[number]) => `/celtas/${slugAula(a.id)}`;
     <svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="4" width="2" height="10"/><rect x="7" y="1" width="2" height="13"/><rect x="13" y="6" width="2" height="8"/><rect x="19" y="3" width="2" height="11"/></svg>
     <span>Som</span>
   </button>
+  {/* A cena gira sozinha; quem se incomoda com movimento pode parar (WCAG 2.2.2) */}
+  <button slot="topo" class="pausa" id="pausa" type="button" aria-pressed="false">Pausar animação</button>
 
   <div slot="fora" class="abre" id="abre" aria-hidden="true">
     <svg viewBox="0 0 560 90"><line class="haste" x1="0" y1="45" x2="560" y2="45"/><g id="tracos"></g></svg>
@@ -36,7 +38,7 @@ const linkAula = (a: (typeof aulas)[number]) => `/celtas/${slugAula(a.id)}`;
       <h2 data-embaralha>O que não se escrevia</h2>
       <p>Segundo César, os druidas decoravam versos por anos e
         <button class="abre-cita" aria-expanded="false" aria-controls="t-cesar">não achavam lícito pôr a doutrina por escrito.</button></p>
-      <div class="trecho-home" id="t-cesar"><div><blockquote>
+      <div class="trecho-home" id="t-cesar" inert><div><blockquote>
         <p class="la" lang="la">Magnum ibi numerum versuum ediscere dicuntur. Itaque annos nonnulli vicenos in disciplina permanent. Neque fas esse existimant ea litteris mandare…</p>
         <p>Diz-se que ali aprendem de cor um grande número de versos; por isso alguns permanecem vinte anos na instrução. Não consideram lícito pô-los por escrito…</p>
         <p class="ia">César, <a href="/biblioteca/cesar-guerra-galica#vi-14">Guerra da Gália VI.14</a>. Tradução feita com IA, ainda sem revisão humana.</p>

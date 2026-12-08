@@ -83,7 +83,9 @@ secoes.forEach((s) => vistos.observe(s));
 
 document.querySelectorAll(".abre-cita").forEach((b) => b.addEventListener("click", () => {
   const alvo = document.getElementById(b.getAttribute("aria-controls"));
-  b.setAttribute("aria-expanded", alvo.classList.toggle("aberto"));
+  const abriu = alvo.classList.toggle("aberto");
+  b.setAttribute("aria-expanded", abriu);
+  alvo.inert = !abriu; // fechado, o link de dentro não recebe Tab nem é lido
 }));
 
 /* ================= Som (só se a pessoa ligar) ================= */
@@ -556,10 +558,20 @@ let seg = segAtual(), segAntes = seg, vel = 0, ultimoAssentado = -1;
 const lerp = (a, b, t) => a + (b - a) * t;
 const suave = (x) => x * x * (3 - 2 * x);
 const relogio = new THREE.Clock();
+let tempoCena = 0, pausado = false;
+const botaoPausa = document.getElementById("pausa");
+botaoPausa.addEventListener("click", () => {
+  pausado = !pausado;
+  botaoPausa.setAttribute("aria-pressed", pausado);
+  botaoPausa.textContent = pausado ? "Retomar animação" : "Pausar animação";
+});
 
 function quadroDaCena(agoraMs) {
   if (lenis) lenis.raf(agoraMs);
-  const dt = Math.max(1e-3, Math.min(relogio.getDelta(), 0.05)), tempo = relogio.elapsedTime;
+  const dt = Math.max(1e-3, Math.min(relogio.getDelta(), 0.05));
+  // O tempo da cena só anda sem pausa: pausado, o giro, o fluxo e a poeira param onde estão.
+  if (!pausado) tempoCena += dt;
+  const tempo = tempoCena;
   seg = lerp(seg, segAtual(), 1 - Math.pow(lenis ? 0.0005 : 0.002, dt));
   vel = lerp(vel, reduzir ? 0 : Math.min(1, Math.abs(seg - segAntes) / dt * 0.6), 0.12); segAntes = seg;
 
@@ -643,6 +655,9 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("cli
   const alvoId = a.getAttribute("href"); const alvoEl = document.querySelector(alvoId);
   if (!alvoEl) return; e.preventDefault();
   if (lenis) lenis.scrollTo(alvoEl, { duration: 2.2, easing: (x) => 1 - Math.pow(1 - x, 4) }); else alvoEl.scrollIntoView();
+  // O foco vai junto com a rolagem: assim "Pular para o conteúdo" leva o Tab para dentro da página.
+  if (!alvoEl.hasAttribute("tabindex") && !alvoEl.matches("a, button, input")) alvoEl.setAttribute("tabindex", "-1");
+  alvoEl.focus({ preventScroll: true });
 }));
 
 // Clique de som quando o mouse passa por um link (só com som ligado)
