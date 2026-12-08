@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { marked } from "marked";
 import { parse } from "yaml";
-import { extrairCitacoes } from "../../scripts/travas/citacoes.ts";
+import { type Citacao, extrairCitacoes } from "../../scripts/travas/citacoes.ts";
 import { fichamentoDa, lerFichamento } from "../../scripts/travas/fichamentos.ts";
 
 const RAIZ = "./cerebro";
@@ -108,19 +108,36 @@ export interface CitacaoNumerada {
 // Troca cada [[fonte:id, local]] da aula por um número clicável. A mesma fonte no mesmo local ganha
 // o mesmo número em toda a aula. Sem JavaScript o número é um link comum para o trecho na biblioteca;
 // com JavaScript ele abre o painel ao lado (src/scripts/citacoes.ts).
+// O texto do cérebro não pode trazer a marca interna (CITA7FIM) escrita à mão, nem citação malformada.
+function semMarcaManual(texto: string): void {
+  if (/CITA\d+FIM/.test(texto)) throw new Error(`texto com a marca interna CITA…FIM: ${texto.slice(0, 80)}`);
+}
+function marcarCitacao(bruto: string): Citacao {
+  const [c] = extrairCitacoes(bruto);
+  if (!c) throw new Error(`citação malformada: ${bruto}`);
+  return c;
+}
+
+// Citação dentro de link, título ou imagem quebraria o HTML: o build para e diz onde (achado do Ares).
+function semMarcaEmTag(html: string, texto: string): string {
+  if (/<[^>]*CITA\d+FIM/.test(html)) throw new Error(`citação dentro de link, título ou imagem: ${texto.slice(0, 80)}`);
+  return html;
+}
+
 export function aulaEmHtml(markdown: string): { html: string; citacoes: CitacaoNumerada[] } {
+  semMarcaManual(markdown);
   const numeros = new Map<string, CitacaoNumerada>();
   // 1º passo: cada citação vira uma marca neutra (CITA7FIM), que o Markdown não mexe. O espaço antes dela sai,
   // para o número ficar colado na palavra, como nota de rodapé.
   const marcado = markdown.replace(/[ \t]*\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
-    const [{ fonte, local }] = extrairCitacoes(bruto);
+    const { fonte, local } = marcarCitacao(bruto);
     const chave = `${fonte}|${local ?? ""}`;
     if (!numeros.has(chave)) numeros.set(chave, { n: numeros.size + 1, fonte, local });
     return `CITA${(numeros.get(chave) as CitacaoNumerada).n}FIM`;
   });
   // 2º passo: o Markdown vira HTML (com o HTML cru já desarmado) e só então as marcas viram os links.
   const porNumero = new Map([...numeros.values()].map((c) => [c.n, c]));
-  const html = marked.parse(marcado, { async: false }).replace(/CITA(\d+)FIM/g, (_, n) => {
+  const html = semMarcaEmTag(marked.parse(marcado, { async: false }), markdown).replace(/CITA(\d+)FIM/g, (_, n) => {
     const { fonte, local } = porNumero.get(Number(n)) as CitacaoNumerada;
     const href = `/biblioteca/${fonte}${local ? `#${ancora(local)}` : ""}`;
     const chave = `${fonte}|${local ?? ""}`;
@@ -132,9 +149,10 @@ export function aulaEmHtml(markdown: string): { html: string; citacoes: CitacaoN
 // Definição do glossário: a citação aparece por extenso entre parênteses, "(Autor, local)", com link para o
 // trecho na biblioteca. Num verbete curto, isso se lê melhor que um número de nota.
 export function definicaoEmHtml(texto: string, autoresDe: (fonte: string) => string): string {
+  semMarcaManual(texto);
   const citacoes: { fonte: string; local: string | null }[] = [];
   const marcado = texto.replace(/[ \t]*\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
-    citacoes.push(extrairCitacoes(bruto)[0]);
+    citacoes.push(marcarCitacao(bruto));
     return `CITA${citacoes.length - 1}FIM`;
   });
   const link = (i: string) => {
@@ -144,7 +162,7 @@ export function definicaoEmHtml(texto: string, autoresDe: (fonte: string) => str
     return `<a class="cita-curta" href="${escapar(href)}">${escapar(rotulo)}</a>`;
   };
   // Citações vizinhas dividem um só parêntese: "(Estrabão, IV.4.5; Diodoro, V.29.4-5)".
-  return marked.parseInline(marcado, { async: false }).replace(/(?:CITA\d+FIM\s*)+/g, (grupo) => {
+  return semMarcaEmTag(marked.parseInline(marcado, { async: false }), texto).replace(/(?:CITA\d+FIM\s*)+/g, (grupo) => {
     const links = [...grupo.matchAll(/CITA(\d+)FIM/g)].map((m) => link(m[1]));
     return ` (${links.join("; ")})${/\s$/.test(grupo) ? " " : ""}`;
   });

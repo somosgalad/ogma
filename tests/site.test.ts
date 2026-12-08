@@ -82,3 +82,9 @@ test("citações vizinhas do glossário dividem um parêntese; autor curto", () 
   assert.equal(autorCurto(["Caio Plínio Segundo (Plínio, o Velho)"]), "Caio Plínio Segundo");
   assert.equal(autorCurto(["John O'Donovan (tradutor)", "Whitley Stokes (editor)"]), "John O'Donovan e outros");
 });
+
+test("citação dentro de link ou citação malformada param o build com mensagem clara", () => {
+  assert.throws(() => definicaoEmHtml('[c](https://a.b "[[fonte:x, 1]]")', () => "X"), /dentro de link/);
+  assert.throws(() => aulaEmHtml("Texto [[fonte: ]]."), /malformada/);
+  assert.throws(() => aulaEmHtml("Texto CITA9FIM."), /marca interna/);
+});

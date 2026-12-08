@@ -58,7 +58,7 @@ const imagens = defineCollection({
     reconstrucao_moderna: z.boolean(),
     arquivo: z.string().optional(),
     // Link direto do arquivo de imagem no acervo (quando o acervo permite exibir de lá).
-    imagem_url: https.optional(),
+    imagem_url: https.refine((u) => !u.includes("utm_"), "tire os parâmetros utm_ do endereço").optional(),
     // Onde a licença foi conferida (página do item que diz a licença).
     licenca_conferida_em: https.optional(),
     material: z.string().optional(),
