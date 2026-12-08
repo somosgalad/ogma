@@ -24,6 +24,11 @@ const fontes = defineCollection({
     doi: z.string().optional(),
     link: z.string().optional(),
     onde_comprar: z.string().optional(),
+    // Edição e tradutor usados: tradução também tem direito autoral, então ficam registrados.
+    edicao: z.string().optional(),
+    tradutor: z.string().optional(),
+    // O que a fonte traz, em poucas linhas (vira a "ficha do livro" no site).
+    resumo: z.string().optional(),
     // Decide se a obra pode entrar inteira (domínio público, licença aberta) ou só como ficha.
     direito_autoral: z.enum(["dominio-publico", "licenca-aberta", "protegido"]),
     // Uma divulgação nunca sustenta sozinha uma afirmação forte (ver docs/metodo-de-pesquisa.md).
@@ -46,6 +51,14 @@ const imagens = defineCollection({
     // Reconstrução moderna ou imagem de IA nunca passa por peça antiga.
     reconstrucao_moderna: z.boolean(),
     arquivo: z.string().optional(),
+    // Link direto do arquivo de imagem no acervo (quando o acervo permite exibir de lá).
+    imagem_url: z.string().optional(),
+    // Onde a licença foi conferida (página do item que diz a licença).
+    licenca_conferida_em: z.string().optional(),
+    material: z.string().optional(),
+    // Para quem desenha: técnica e traços de estilo, sempre com fonte.
+    notas_de_estilo: z.string().optional(),
+    fontes: z.array(z.string()).optional(),
   }),
 });
 
