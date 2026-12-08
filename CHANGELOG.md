@@ -3,6 +3,8 @@
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Cada fase fechada vira uma versão.
 
 ## [Não lançado]
+### Conteúdo
+- *Immram Brain* completo: §§ 31 a 66 (viagem, canto de Manannán e volta de Bran), inglês de Meyer conferido contra as páginas 16-34 digitalizadas e português feito com IA, ainda sem revisão humana.
 
 ## [0.4.0] — 08/12/2026 · Fases 1 a 4
 ### Cérebro dos celtas (fase 1)
