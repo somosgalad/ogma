@@ -1,0 +1,14 @@
+# Fonte antiga (romana) sobre os celtas, registrada para o glossário (issue #17).
+id: suetonio-claudio
+tipo: livro
+titulo: "De Vita Caesarum: Divus Claudius (Vida de Cláudio)"
+autores: ["Caio Suetônio Tranquilo"]
+ano: "c. 121 d.C."
+idioma: la
+link: "https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Suetonius/12Caesars/Claudius*.html"
+edicao: "Original latino e tradução inglesa: Suetonius, Lives of the Caesars, ed. e trad. J. C. Rolfe, Loeb Classical Library, Londres, Heinemann, e Nova York, Macmillan, 1914 (via LacusCurtius, de Bill Thayer, que marca o texto como domínio público; a página latina dá a data MCMXIII). Tradução inglesa: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Claudius*.html"
+tradutor: "J. C. Rolfe (inglês, 1914); a tradução para o português é nossa, feita com IA a partir do latim."
+resumo: "Biografia do imperador Cláudio (41-54 d.C.), escrita por Suetônio cerca de setenta anos depois. No capítulo 25, entre as medidas de Cláudio sobre religião, aparece a abolição da religião dos druidas na Gália."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08
