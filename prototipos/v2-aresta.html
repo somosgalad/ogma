@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ogma · A Aresta (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Conceito: o site é uma pedra de ogam em pé. A aresta da pedra é a linha-tronco;
+   os traços gravados nela são o menu e se leem de baixo para cima, como nas pedras reais.
+   A fonte de cada frase aparece GRAVADA na face da pedra. */
+:root {
+  --ceu: #D3D9D2;        /* céu encoberto do campo irlandês */
+  --pedra: #737B75;      /* arenito acinzentado */
+  --pedra-sombra: #4B524D;
+  --entalhe: #2A2F2B;    /* fundo do sulco */
+  --luz: #E9ECE6;        /* borda do sulco que pega luz */
+  --liquen: #CDB335;     /* líquen amarelo: a única cor de ação */
+  --texto: #1C201D;
+  --texto-2: #464C47;
+  --pedra-w: min(38vw, 34rem);
+  --aresta: calc(var(--pedra-w) - 2px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ceu); color: var(--texto); font: 400 1.0625rem/1.62 "Atkinson Hyperlegible Next", system-ui, sans-serif; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--liquen); outline-offset: 3px; }
+
+/* ---------- A pedra ---------- */
+.pedra {
+  position: fixed; inset: 0 0 0 auto; width: var(--pedra-w); z-index: 2;
+  /* Pedra real: Dunloe, condado de Kerry (foto HKath74, CC0). A aresta gravada fica à esquerda da pedra,
+     então a pedra vai para a direita da tela, com a aresta virada para o texto. Não espelhar: é inscrição real. */
+  background: #5d5850 url("https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Detail_of_ogham_in_Dunloe_Ogham_site.jpg/1280px-Detail_of_ogham_in_Dunloe_Ogham_site.jpg") 30% 40% / cover no-repeat;
+}
+.pedra::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ceu) 0, transparent 9%); }
+
+
+/* Menu: grupos de traços com o nome ao lado, lidos de baixo para cima */
+.menu { position: fixed; right: calc(var(--pedra-w) + 1.6rem); bottom: 7vh; z-index: 4; align-items: flex-end; display: flex; flex-direction: column-reverse; gap: 1.1rem; list-style: none; padding: 0; }
+.menu a { display: flex; flex-direction: row-reverse; align-items: center; gap: .7rem; text-decoration: none; font: 500 1rem/1 "Big Shoulders Display"; letter-spacing: .02em; color: var(--texto-2); }
+.menu a i { display: block; height: 3px; background: var(--entalhe); border-radius: 2px; transition: width .25s; }
+.menu a:hover, .menu a[aria-current] { color: var(--texto); }
+.menu a:hover i, .menu a[aria-current] i { background: var(--liquen); }
+
+/* A face da pedra: onde a fonte aparece gravada */
+.face { position: fixed; z-index: 3; right: 0; width: var(--pedra-w); top: 0; bottom: 0; padding: 18vh 2.4rem 2rem 3.4rem; color: #EEF0EA; background: linear-gradient(90deg, rgb(28 32 29 / .2), rgb(28 32 29 / .82) 30%);
+  opacity: 0; transform: translateY(6px); transition: opacity .45s, transform .45s; pointer-events: none; }
+.face.aberta { opacity: 1; transform: none; pointer-events: auto; }
+.face .gravado { font: 600 1.15rem/1.45 "Atkinson Hyperlegible Next"; text-shadow: 0 -1px 0 rgb(0 0 0 / .55), 0 1px 0 rgb(255 255 255 / .18); }
+.face .latim { font-style: italic; color: #D7DBD4; margin-bottom: 1rem; }
+.face .quem { margin-top: 1.4rem; font: 800 1.35rem/1.1 "Big Shoulders Display"; color: var(--liquen); text-shadow: 0 1px 0 rgb(0 0 0 / .4); }
+.face .meta { font-size: .9rem; color: #C9CEC6; }
+.face button { margin-top: 1.2rem; background: none; border: 1px solid #C9CEC6; color: #E4E7E1; border-radius: 12px; padding: .45rem .9rem; font: inherit; font-size: .9rem; cursor: pointer; }
+
+/* ---------- Conteúdo, encostado à aresta ---------- */
+main { margin-left: 8vw; max-width: min(44rem, calc(100vw - var(--pedra-w) - 22rem)); }
+section { min-height: 100vh; padding: 14vh 0 10vh; }
+
+.abertura h1 { font: 900 clamp(4.5rem, 11vw, 10rem)/.82 "Big Shoulders Display"; letter-spacing: -.01em; }
+.abertura h1 span { display: block; font-weight: 500; font-size: .32em; letter-spacing: .01em; margin-top: 1.2rem; color: var(--texto-2); line-height: 1.1; }
+.abertura p { margin-top: 2rem; max-width: 30rem; font-size: 1.2rem; }
+.abertura .leia { margin-top: 2.6rem; display: inline-flex; gap: .8rem; align-items: center; background: var(--texto); color: var(--ceu); text-decoration: none; padding: .9rem 1.3rem; border-radius: 12px; font-weight: 600; }
+.abertura .transl { margin-top: 3.5rem; font-size: .95rem; color: var(--texto-2); max-width: 26rem; }
+.abertura .transl b { color: var(--texto); }
+.credito { position: fixed; right: .8rem; bottom: .6rem; z-index: 3; font-size: .72rem; color: #F2F1EA; text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
+
+.aula h2 { font: 800 clamp(2.8rem, 6vw, 5rem)/.9 "Big Shoulders Display"; }
+.aula .sub { margin: .8rem 0 2.4rem; color: var(--texto-2); max-width: 34rem; }
+.aula p { max-width: 36rem; margin-bottom: 1.3rem; }
+.cita { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  border-bottom: 2px solid var(--texto); /* linha cheia = atestado */ }
+.cita:hover, .cita[aria-expanded="true"] { background: rgb(205 179 53 / .35); }
+.cita.hipotese { border-bottom-style: dashed; }
+.legenda { display: flex; gap: 1.6rem; margin-top: 2.2rem; font-size: .9rem; color: var(--texto-2); flex-wrap: wrap; }
+.legenda span { padding-bottom: 2px; border-bottom: 2px solid var(--texto-2); }
+.legenda .h { border-bottom-style: dashed; } .legenda .t { border-bottom-style: dotted; }
+
+.pecas h2 { font: 800 clamp(2.8rem, 6vw, 5rem)/.9 "Big Shoulders Display"; }
+.pecas .sub { margin: .8rem 0 2rem; color: var(--texto-2); max-width: 34rem; }
+.vitrine { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem 1.2rem; }
+.vitrine figure:nth-child(3n+1) { grid-column: span 2; }
+.lupa { position: relative; overflow: hidden; border-radius: 4px; background: #BFC5BE; cursor: zoom-in; }
+.lupa img { width: 100%; height: auto; display: block; }
+.lente { position: absolute; width: 170px; height: 170px; border-radius: 50%; pointer-events: none; opacity: 0;
+  border: 3px solid var(--liquen); box-shadow: 0 8px 30px rgb(0 0 0 / .35); background-repeat: no-repeat; transition: opacity .15s; }
+.lupa:hover .lente { opacity: 1; }
+figcaption { margin-top: .45rem; font-size: .88rem; color: var(--texto-2); }
+figcaption b { color: var(--texto); font-weight: 600; }
+
+.nota-proto { position: fixed; right: 1rem; top: 1rem; z-index: 9; font-size: .78rem; background: var(--texto); color: var(--ceu); padding: .3rem .6rem; border-radius: 8px; }
+
+/* ---------- Celular: a pedra vira uma faixa estreita à esquerda ---------- */
+@media (max-width: 760px) {
+  :root { --pedra-w: 100vw; }
+  .pedra { inset: 0 0 auto 0; height: 38vh; background-position: 30% 35%; }
+  .pedra::after { background: linear-gradient(0deg, var(--ceu) 0, transparent 30%); }
+  .credito { bottom: auto; top: calc(38vh - 1.6rem); }
+  .menu { display: none; }
+  main { margin: 34vh 0 0; padding: 0 1.2rem; max-width: none; }
+  .face { width: auto; padding: 1.4rem 1.2rem 1.8rem; }
+  .face { left: 0; right: 0; top: auto; bottom: 0; background: var(--pedra-sombra); padding: 1.4rem 1.2rem 1.8rem; border-radius: 16px 16px 0 0; transform: translateY(100%); }
+  .face.aberta { transform: none; }
+  .vitrine { grid-template-columns: 1fr; } .vitrine figure:nth-child(3n+1) { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .face, .lente { transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<span class="nota-proto">protótipo · versão 1</span>
+
+<div class="pedra" aria-hidden="true"></div>
+<span class="credito">Pedra de ogam de Dunloe, Kerry · foto HKath74, CC0</span>
+
+<nav aria-label="Seções">
+  <ul class="menu">
+    <li><a href="#abertura" aria-current="true"><i style="width:22px"></i>Início</a></li>
+    <li><a href="#aula"><i style="width:34px"></i>Aulas</a></li>
+    <li><a href="#pecas"><i style="width:46px"></i>Peças</a></li>
+    <li><a href="#"><i style="width:58px"></i>Biblioteca</a></li>
+    <li><a href="#"><i style="width:70px"></i>Como pesquisamos</a></li>
+  </ul>
+</nav>
+
+<aside class="face" id="face" aria-live="polite" aria-label="Trecho da fonte">
+  <div class="gravado latim">Magnum ibi numerum versuum ediscere dicuntur. Itaque annos nonnulli vicenos in disciplina permanent. Neque fas esse existimant ea litteris mandare…</div>
+  <div class="gravado">Diz-se que ali aprendem de cor um grande número de versos; por isso alguns permanecem vinte anos na instrução. Não consideram lícito pô-los por escrito…</div>
+  <div class="quem">César, Guerra da Gália VI.14</div>
+  <div class="meta">Latim: ed. T. Rice Holmes, Oxford, 1914 · tradução feita com IA · certeza: atestado (autor romano, que combatia os gauleses)</div>
+  <button type="button" id="fechar">Fechar o trecho</button>
+</aside>
+
+<main>
+  <section class="abertura" id="abertura">
+    <h1>Ogma<span>Os celtas, estudados pelas fontes.</span></h1>
+    <p>Aulas, textos antigos e peças de museu. Cada frase diz de onde veio, e você lê o trecho original ao lado.</p>
+    <a class="leia" href="#aula">Começar pela aula dos druidas</a>
+    <p class="transl">Ao lado, uma pedra de verdade: os traços na aresta são <b>ogam</b>, a escrita gravada na Irlanda antiga. O menu sobe pela aresta, de baixo para cima, como se lê a pedra.</p>
+  </section>
+
+  <section class="aula" id="aula">
+    <h2>Druidas</h2>
+    <p class="sub">Aula 2 de 6 · o que gregos e romanos disseram sobre eles, e por que nada veio dos próprios druidas.</p>
+    <p>Não temos textos escritos por druidas. O que se lê sobre eles vem sobretudo de gregos e romanos, e o próprio César diz que os druidas <button class="cita" aria-expanded="false" aria-controls="face">não consideravam lícito pôr a doutrina por escrito</button>. Por isso, em cada trecho, repare em quem está falando.</p>
+    <p>Segundo César, os druidas formavam uma das duas ordens de prestígio entre os gauleses; a outra era a dos cavaleiros. Cuidavam das coisas divinas, dos sacrifícios públicos e privados e da interpretação dos assuntos religiosos.</p>
+    <div class="legenda" aria-label="Como ler os sublinhados">
+      <span>atestado nas fontes</span><span class="h">hipótese de estudioso</span><span class="t">tradição posterior</span>
+    </div>
+  </section>
+
+  <section class="pecas" id="pecas">
+    <h2>Peças</h2>
+    <p class="sub">Objetos reais, de museu. Passe a lupa para estudar o traço.</p>
+    <div class="vitrine">
+      <figure><div class="lupa"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP100663.jpg" alt="Anel de pescoço em liga de cobre com restos de pasta de vidro"><span class="lente"></span></div>
+        <figcaption><b>Anel de pescoço</b>, 400–300 a.C. · Met, CC0</figcaption></figure>
+      <figure><div class="lupa"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DT6438.jpg" alt="Fecho de cinto em bronze com prata embutida"><span class="lente"></span></div>
+        <figcaption><b>Fecho de cinto</b>, séc. II a.C. · Met, CC0</figcaption></figure>
+      <figure><div class="lupa"><img src="https://images.metmuseum.org/CRDImages/md/web-large/sf17-191-243s1.jpg" alt="Bracelete com espirais"><span class="lente"></span></div>
+        <figcaption><b>Bracelete com espirais</b>, séc. II a.C. · Met, CC0</figcaption></figure>
+      <figure><div class="lupa"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DT202814.jpg" alt="Fíbula em forma de cavalo"><span class="lente"></span></div>
+        <figcaption><b>Fíbula em forma de cavalo</b>, 650–550 a.C. · Met, CC0</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<script>
+
+// Citação: o trecho aparece gravado na face da pedra
+const face = document.getElementById("face");
+document.querySelectorAll(".cita").forEach((b) => b.addEventListener("click", () => {
+  const abrir = !face.classList.contains("aberta");
+  face.classList.toggle("aberta", abrir); b.setAttribute("aria-expanded", abrir);
+  if (abrir) document.getElementById("fechar").focus();
+}));
+document.getElementById("fechar").addEventListener("click", () => {
+  face.classList.remove("aberta");
+  const c = document.querySelector('.cita[aria-expanded="true"]'); c?.setAttribute("aria-expanded", "false"); c?.focus();
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape" && face.classList.contains("aberta")) document.getElementById("fechar").click(); });
+
+// Menu marca a seção à vista
+const links = [...document.querySelectorAll(".menu a")];
+new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  links.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id));
+}), { threshold: 0.5 }).observe(document.getElementById("abertura"));
+["aula", "pecas"].forEach((id) => new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + id));
+}), { threshold: 0.4 }).observe(document.getElementById(id)));
+
+// Lupa: amplia o ponto sob o cursor (para quem desenha estudar o traço)
+document.querySelectorAll(".lupa").forEach((caixa) => {
+  const img = caixa.querySelector("img"), lente = caixa.querySelector(".lente"), zoom = 2.6;
+  lente.style.backgroundImage = `url("${img.src}")`;
+  caixa.addEventListener("pointermove", (e) => {
+    const r = caixa.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    lente.style.left = `${x - 85}px`; lente.style.top = `${y - 85}px`;
+    lente.style.backgroundSize = `${r.width * zoom}px ${r.height * zoom}px`;
+    lente.style.backgroundPosition = `${-x * zoom + 85}px ${-y * zoom + 85}px`;
+  });
+});
+</script>
+</body>
+</html>
