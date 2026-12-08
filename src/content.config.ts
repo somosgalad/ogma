@@ -33,7 +33,8 @@ const fontes = defineCollection({
     direito_autoral: z.enum(["dominio-publico", "licenca-aberta", "protegido"]),
     // Uma divulgação nunca sustenta sozinha uma afirmação forte (ver docs/metodo-de-pesquisa.md).
     categoria: z.enum(["primaria-antiga", "estudo-academico", "divulgacao"]),
-    consultado_em: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "data no formato AAAA-MM-DD"),
+    // O YAML lê 2026-12-08 sem aspas como data; com aspas, como texto. Os dois valem.
+    consultado_em: z.union([z.date(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "data no formato AAAA-MM-DD")]),
   }),
 });
 
