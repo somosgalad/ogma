@@ -20,6 +20,9 @@ const fontes = defineCollection({
     tipo: z.enum(["livro", "artigo", "estudo", "manuscrito", "peca", "acervo", "site"]),
     titulo: z.string().min(1),
     autores: z.array(z.string().min(1)).min(1),
+    // Como citar no meio do texto quando o nome do autor não serve: obra medieval anônima cujo "autor" é o
+    // tradutor (ex.: "Glossário de Cormac"). Sem o campo, vale o primeiro autor.
+    citar_como: z.string().min(1).optional(),
     ano: z.union([z.number().int(), z.string()]), // string para datas como "séc. IX"
     idioma: z.string().min(2),
     editora: z.string().optional(),

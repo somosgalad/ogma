@@ -79,8 +79,16 @@ test("definição do glossário mostra a fonte por extenso, com link ao trecho",
 test("citações vizinhas do glossário dividem um parêntese; autor curto", () => {
   const html = definicaoEmHtml("Costume [[fonte:a, I.1]] [[fonte:b, II.2]].", (f) => f.toUpperCase());
   assert.match(html, /^Costume \(<a [^>]+>A, I\.1<\/a>; <a [^>]+>B, II\.2<\/a>\)\.$/);
-  assert.equal(autorCurto(["Caio Plínio Segundo (Plínio, o Velho)"]), "Caio Plínio Segundo");
-  assert.equal(autorCurto(["John O'Donovan (tradutor)", "Whitley Stokes (editor)"]), "John O'Donovan e outros");
+  assert.equal(autorCurto({ autores: ["Caio Plínio Segundo (Plínio, o Velho)"] }), "Plínio, o Velho");
+  assert.equal(autorCurto({ autores: ["Joseph Dunn (tradutor)"] }), "Joseph Dunn");
+  assert.equal(
+    autorCurto({ autores: ["A (tradutor)", "B"], citar_como: "Glossário de Cormac" }),
+    "Glossário de Cormac",
+  );
+  assert.equal(
+    autorCurto({ autores: ["Marcial Tenreiro-Bermúdez", "Pedro Moya-Maleno"] }),
+    "Marcial Tenreiro-Bermúdez e outros",
+  );
 });
 
 test("citação dentro de link ou citação malformada param o build com mensagem clara", () => {

@@ -17,6 +17,8 @@ const licenca = LICENCA[peca.licenca];
   <article class="pagina peca" data-pagefind-body data-pagefind-meta="tipo:Peça">
     <figure class="peca__foto">
       <img src={peca.imagem_url} alt={peca.titulo} referrerpolicy="no-referrer" />
+      {/* Para quem desenha: a foto aqui é reduzida; o acervo tem a resolução inteira */}
+      <figcaption><a href={peca.link}>Ver em alta resolução no acervo</a></figcaption>
     </figure>
     <div class="peca__texto">
       <p class="onde" data-pagefind-ignore><a href="/pecas">Peças</a></p>
@@ -26,7 +28,7 @@ const licenca = LICENCA[peca.licenca];
         {peca.titulo_original && <><dt>Nome no acervo</dt><dd lang="en">{peca.titulo_original}</dd></>}
         <dt>Datação</dt><dd>{peca.datacao}</dd>
         {peca.material && <><dt>Material</dt><dd>{peca.material}</dd></>}
-        <dt>Acervo e foto</dt><dd>{peca.acervo}</dd>
+        <dt>Acervo e foto</dt><dd>{peca.acervo.split(" · ").map((parte, i) => <>{i > 0 && " · "}<span lang={/^(Gift|Purchase|Bequest|Rogers Fund|Fletcher Fund)/.test(parte) ? "en" : undefined}>{parte}</span></>)}</dd>
         <dt>Licença</dt><dd>{licenca.link ? <a href={licenca.link}>{licenca.nome}</a> : licenca.nome}</dd>
         <dt>Página original</dt><dd><a href={peca.link}>{new URL(peca.link).hostname}</a></dd>
         {fontes.length > 0 && (

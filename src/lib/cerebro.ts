@@ -168,11 +168,16 @@ export function definicaoEmHtml(texto: string, autoresDe: (fonte: string) => str
   });
 }
 
-// Nome curto de quem escreveu, para citar no meio do texto: o primeiro autor, sem o que vem entre parênteses
-// ("Caio Plínio Segundo (Plínio, o Velho)" vira "Caio Plínio Segundo"), e "e outros" quando há mais de um.
-export function autorCurto(autores: string[]): string {
-  const primeiro = (autores[0] ?? "").replace(/\s*\([^)]*\)/g, "").trim();
-  return autores.length > 1 ? `${primeiro} e outros` : primeiro;
+// Nome curto para citar no meio do texto. Ordem: o citar_como da ficha (obra medieval, "Glossário de Cormac");
+// o apelido entre parênteses quando não é papel ("Caio Plínio Segundo (Plínio, o Velho)" vira "Plínio, o Velho");
+// senão o primeiro autor, com "e outros" quando há mais de um.
+export function autorCurto(fonte: { autores: string[]; citar_como?: string }): string {
+  if (fonte.citar_como) return fonte.citar_como;
+  const primeiro = fonte.autores[0] ?? "";
+  const apelido = primeiro.match(/\(([^)]*)\)/)?.[1];
+  const nome =
+    apelido && !/tradut|editor|ensaio/i.test(apelido) ? apelido : primeiro.replace(/\s*\([^)]*\)/g, "").trim();
+  return fonte.autores.length > 1 ? `${nome} e outros` : nome;
 }
 
 // Obras inteiras em domínio público (cerebro/obras/<id>/obra.yaml): fonte → onde está o texto completo.

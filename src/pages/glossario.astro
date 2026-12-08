@@ -6,7 +6,7 @@ import Base from "../layouts/Base.astro";
 import { autorCurto, definicaoEmHtml } from "../lib/cerebro.ts";
 
 const fontes = new Map((await getCollection("fontes")).map((f) => [f.data.id, f.data]));
-const autoresDe = (id: string) => autorCurto(fontes.get(id)?.autores ?? [id]);
+const autoresDe = (id: string) => autorCurto(fontes.get(id) ?? { autores: [id] });
 const termos = (await getCollection("glossario"))
   .map((t) => t.data)
   .sort((a, b) => a.termo.localeCompare(b.termo, "pt"));
