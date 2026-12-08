@@ -1,0 +1,12 @@
+# Catálogo online do Metropolitan Museum of Art (Open Access, CC0). Dados de título, data, material e crédito vêm da API pública.
+id: acervo-met-celtic
+tipo: acervo
+titulo: The Metropolitan Museum of Art, Collection API (objetos celtas em domínio público)
+autores: [The Metropolitan Museum of Art]
+ano: 2026
+idioma: en
+link: https://metmuseum.github.io/
+direito_autoral: licenca-aberta
+categoria: estudo-academico
+resumo: Fichas de catálogo do Met (Departamento de Arte Medieval, Armas e Armaduras) consultadas pela API v1.1 (busca "Celtic" e afins); só entram objetos com isPublicDomain=true.
+consultado_em: 2026-12-08
