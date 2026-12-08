@@ -1,0 +1,15 @@
+// Configuração do Cloudflare (Workers com arquivos estáticos).
+// O Ogma é feito só de páginas prontas: o Cloudflare roda "npm run build" (travas + Astro)
+// e entrega a pasta dist/. Não há código rodando no servidor.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ogma",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    // Endereço que não existe mostra a página 404 do site, em vez de um erro genérico.
+    "not_found_handling": "404-page",
+    // /como-pesquisamos encontra como-pesquisamos.html (o Astro gera arquivos .html)
+    "html_handling": "drop-trailing-slash"
+  }
+}
