@@ -3,8 +3,12 @@
 import Base from "../layouts/Base.astro";
 ---
 <Base titulo="Privacidade" descricao="O Ogma não coleta dados pessoais.">
+  <div class="pagina">
+  <header class="cabeca">
   <h1>Privacidade</h1>
-  <p class="chamada">O Ogma não pede nem guarda dados seus.</p>
+  <p class="resumo">O Ogma não pede nem guarda dados seus.</p>
+  </header>
+  <div class="texto">
 
   <h2>O que coletamos</h2>
   <p>
@@ -19,6 +23,16 @@ import Base from "../layouts/Base.astro";
     <a href="https://www.cloudflare.com/pt-br/privacypolicy/">cloudflare.com/privacypolicy</a>.
   </p>
 
+  <h2>Imagens das peças</h2>
+  <p>
+    As fotos das peças são carregadas direto dos acervos onde estão publicadas: Wikimedia Commons (Fundação
+    Wikimedia) e Metropolitan Museum of Art, nos Estados Unidos. Ao abrir uma página com foto, o seu navegador
+    pede a imagem a esses sites, que recebem dados técnicos da conexão (como o endereço IP). O Ogma não envia a
+    eles nenhum outro dado. Políticas:
+    <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/pt-br">Wikimedia</a> e
+    <a href="https://www.metmuseum.org/information/privacy-policy">Met</a>.
+  </p>
+
   <h2>Links para outros sites</h2>
   <p>
     As fichas apontam para acervos, bibliotecas e lojas. Ao abrir esses links, vale a política de cada site.
@@ -27,5 +41,7 @@ import Base from "../layouts/Base.astro";
   <h2>Contato</h2>
   <p>Dúvidas sobre privacidade: WhatsApp <a href="https://wa.me/5586998384919">(86) 99838-4919</a>.</p>
 
-  <p><small>Última atualização: 8 de dezembro de 2026.</small></p>
+  <p><small>Última atualização: 8 de dezembro de 2026 (imagens dos acervos).</small></p>
+  </div>
+  </div>
 </Base>

@@ -1,0 +1,46 @@
+---
+// Página de uma cultura: as aulas em ordem. O resumo da cultura (cultura.yaml) só aparece quando tiver
+// texto definitivo com fonte; enquanto for provisório, a página mostra só as aulas.
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { slugAula } from "../../lib/cerebro.ts";
+
+export async function getStaticPaths() {
+  const culturas = await getCollection("culturas");
+  return culturas.map((c) => ({ params: { cultura: c.data.id }, props: { cultura: c.data } }));
+}
+
+const { cultura } = Astro.props;
+const aulas = (await getCollection("aulas", (a) => a.data.cultura === cultura.id)).sort(
+  (a, b) => a.data.ordem - b.data.ordem,
+);
+// Texto marcado como provisório no próprio arquivo ("a definir", "em preparação") não vai para o site.
+const provisorio = /a definir|em preparação/i.test(cultura.resumo);
+---
+<Base titulo={cultura.nome} descricao={`Aulas sobre os ${cultura.nome.toLowerCase()}, com fonte em cada parágrafo.`}>
+  <div class="pagina">
+    <header class="cabeca">
+      <h1>{cultura.nome}</h1>
+      {provisorio ? (
+        <p class="resumo">{aulas.length} aulas para começar. Cada parágrafo aponta a fonte de onde veio.</p>
+      ) : (
+        <p class="resumo">{cultura.resumo}</p>
+      )}
+    </header>
+    <ol class="indice">
+      {aulas.map((a) => (
+        <li>
+          <a href={`/${cultura.id}/${slugAula(a.id)}`}>
+            <span class="num">{a.data.ordem}</span>
+            <span class="nome">{a.data.titulo}</span>
+            <span class="sobre">{a.data.resumo}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="nota depois">
+      As fontes de todas as aulas estão na <a href="/biblioteca">biblioteca</a>, e as imagens das peças, em
+      <a href="/pecas">Peças</a>.
+    </p>
+  </div>
+</Base>

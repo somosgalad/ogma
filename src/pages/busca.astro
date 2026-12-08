@@ -1,0 +1,23 @@
+---
+// Busca em aulas, fontes e peças. O índice é montado pelo Pagefind depois do build (pasta dist/pagefind/)
+// e a busca roda toda no navegador: nada é enviado a servidor nenhum.
+import Base from "../layouts/Base.astro";
+---
+<Base titulo="Buscar" descricao="Busque nas aulas, nas fontes e nas peças do Ogma.">
+  <div class="pagina">
+    <header class="cabeca">
+      <h1>Buscar</h1>
+      <form class="busca" role="search" action="/busca" method="get">
+        <label for="q" class="so-leitor">O que você procura</label>
+        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Um nome, um autor, um tema: druidas, César, torque…" />
+      </form>
+    </header>
+    <p class="nota" id="situacao" aria-live="polite"></p>
+    <ol class="indice sem-num resultados" id="resultados"></ol>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/busca.ts";
+</script>

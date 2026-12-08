@@ -1,0 +1,47 @@
+// Testes da ponte entre o cérebro e as páginas (src/lib/cerebro.ts).
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { ancora, aulaEmHtml, slugAula, trechosDa } from "../src/lib/cerebro.ts";
+
+test("endereço da aula tira o número de ordem", () => {
+  assert.equal(slugAula("celtas/aulas/02-druidas"), "druidas");
+});
+
+test("âncora do local vira texto simples, sem ponto nem acento", () => {
+  assert.equal(ancora("VI.14"), "vi-14");
+  assert.equal(
+    ancora("Tratado do Ogam, Livro de Ballymote fol. 308b (Calder, p. 273)"),
+    "tratado-do-ogam-livro-de-ballymote-fol-308b-calder-p-273",
+  );
+});
+
+test("mesma fonte no mesmo local ganha o mesmo número em toda a aula", () => {
+  const md = "Um [[fonte:cesar, VI.13]].\n\nDois [[fonte:cesar, VI.14]] [[fonte:cesar, VI.13]].";
+  const { html, citacoes } = aulaEmHtml(md);
+  assert.deepEqual(
+    citacoes.map((c) => [c.n, c.local]),
+    [
+      [1, "VI.13"],
+      [2, "VI.14"],
+    ],
+  );
+  // O número é um link para o trecho na biblioteca, e duas citações seguidas ficam coladas.
+  assert.match(html, /href="\/biblioteca\/cesar#vi-14"[^>]*>2<\/a><a class="cita"[^>]*>1<\/a>/);
+  assert.doesNotMatch(html, /\[\[/);
+});
+
+test("trechos do fichamento trazem a certeza à parte e sem a linha no texto", () => {
+  const trechos = trechosDa("cesar-guerra-galica");
+  const vi14 = trechos.find((t) => t.local === "VI.14");
+  assert.equal(vi14?.certeza, "atestado");
+  assert.doesNotMatch(vi14?.html ?? "", /Certeza/);
+});
+
+test("HTML cru e link javascript: do Markdown não viram código na página", () => {
+  const { html } = aulaEmHtml(
+    'Texto <img src=x onerror=alert(1)> e [clique](javascript:alert(2)) [[fonte:cesar, VI" onmouseover="x]].',
+  );
+  assert.doesNotMatch(html, /<img/);
+  assert.doesNotMatch(html, /javascript:/);
+  assert.doesNotMatch(html, /" onmouseover="/);
+});

@@ -9,6 +9,9 @@ import { z } from "astro/zod";
 // então não podem ter acento nem espaço.
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use só a-z, 0-9 e hífen");
 
+// Endereço externo: só https. Barra "javascript:" e afins num link de ficha (achado do Ares, 08/12/2026).
+const https = z.string().regex(/^https:\/\/\S+$/, "use um endereço https://");
+
 // Uma fonte: livro, artigo, manuscrito, peça de museu, acervo...
 const fontes = defineCollection({
   loader: glob({ pattern: "**/*.yaml", base: "./cerebro/fontes" }),
@@ -22,8 +25,8 @@ const fontes = defineCollection({
     editora: z.string().optional(),
     isbn: z.string().optional(),
     doi: z.string().optional(),
-    link: z.string().optional(),
-    onde_comprar: z.string().optional(),
+    link: https.optional(),
+    onde_comprar: https.optional(),
     // Edição e tradutor usados: tradução também tem direito autoral, então ficam registrados.
     edicao: z.string().optional(),
     tradutor: z.string().optional(),
@@ -47,15 +50,15 @@ const imagens = defineCollection({
     cultura: id,
     datacao: z.string().min(1),
     acervo: z.string().min(1),
-    link: z.string().min(1),
+    link: https,
     licenca: z.enum(["dominio-publico", "cc0", "cc-by", "cc-by-sa"]),
     // Reconstrução moderna ou imagem de IA nunca passa por peça antiga.
     reconstrucao_moderna: z.boolean(),
     arquivo: z.string().optional(),
     // Link direto do arquivo de imagem no acervo (quando o acervo permite exibir de lá).
-    imagem_url: z.string().optional(),
+    imagem_url: https.optional(),
     // Onde a licença foi conferida (página do item que diz a licença).
-    licenca_conferida_em: z.string().optional(),
+    licenca_conferida_em: https.optional(),
     material: z.string().optional(),
     // Para quem desenha: técnica e traços de estilo, sempre com fonte.
     notas_de_estilo: z.string().optional(),
