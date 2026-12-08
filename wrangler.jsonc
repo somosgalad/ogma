@@ -19,7 +19,8 @@
     // /como-pesquisamos encontra como-pesquisamos.html (o Astro gera arquivos .html)
     "html_handling": "drop-trailing-slash",
     "binding": "ASSETS",
-    // O porteiro vê todo pedido antes das páginas, para pegar o http:// também nos arquivos.
-    "run_worker_first": true
+    // O porteiro vê os pedidos de página antes dos arquivos. Os arquivos com nome de versão (_astro, pagefind)
+    // vão direto, sem gastar a cota diária do Worker: a página que os pede já veio por https.
+    "run_worker_first": ["/*", "!/_astro/*", "!/pagefind/*"]
   }
 }
