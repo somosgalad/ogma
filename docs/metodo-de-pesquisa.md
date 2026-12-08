@@ -95,6 +95,9 @@ O site não é gerado (`npm run build` falha) se:
 2. um parágrafo de aula não tem nenhuma citação;
 3. uma ficha de fonte ou de imagem não tem os campos obrigatórios;
 4. uma imagem tem licença fora da lista aceita, ou uma obra completa não é domínio público/licença aberta;
-5. uma tradução nossa não tem a marca "feita com IA" nem revisor.
+5. uma tradução nossa não tem a marca "feita com IA" nem revisor;
+6. uma aula cita fonte sem fichamento, ou um local que não está no fichamento (fichar antes de escrever).
+
+O revisor independente segue o roteiro em [revisor-independente.md](revisor-independente.md).
 
 Links externos quebrados geram aviso, não falha (sites caem e voltam).

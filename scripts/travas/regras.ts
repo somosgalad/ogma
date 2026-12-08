@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import { parse } from "yaml";
 import { extrairCitacoes, paragrafosSemFonte } from "./citacoes.ts";
+import { fichamentoDa } from "./fichamentos.ts";
 
 const ID_VALIDO = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LICENCAS_DE_IMAGEM = ["dominio-publico", "cc0", "cc-by", "cc-by-sa"];
@@ -47,6 +48,14 @@ export function verificarCerebro(raiz: string): string[] {
     if (caminho.includes("/aulas/") && basename(caminho) !== "LEIA.md") {
       for (const p of paragrafosSemFonte(texto))
         problemas.push(`${onde(caminho)}: parágrafo sem fonte: "${p.slice(0, 60)}"`);
+      // Fichar antes de escrever: a aula só cita fonte fichada e, com local, só local fichado.
+      for (const { fonte, local } of extrairCitacoes(texto)) {
+        if (!fontes.has(fonte)) continue; // já apontado acima
+        const fichamento = fichamentoDa(raiz, fonte);
+        if (!fichamento) problemas.push(`${onde(caminho)}: fonte "${fonte}" citada sem fichamento`);
+        else if (local && !fichamento.has(local))
+          problemas.push(`${onde(caminho)}: local "${local}" não fichado em ${fonte}`);
+      }
     }
   }
 

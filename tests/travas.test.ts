@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { extrairCitacoes, paragrafosSemFonte } from "../scripts/travas/citacoes.ts";
+import { lerFichamento, montarPares } from "../scripts/travas/fichamentos.ts";
 import { verificarCerebro } from "../scripts/travas/regras.ts";
 
 // Cria um cérebro temporário com os arquivos pedidos ({ "caminho": "conteúdo" }).
@@ -50,6 +51,7 @@ test("cérebro vazio passa", () => {
 test("cérebro correto passa", () => {
   const raiz = cerebro({
     "fontes/cesar.yaml": FONTE_CESAR,
+    "fichamentos/cesar.md": `---\nfonte: cesar\n---\n\n## VI.14\n> trecho\n`,
     "culturas/celtas/aulas/druidas.md": aula("Os druidas ensinavam de memória [[fonte:cesar, VI.14]]."),
   });
   assert.deepEqual(verificarCerebro(raiz), []);
@@ -105,4 +107,38 @@ test("recusa tradução nossa sem marca de IA nem revisor", () => {
 test("recusa termo do glossário que cita fonte inexistente", () => {
   const raiz = cerebro({ "glossario/druida.yaml": "id: druida\ntermo: Druida\ndefinicao: x\nfontes: [sumida]\n" });
   assert.match(verificarCerebro(raiz).join("\n"), /fonte "sumida" não existe/);
+});
+
+// --- Fichamento obrigatório (issue #11): a aula só cita passagem que já foi fichada ---
+
+const FICHA_CESAR = `---\nfonte: cesar\n---\n\n## VI.14\n> They are said there to learn by heart a great number of verses.\n\n- **Certeza:** atestado\n`;
+
+test("lê os blocos do fichamento pelo local", () => {
+  const blocos = lerFichamento(FICHA_CESAR);
+  assert.deepEqual([...blocos.keys()], ["VI.14"]);
+  assert.match(blocos.get("VI.14") ?? "", /learn by heart/);
+});
+
+test("recusa citação de fonte sem fichamento", () => {
+  const raiz = cerebro({
+    "fontes/cesar.yaml": FONTE_CESAR,
+    "culturas/celtas/aulas/druidas.md": aula("Frase [[fonte:cesar, VI.14]]."),
+  });
+  assert.match(verificarCerebro(raiz).join("\n"), /fonte "cesar" citada sem fichamento/);
+});
+
+test("recusa citação de local que não está no fichamento", () => {
+  const raiz = cerebro({
+    "fontes/cesar.yaml": FONTE_CESAR,
+    "fichamentos/cesar.md": FICHA_CESAR,
+    "culturas/celtas/aulas/druidas.md": aula("Frase [[fonte:cesar, VI.99]]."),
+  });
+  assert.match(verificarCerebro(raiz).join("\n"), /local "VI.99" não fichado em cesar/);
+});
+
+test("monta a frase ao lado do trecho para o revisor", () => {
+  const raiz = cerebro({ "fichamentos/cesar.md": FICHA_CESAR });
+  const pares = montarPares(aula("Os druidas decoravam versos [[fonte:cesar, VI.14]]."), raiz);
+  assert.match(pares, /Os druidas decoravam versos/);
+  assert.match(pares, /learn by heart/);
 });
