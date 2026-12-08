@@ -129,6 +129,34 @@ export function aulaEmHtml(markdown: string): { html: string; citacoes: CitacaoN
   return { html, citacoes: [...numeros.values()] };
 }
 
+// Definição do glossário: a citação aparece por extenso entre parênteses, "(Autor, local)", com link para o
+// trecho na biblioteca. Num verbete curto, isso se lê melhor que um número de nota.
+export function definicaoEmHtml(texto: string, autoresDe: (fonte: string) => string): string {
+  const citacoes: { fonte: string; local: string | null }[] = [];
+  const marcado = texto.replace(/[ \t]*\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
+    citacoes.push(extrairCitacoes(bruto)[0]);
+    return `CITA${citacoes.length - 1}FIM`;
+  });
+  const link = (i: string) => {
+    const { fonte, local } = citacoes[Number(i)];
+    const href = `/biblioteca/${fonte}${local ? `#${ancora(local)}` : ""}`;
+    const rotulo = [autoresDe(fonte), local].filter(Boolean).join(", ");
+    return `<a class="cita-curta" href="${escapar(href)}">${escapar(rotulo)}</a>`;
+  };
+  // Citações vizinhas dividem um só parêntese: "(Estrabão, IV.4.5; Diodoro, V.29.4-5)".
+  return marked.parseInline(marcado, { async: false }).replace(/(?:CITA\d+FIM\s*)+/g, (grupo) => {
+    const links = [...grupo.matchAll(/CITA(\d+)FIM/g)].map((m) => link(m[1]));
+    return ` (${links.join("; ")})${/\s$/.test(grupo) ? " " : ""}`;
+  });
+}
+
+// Nome curto de quem escreveu, para citar no meio do texto: o primeiro autor, sem o que vem entre parênteses
+// ("Caio Plínio Segundo (Plínio, o Velho)" vira "Caio Plínio Segundo"), e "e outros" quando há mais de um.
+export function autorCurto(autores: string[]): string {
+  const primeiro = (autores[0] ?? "").replace(/\s*\([^)]*\)/g, "").trim();
+  return autores.length > 1 ? `${primeiro} e outros` : primeiro;
+}
+
 // Obras inteiras em domínio público (cerebro/obras/<id>/obra.yaml): fonte → onde está o texto completo.
 // Por enquanto o texto ainda não foi copiado para o cérebro; a página aponta para o original no acervo.
 export function obras(): Map<string, { texto_base: string; traducao_nossa: boolean }> {

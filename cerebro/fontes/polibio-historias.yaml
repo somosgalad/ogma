@@ -1,0 +1,14 @@
+# Fonte antiga (grega) sobre os celtas, registrada para o glossário (issue #17).
+id: polibio-historias
+tipo: livro
+titulo: "Historiai (Histórias), livro II"
+autores: ["Políbio"]
+ano: "séc. II a.C."
+idioma: grc
+link: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0233:book=2:chapter=29"
+edicao: "Original grego: Polybii Historiae, ed. Theodor Büttner-Wobst (a partir de L. Dindorf), Leipzig, Teubner, 1893 (via Perseus Digital Library). Tradução inglesa de apoio: The Histories of Polybius, trad. Evelyn S. Shuckburgh, Londres e Nova York, Macmillan, 1889 (via Perseus, que a reproduz da reimpressão de 1962). Numeração: livro II, capítulo e seção, como no grego do Perseus; a tradução inglesa não numera as seções."
+tradutor: "Evelyn S. Shuckburgh (inglês, 1889); a tradução para o português é nossa, feita com IA a partir do grego."
+resumo: "História do crescimento de Roma, escrita em grego por Políbio, que viveu em Roma no século II a.C. O livro II conta as guerras dos romanos contra os celtas do vale do Pó, com a descrição de como viviam e da batalha de Télamon (225 a.C.), com os gesatas nus e os colares de ouro."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

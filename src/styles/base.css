@@ -282,3 +282,15 @@ img { max-width: 100%; }
 
 /* Explicação do nível de certeza visível ao lado do selo, não só ao passar o mouse */
 .certeza-explica { display: block; margin-top: 4px; color: var(--nevoa); font-size: 14px; font-weight: 400; line-height: 1.45; }
+
+/* ---------- Glossário ---------- */
+.letras { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: -24px 0 48px; font-family: var(--titulo); font-stretch: 112%; }
+.letras a { color: var(--gelo); padding: 4px 2px; }
+.glossario dl { margin: 0 0 56px; max-width: 46rem; }
+.verbete { padding: 18px 0; border-top: 1px solid var(--linha); scroll-margin-top: 96px; }
+.verbete dt { font-family: var(--titulo); font-stretch: 108%; font-weight: 500; font-size: 1.3rem; margin-bottom: 6px; }
+.verbete .variantes { margin-left: 12px; font-family: var(--texto); font-stretch: 100%; font-weight: 400; font-size: 15px; color: var(--nevoa); font-style: italic; }
+.verbete dd { margin: 0; line-height: 1.6; }
+.cita-curta { color: var(--nevoa); text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 0.2em; }
+.cita-curta:hover { color: var(--osso); text-decoration-color: var(--gelo); }
+.verbete:target dt { color: var(--gelo); }

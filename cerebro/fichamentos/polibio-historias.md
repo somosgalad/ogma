@@ -1,0 +1,39 @@
+---
+fonte: polibio-historias
+---
+
+## II.17.9-12
+> **Grego (Perseus, edição Büttner-Wobst, Teubner, 1893):** ᾤκουν δὲ κατὰ κώμας ἀτειχίστους, τῆς λοιπῆς κατασκευῆς ἄμοιροι καθεστῶτες. διὰ γὰρ τὸ στιβαδοκοιτεῖν καὶ κρεαφαγεῖν, ἔτι δὲ μηδὲν ἄλλο πλὴν τὰ πολεμικὰ καὶ τὰ κατὰ γεωργίαν: ἀσκεῖν ἁπλοῦς εἶχον τοὺς βίους, οὔτ᾽ ἐπιστήμης ἄλλης οὔτε τέχνης παρ᾽ αὐτοῖς τὸ παράπαν γινωσκομένης. ὕπαρξίς γε μὴν ἑκάστοις ἦν θρέμματα καὶ χρυσὸς διὰ τὸ μόνα ταῦτα κατὰ τὰς περιστάσεις ῥᾳδίως δύνασθαι πανταχῇ περιαγαγεῖν καὶ μεθιστάναι κατὰ τὰς αὑτῶν προαιρέσεις. περὶ δὲ τὰς ἑταιρείας μεγίστην σπουδὴν ἐποιοῦντο διὰ τὸ καὶ φοβερώτατον καὶ δυνατώτατον εἶναι παρ᾽ αὐτοῖς τοῦτον ὃς ἂν πλείστους ἔχειν δοκῇ τοὺς θεραπεύοντας καὶ συμπεριφερομένους αὐτῷ.
+>
+> **Inglês (Shuckburgh, 1889):** They lived in open villages, and without any permanent buildings. As they made their beds of straw or leaves, and fed on meat, and followed no pursuits but those of war and agriculture, they lived simple lives without being acquainted with any science or art whatever. Each man's property, moreover, consisted in cattle and gold; as they were the only things that could be easily carried with them, when they wandered from place to place, and changed their dwelling as their fancy directed. They made a great point, however, of friendship: for the man who had the largest number of clients or companions in his wanderings, was looked upon as the most formidable and powerful member of the tribe.
+
+- **Tradução (IA):** Moravam em aldeias sem muralhas, sem ter parte no restante do aparelhamento. Pois, como dormiam sobre palha e comiam carne, e não praticavam nada além da guerra e da agricultura, levavam vidas simples, sem que entre eles se conhecesse nenhuma outra ciência nem arte. A riqueza de cada um eram rebanhos e ouro, porque só essas coisas podiam, conforme as circunstâncias, levar facilmente para toda parte e mudar de lugar segundo a sua vontade. Davam o maior cuidado aos companheiros, porque entre eles era o mais temido e o mais poderoso aquele que parecesse ter mais servidores e acompanhantes.
+- **Sustenta:** Políbio descreve os celtas que tomaram o vale do Pó (norte da Itália): aldeias sem muralhas, vida simples de guerra e agricultura, riqueza em rebanhos e ouro, e poder medido pelo número de acompanhantes. Fala dos celtas da Itália, não da Gália inteira, e com o olhar de um grego que os acha sem "ciência nem arte", um juízo dele.
+- **Certeza:** atestado
+
+## II.28.3-8
+> **Grego (Perseus, edição Büttner-Wobst, Teubner, 1893):** οἱ δὲ Κελτοὶ τοὺς μὲν ἐκ τῶν Ἄλπεων Γαισάτους προσαγορευομένους ἔταξαν πρὸς τὴν ἀπ᾽ οὐρᾶς ἐπιφάνειαν, ᾗ προσεδόκων τοὺς περὶ τὸν Αἰμίλιον, ἐπὶ δὲ τούτοις τοὺς Ἴνσομβρας: [...] οἱ μὲν οὖν Ἴνσομβρες καὶ Βοῖοι τὰς ἀναξυρίδας ἔχοντες καὶ τοὺς εὐπετεῖς τῶν σάγων περὶ αὑτοὺς ἐξέταξαν. οἱ δὲ Γαισάται διά τε τὴν φιλοδοξίαν καὶ τὸ θάρσος ταῦτ᾽ ἀπορρίψαντες γυμνοὶ μετ᾽ αὐτῶν τῶν ὅπλων πρῶτοι τῆς δυνάμεως κατέστησαν, ὑπολαβόντες οὕτως ἔσεσθαι πρακτικώτατοι διὰ τό τινας τῶν τόπων βατώδεις ὄντας ἐμπλέκεσθαι τοῖς ἐφάμμασι καὶ παραποδίζειν τὴν τῶν ὅπλων χρείαν.
+>
+> **Inglês (Shuckburgh, 1889):** The Celts had stationed the Alpine tribe of the Gaesatae to face their enemies on the rear, and behind them the Insubres; [...] The Insubres and Boii were clothed in their breeches and light cloaks; but the Gaesatae from vanity and bravado threw these garments away, and fell in in front of the army naked, with nothing but their arms; believing that, as the ground was in parts encumbered with brambles, which might possibly catch in their clothes and impede the use of their weapons, they would be more effective in this state.
+
+- **Tradução (IA):** Os celtas puseram os chamados gesatas, vindos dos Alpes, voltados para a retaguarda, por onde esperavam as tropas de Emílio, e atrás deles os ínsubres; [...] Os ínsubres e os boios entraram em formação vestindo as bragas e os sagos leves. Já os gesatas, por amor à glória e por audácia, jogaram fora essas roupas e se puseram nus, só com as armas, na frente do exército, julgando que assim seriam mais eficazes, porque alguns trechos do terreno, cheios de espinheiros, poderiam prender as roupas e atrapalhar o uso das armas.
+- **Sustenta:** Na batalha de Télamon (Itália, 225 a.C.), Políbio diz que os gesatas, celtas vindos dos Alpes, lutaram nus na linha da frente, enquanto ínsubres e boios usavam bragas (calças) e sagos (capas). Os motivos ("amor à glória", espinheiros) são a explicação de Políbio, que escreve cerca de setenta anos depois da batalha.
+- **Certeza:** atestado
+
+## II.28.10
+> **Grego (Perseus, edição Büttner-Wobst, Teubner, 1893):** ἐν δὲ τούτῳ τῷ καιρῷ συνέβη Γάιον μὲν τὸν ὕπατον παραβόλως ἀγωνιζόμενον ἐν χειρῶν νόμῳ τελευτῆσαι τὸν βίον, τὴν δὲ κεφαλὴν αὐτοῦ πρὸς τοὺς βασιλέας ἐπανενεχθῆναι τῶν Κελτῶν:
+>
+> **Inglês (Shuckburgh, 1889):** In the midst of it the Consul Gaius fell, fighting with reckless bravery in the thick of the battle, and his head was brought to the king of the Celts.
+
+- **Tradução (IA):** Nesse momento aconteceu que o cônsul Caio, lutando com temeridade no corpo a corpo, perdeu a vida, e a cabeça dele foi levada aos reis dos celtas.
+- **Sustenta:** Políbio conta que, em Télamon, a cabeça do cônsul romano morto foi levada aos reis dos celtas. O grego diz "reis" (no plural); a tradução inglesa traz "king", no singular. Seguimos o grego.
+- **Certeza:** atestado
+
+## II.29.5-8
+> **Grego (Perseus, edição Büttner-Wobst, Teubner, 1893):** τούς γε μὴν Ῥωμαίους τὰ μὲν εὐθαρσεῖς ἐποίει τὸ μέσους καὶ πάντοθεν περιειληφέναι τοὺς πολεμίους, τὰ δὲ πάλιν ὁ κόσμος αὐτοὺς καὶ θόρυβος ἐξέπληττε τῆς τῶν Κελτῶν δυνάμεως. ἀναρίθμητον μὲν γὰρ ἦν τὸ τῶν βυκανητῶν καὶ σαλπιγκτῶν πλῆθος. οἷς ἅμα τοῦ παντὸς στρατοπέδου συμπαιανίζοντος τηλικαύτην καὶ τοιαύτην συνέβαινε γίνεσθαι κραυγὴν ὥστε μὴ μόνον τὰς σάλπιγγας καὶ τὰς δυνάμεις, ἀλλὰ καὶ τοὺς παρακειμένους τόπους συνηχοῦντας ἐξ αὑτῶν δοκεῖν προΐεσθαι φωνήν. ἐκπληκτικὴ δ᾽ ἦν καὶ τῶν γυμνῶν προεστώτων ἀνδρῶν ἥ τ᾽ ἐπιφάνεια καὶ κίνησις, ὡς ἂν διαφερόντων ταῖς ἀκμαῖς καὶ τοῖς εἴδεσι. πάντες δ᾽ οἱ τὰς πρώτας κατέχοντες σπείρας χρυσοῖς μανιάκαις καὶ περιχείροις ἦσαν κατακεκοσμημένοι.
+>
+> **Inglês (Shuckburgh, 1889):** The Romans, on the other hand, while encouraged by having got their enemy between two of their own armies, were at the same time dismayed by the ornaments and clamour of the Celtic host. For there were among them such innumerable horns and trumpets, which were being blown simultaneously in all parts of their army, and their cries were so loud and piercing, that the noise seemed not to come merely from trumpets and human voices, but from the whole country-side at once. Not less terrifying was the appearance and rapid movement of the naked warriors in the van, which indicated men in the prime of their strength and beauty: while all the warriors in the front ranks were richly adorned with gold necklaces and bracelets.
+
+- **Tradução (IA):** Os romanos, por sua vez, ganhavam ânimo por terem cercado os inimigos pelo meio e por todos os lados, mas, por outro lado, o adorno e o tumulto do exército dos celtas os assustavam. Pois era incontável o número de tocadores de trompa e de trombeta, e, como o exército inteiro cantava junto o grito de guerra, levantava-se um clamor tão grande que pareciam soltar a voz não só as trombetas e as tropas, mas também os lugares vizinhos, ecoando. Assustadores eram também o aspecto e o movimento dos homens nus postados à frente, que se destacavam pelo vigor e pela beleza. Todos os que ocupavam as primeiras fileiras estavam enfeitados com colares (maniákai) e braceletes de ouro.
+- **Sustenta:** Políbio descreve o exército celta em Télamon: muitas trompas e trombetas, grito de guerra, guerreiros nus na frente e, nas primeiras fileiras, colares e braceletes de ouro. A palavra grega para os colares é maniákēs; o texto não descreve a forma deles. É relato de um grego, do lado romano.
+- **Certeza:** atestado

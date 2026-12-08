@@ -104,14 +104,31 @@ test("recusa tradução nossa sem marca de IA nem revisor", () => {
   assert.match(verificarCerebro(raiz).join("\n"), /tradução sem a marca/);
 });
 
-test("recusa termo do glossário que cita fonte inexistente", () => {
-  const raiz = cerebro({ "glossario/druida.yaml": "id: druida\ntermo: Druida\ndefinicao: x\nfontes: [sumida]\n" });
+const termo = (definicao: string) => `id: druida\ntermo: Druida\ndefinicao: "${definicao}"\n`;
+
+test("recusa termo do glossário sem fonte ou com fonte inexistente", () => {
+  assert.match(verificarCerebro(cerebro({ "glossario/druida.yaml": termo("Sacerdote.") })).join("\n"), /sem fonte/);
+  const raiz = cerebro({ "glossario/druida.yaml": termo("Sacerdote [[fonte:sumida, I.1]].") });
   assert.match(verificarCerebro(raiz).join("\n"), /fonte "sumida" não existe/);
 });
 
 // --- Fichamento obrigatório (issue #11): a aula só cita passagem que já foi fichada ---
 
 const FICHA_CESAR = `---\nfonte: cesar\n---\n\n## VI.14\n> They are said there to learn by heart a great number of verses.\n\n- **Certeza:** atestado\n`;
+
+test("glossário só cita passagem fichada, com local", () => {
+  const base = { "fontes/cesar.yaml": FONTE_CESAR, "fichamentos/cesar.md": FICHA_CESAR };
+  const sem = verificarCerebro(cerebro({ ...base, "glossario/druida.yaml": termo("Sacerdote [[fonte:cesar]].") }));
+  assert.match(sem.join("\n"), /sem local/);
+  const outro = verificarCerebro(
+    cerebro({ ...base, "glossario/druida.yaml": termo("Sacerdote [[fonte:cesar, VI.13]].") }),
+  );
+  assert.match(outro.join("\n"), /não fichado/);
+  const certo = verificarCerebro(
+    cerebro({ ...base, "glossario/druida.yaml": termo("Sacerdote [[fonte:cesar, VI.14]].") }),
+  );
+  assert.deepEqual(certo, []);
+});
 
 test("lê os blocos do fichamento pelo local", () => {
   const blocos = lerFichamento(FICHA_CESAR);

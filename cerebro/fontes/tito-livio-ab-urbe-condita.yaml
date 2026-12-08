@@ -1,0 +1,14 @@
+# Fonte antiga (romana) sobre os celtas, registrada para o glossário (issue #17).
+id: tito-livio-ab-urbe-condita
+tipo: livro
+titulo: "Ab Urbe Condita (História de Roma), livro VII"
+autores: ["Tito Lívio"]
+ano: "c. 27 a.C. - 17 d.C."
+idioma: la
+link: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0163:book=7:chapter=10"
+edicao: "Original latino: Titi Livi Ab Urbe Condita, ed. C. F. Walters e R. S. Conway, Oxford, Oxford University Press, 1919 (via Perseus Digital Library; o Perseus grafa u no lugar de v, como a edição). Tradução inglesa de apoio: Livy, Books V, VI and VII, trad. B. O. Foster, Loeb Classical Library, Londres, Heinemann, e Cambridge (Mass.), Harvard University Press, 1924 (via Perseus)."
+tradutor: "B. O. Foster (inglês, 1924); a tradução para o português é nossa, feita com IA a partir do latim."
+resumo: "História de Roma desde a fundação, escrita por Tito Lívio no tempo de Augusto. O livro VII conta o duelo de Tito Mânlio com um gaulês (datado de 361 a.C. pela tradução de apoio), que explica o sobrenome Torquato, \"o do torque\"."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08
