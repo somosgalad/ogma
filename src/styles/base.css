@@ -234,3 +234,19 @@ img { max-width: 100%; }
   .peca { grid-template-columns: 1fr; }
   .peca__foto { position: static; }
 }
+
+/* ---------- Busca ---------- */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.busca input {
+  width: 100%; max-width: 40rem; padding: 16px 0; margin-top: 8px;
+  font: inherit; font-size: clamp(1.2rem, 2vw, 1.6rem); color: var(--osso);
+  background: none; border: 0; border-bottom: 1px solid #3a454d; border-radius: 0;
+  transition: border-color 0.2s;
+}
+.busca input::placeholder { color: #6c767c; }
+.busca input:focus { outline: none; border-bottom-color: var(--gelo); }
+.resultados { margin-top: 24px; }
+.resultados:empty { border-top: 0; }
+.resultados .sobre mark { background: none; color: var(--osso); font-weight: 700; }
+.resultado-tipo { margin-left: 10px; font-family: var(--texto); font-weight: 400; color: var(--gelo); font-size: 14px; white-space: nowrap; }
+.busca input::-webkit-search-cancel-button { -webkit-appearance: none; } /* Esc já limpa o campo */

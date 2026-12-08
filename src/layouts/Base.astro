@@ -20,12 +20,13 @@ const {
 } = Astro.props;
 
 // Marca no menu a seção em que a pessoa está (aria-current), para leitor de tela e para o destaque visual.
-const caminho = Astro.url.pathname;
+const caminho = Astro.url.pathname.replace(/\.html$/, ""); // no build as páginas viram arquivos .html
 const menu = [
   { href: "/celtas", nome: "Aulas" },
   { href: "/biblioteca", nome: "Biblioteca" },
   { href: "/pecas", nome: "Peças" },
   { href: "/como-pesquisamos", nome: "Como pesquisamos" },
+  { href: "/busca", nome: "Buscar" },
 ];
 const atual = (href: string) => caminho === href || caminho.startsWith(`${href}/`);
 ---

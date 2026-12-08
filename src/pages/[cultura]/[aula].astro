@@ -33,16 +33,16 @@ const notas = await Promise.all(
 const base = `/${aula.data.cultura}`;
 ---
 <Base titulo={aula.data.titulo} descricao={aula.data.resumo}>
-  <article class="pagina">
+  <article class="pagina" data-pagefind-body data-pagefind-meta="tipo:Aula">
     <header class="cabeca">
-      <p class="onde"><a href={base}>{cultura?.data.nome}</a>, aula {aula.data.ordem} de {irmas.length}</p>
+      <p class="onde" data-pagefind-ignore><a href={base}>{cultura?.data.nome}</a>, aula {aula.data.ordem} de {irmas.length}</p>
       <h1>{aula.data.titulo}</h1>
       <p class="resumo">{aula.data.resumo}</p>
     </header>
 
     <div class="texto" set:html={html} />
 
-    <section class="fontes-da-aula" aria-labelledby="fontes-titulo">
+    <section class="fontes-da-aula" aria-labelledby="fontes-titulo" data-pagefind-ignore>
       <h2 id="fontes-titulo" class="secao-titulo">Fontes desta aula</h2>
       <ol>
         {notas.map((n) => (
@@ -59,7 +59,7 @@ const base = `/${aula.data.cultura}`;
       </p>
     </section>
 
-    <nav class="vizinhas" aria-label="Outras aulas">
+    <nav class="vizinhas" aria-label="Outras aulas" data-pagefind-ignore>
       {anterior && (
         <a href={`${base}/${slugAula(anterior.id)}`}><small>Aula anterior</small><span>{anterior.data.titulo}</span></a>
       )}

@@ -14,12 +14,12 @@ const fontes = peca.fontes?.length ? await getEntries(peca.fontes.map((id) => ({
 const licenca = LICENCA[peca.licenca];
 ---
 <Base titulo={peca.titulo} descricao={`${peca.titulo}: ${peca.datacao}. ${peca.acervo}.`}>
-  <article class="pagina peca">
+  <article class="pagina peca" data-pagefind-body data-pagefind-meta="tipo:Peça">
     <figure class="peca__foto">
       <img src={peca.imagem_url} alt={peca.titulo} referrerpolicy="no-referrer" />
     </figure>
     <div class="peca__texto">
-      <p class="onde"><a href="/pecas">Peças</a></p>
+      <p class="onde" data-pagefind-ignore><a href="/pecas">Peças</a></p>
       <h1 class="titulo">{peca.titulo}</h1>
       {peca.reconstrucao_moderna && <p class="nota">Reconstrução moderna, não é a peça antiga.</p>}
       <dl class="ficha">

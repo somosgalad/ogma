@@ -27,9 +27,9 @@ const DIREITO = {
 const ehLink = (s?: string) => !!s && /^https?:\/\//.test(s);
 ---
 <Base titulo={fonte.titulo} descricao={fonte.resumo ?? `Ficha de ${fonte.titulo} na biblioteca do Ogma.`}>
-  <article class="pagina">
+  <article class="pagina" data-pagefind-body data-pagefind-meta="tipo:Fonte">
     <header class="cabeca">
-      <p class="onde"><a href="/biblioteca">Biblioteca</a>, {UMA_CATEGORIA[fonte.categoria].toLowerCase()}</p>
+      <p class="onde" data-pagefind-ignore><a href="/biblioteca">Biblioteca</a>, {UMA_CATEGORIA[fonte.categoria].toLowerCase()}</p>
       <h1 class="titulo-longo">{fonte.titulo}</h1>
       {fonte.resumo && <p class="resumo resumo-largo">{fonte.resumo}</p>}
     </header>
