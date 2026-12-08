@@ -56,7 +56,7 @@ test("HTML cru e link javascript: do Markdown não viram código na página", ()
 
 test("obra lado a lado: cada parágrafo traz o inglês e a nossa tradução, verso a verso", () => {
   const trechos = obraLadoALado("imram-brain-meyer-1895");
-  assert.equal(trechos.length, 30);
+  assert.equal(trechos.length, 66);
   assert.equal(trechos[0].local, "§ 1 (p. 2)");
   const quadra = trechos.find((t) => t.local.startsWith("§ 3 "));
   assert.match(quadra?.original ?? "", /apple-tree from Emain<br \/>/);

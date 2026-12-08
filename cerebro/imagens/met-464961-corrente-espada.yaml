@@ -1,0 +1,13 @@
+id: met-464961-corrente-espada
+titulo: "Corrente de espada"
+titulo_original: "Sword Chain"  # nome como está no acervo do Met
+cultura: celtas
+datacao: "séc. IV a.C."
+acervo: "The Metropolitan Museum of Art, Nova York · Gift of J. Pierpont Morgan, 1917"
+link: https://www.metmuseum.org/art/collection/search/464961
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/md/web-large/sf17-191-256s1.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/464961
+material: "Liga de cobre"
+fontes: [acervo-met-celtic]

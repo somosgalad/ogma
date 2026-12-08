@@ -29,7 +29,7 @@ const pagina = (local: string) => local.match(/\(([^)]+)\)/)?.[1] ?? "";
     </header>
     {obra && (
       <p class="nota obra-aviso" data-pagefind-ignore>
-        Por enquanto, os parágrafos {numero(trechos[0]?.local ?? "")} a {numero(trechos.at(-1)?.local ?? "")}. O original em irlandês antigo entra depois de transcrito e conferido contra as <a href={obra.texto_base}>páginas digitalizadas</a>.
+        Aqui estão os parágrafos {numero(trechos[0]?.local ?? "")} a {numero(trechos.at(-1)?.local ?? "")} da tradução inglesa. O original em irlandês antigo não está nesta página: ele pode ser lido nas <a href={obra.texto_base}>páginas digitalizadas</a> da edição.
       </p>
     )}
     <div class="lado-a-lado" role="list">

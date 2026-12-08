@@ -11,6 +11,7 @@ export default {
     const url = new URL(pedido.url);
     if (url.protocol === "http:") {
       url.protocol = "https:";
+      url.port = ""; // porta que veio no cabeçalho Host não volta no endereço (achado BAIXO do Ares)
       return Response.redirect(url.toString(), 301); // 301: o navegador guarda e não pergunta de novo
     }
     return env.ASSETS.fetch(pedido);
