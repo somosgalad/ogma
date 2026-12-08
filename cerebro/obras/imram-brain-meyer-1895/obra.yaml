@@ -1,11 +1,12 @@
 # Obra de domínio público (Meyer, 1895). Primeira obra lado a lado do Ogma (issue #16), escolhida pelo Claude
-# em 08/12/2026: é curta, numerada por parágrafo (§) e já está no cérebro.
+# em 08/12/2026: é curta, numerada por parágrafo (§) e já está no cérebro. Completa desde 08/12/2026: os §§ 31-66
+# (viagem de Bran, canto de Manannán e volta à Irlanda) foram conferidos um a um contra as páginas 16-34 digitalizadas.
 fonte: imram-brain-meyer-1895
 texto_base: https://archive.org/details/voyageofbransono01meye
 # Tradução nossa, feita com IA a partir da tradução inglesa de Meyer, ainda sem revisão humana.
 traducao_nossa: true
 traducao_ia: true
-# Texto em trechos.md: um bloco "## §N" por parágrafo, com a tradução-base (inglês de Meyer) e a nossa.
+# Texto em trechos.md (pp. 2-34): um bloco "## §N" por parágrafo, com a tradução-base (inglês de Meyer) e a nossa.
 # O original em irlandês antigo ainda não entrou: o OCR da edição de 1895 mistura as notas de rodapé no texto,
 # e ele só entra depois de transcrito e conferido contra as páginas digitalizadas.
-trechos: "§§ 1-30 (o canto da mulher do Outromundo)"
+trechos: "§§ 1-66 (texto completo da tradução de Meyer)"
