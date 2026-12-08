@@ -45,6 +45,13 @@ ogma/
 | **Biome** | revisão do código (o mesmo das outras plataformas) |
 | **Cloudflare Pages** | publica sozinho a partir do `main`, prévia por PR, sem teto de 1 GB para imagens, domínio já está lá |
 
+## Publicação no Cloudflare Pages
+
+- Comando de build: `npm run build` · pasta de saída: `dist`.
+- Versão do Node: `.node-version` (24), a mesma do Mac e da verificação automática. O Node 24 roda as
+  travas em TypeScript direto, sem compilar.
+- O Cloudflare publica o `main` em ogma.galad.dev.br e gera uma prévia para cada PR.
+
 ## Como uma mudança chega ao ar
 
 1. Issue (com "como isso serve ao objetivo" e "como conferir").
