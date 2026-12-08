@@ -1,7 +1,15 @@
 // Testes da ponte entre o cérebro e as páginas (src/lib/cerebro.ts).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ancora, aulaEmHtml, definicaoEmHtml, obraLadoALado, slugAula, trechosDa } from "../src/lib/cerebro.ts";
+import {
+  ancora,
+  aulaEmHtml,
+  autorCurto,
+  definicaoEmHtml,
+  obraLadoALado,
+  slugAula,
+  trechosDa,
+} from "../src/lib/cerebro.ts";
 
 test("endereço da aula tira o número de ordem", () => {
   assert.equal(slugAula("celtas/aulas/02-druidas"), "druidas");
@@ -66,4 +74,11 @@ test("definição do glossário mostra a fonte por extenso, com link ao trecho",
     html,
     'Sacerdote <em>gaulês</em> (<a class="cita-curta" href="/biblioteca/cesar#vi-13">César, VI.13</a>).',
   );
+});
+
+test("citações vizinhas do glossário dividem um parêntese; autor curto", () => {
+  const html = definicaoEmHtml("Costume [[fonte:a, I.1]] [[fonte:b, II.2]].", (f) => f.toUpperCase());
+  assert.match(html, /^Costume \(<a [^>]+>A, I\.1<\/a>; <a [^>]+>B, II\.2<\/a>\)\.$/);
+  assert.equal(autorCurto(["Caio Plínio Segundo (Plínio, o Velho)"]), "Caio Plínio Segundo");
+  assert.equal(autorCurto(["John O'Donovan (tradutor)", "Whitley Stokes (editor)"]), "John O'Donovan e outros");
 });

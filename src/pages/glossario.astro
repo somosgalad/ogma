@@ -3,10 +3,10 @@
 // que a sustenta (a trava do cérebro recusa definição sem fonte).
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { definicaoEmHtml } from "../lib/cerebro.ts";
+import { autorCurto, definicaoEmHtml } from "../lib/cerebro.ts";
 
 const fontes = new Map((await getCollection("fontes")).map((f) => [f.data.id, f.data]));
-const autoresDe = (id: string) => fontes.get(id)?.autores.join(" e ") ?? id;
+const autoresDe = (id: string) => autorCurto(fontes.get(id)?.autores ?? [id]);
 const termos = (await getCollection("glossario"))
   .map((t) => t.data)
   .sort((a, b) => a.termo.localeCompare(b.termo, "pt"));

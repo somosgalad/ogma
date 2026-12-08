@@ -137,12 +137,24 @@ export function definicaoEmHtml(texto: string, autoresDe: (fonte: string) => str
     citacoes.push(extrairCitacoes(bruto)[0]);
     return `CITA${citacoes.length - 1}FIM`;
   });
-  return marked.parseInline(marcado, { async: false }).replace(/CITA(\d+)FIM/g, (_, i) => {
+  const link = (i: string) => {
     const { fonte, local } = citacoes[Number(i)];
     const href = `/biblioteca/${fonte}${local ? `#${ancora(local)}` : ""}`;
     const rotulo = [autoresDe(fonte), local].filter(Boolean).join(", ");
-    return ` (<a class="cita-curta" href="${escapar(href)}">${escapar(rotulo)}</a>)`;
+    return `<a class="cita-curta" href="${escapar(href)}">${escapar(rotulo)}</a>`;
+  };
+  // Citações vizinhas dividem um só parêntese: "(Estrabão, IV.4.5; Diodoro, V.29.4-5)".
+  return marked.parseInline(marcado, { async: false }).replace(/(?:CITA\d+FIM\s*)+/g, (grupo) => {
+    const links = [...grupo.matchAll(/CITA(\d+)FIM/g)].map((m) => link(m[1]));
+    return ` (${links.join("; ")})${/\s$/.test(grupo) ? " " : ""}`;
   });
+}
+
+// Nome curto de quem escreveu, para citar no meio do texto: o primeiro autor, sem o que vem entre parênteses
+// ("Caio Plínio Segundo (Plínio, o Velho)" vira "Caio Plínio Segundo"), e "e outros" quando há mais de um.
+export function autorCurto(autores: string[]): string {
+  const primeiro = (autores[0] ?? "").replace(/\s*\([^)]*\)/g, "").trim();
+  return autores.length > 1 ? `${primeiro} e outros` : primeiro;
 }
 
 // Obras inteiras em domínio público (cerebro/obras/<id>/obra.yaml): fonte → onde está o texto completo.
