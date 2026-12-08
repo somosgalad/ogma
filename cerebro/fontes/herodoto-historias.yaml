@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: herodoto-historias
+tipo: livro
+titulo: "Historiai (Histórias), livro II"
+autores: ["Heródoto de Halicarnasso"]
+ano: "c. 430 a.C."
+idioma: grc
+link: "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0016.tlg001.perseus-grc2/"
+edicao: "Original grego e tradução inglesa: Herodotus, ed. e trad. A. D. Godley, Londres, Heinemann, e Cambridge (Mass.), Harvard University Press, Loeb Classical Library, 1920-1925 (via Perseus Digital Library); o inglês do Perseus é marcado como \"modernizado\"."
+tradutor: "A. D. Godley (inglês, 1920); a tradução para o português é nossa, feita com IA a partir do grego."
+resumo: "Obra em prosa grega, do século V a.C., sobre os povos do mundo conhecido e as guerras entre gregos e persas. No livro II, ao tratar das fontes do Nilo, Heródoto compara o curso do Danúbio e cita os Keltoi."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: amiano-historias
+tipo: livro
+titulo: "Res Gestae (Histórias), livro XV"
+autores: ["Amiano Marcelino"]
+ano: "séc. IV d.C."
+idioma: la
+link: "https://www.thelatinlibrary.com/ammianus/15.shtml"
+edicao: "Texto latino de The Latin Library, página \"Ammianus: Liber XV\", que não indica a edição impressa de origem; por isso a ficha fica como \"protegido\" por cautela e só trechos curtos são fichados. Numeração: capítulo e parágrafo, como na página. A tradução de Rolfe (Loeb, 1935, LacusCurtius) foi consultada só para conferir o sentido e não é reproduzida."
+tradutor: "Tradução para o português nossa, feita com IA a partir do latim."
+resumo: "História de Roma escrita em latim por um oficial do século IV, continuação de Tácito. No capítulo 9 do livro XV, Amiano faz um excurso sobre a origem dos gauleses e fala de bardos, euhages e druidas, citando Timágenes como fonte."
+direito_autoral: protegido   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

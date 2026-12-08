@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: tacito-anais
+tipo: livro
+titulo: "Annales (Anais), livro XIV"
+autores: ["Públio Cornélio Tácito"]
+ano: "c. 115 d.C."
+idioma: la
+link: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi1351/phi005/phi1351.phi005.perseus-lat2.xml"
+edicao: "Original latino: Cornelii Taciti Annalium ab excessu divi Augusti libri, ed. C. D. Fisher, Oxford, Clarendon Press, 1906 (via Perseus Digital Library). Tradução inglesa de apoio: Church e Brodribb, Macmillan, 1869 (via Perseus)."
+tradutor: "A. J. Church e W. J. Brodribb (inglês, 1869); a tradução para o português é nossa, feita com IA a partir do latim."
+resumo: "Crônica de Tácito sobre o Império Romano desde a morte de Augusto até Nero. O livro XIV traz o ataque romano à ilha de Mona, na Britânia, onde druidas e mulheres de tochas enfrentaram o exército de Suetônio Paulino."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

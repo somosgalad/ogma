@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: estrabao-geografia
+tipo: livro
+titulo: "Geographica (Geografia), livro IV"
+autores: ["Estrabão"]
+ano: "séc. I a.C. - séc. I d.C."
+idioma: grc
+link: "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0099.tlg001.perseus-grc2/"
+edicao: "Original grego: Strabonis Geographica, ed. August Meineke, Leipzig, Teubner, 1877 (via Perseus Digital Library). Tradução inglesa de apoio: The Geography of Strabo, Londres, Henry G. Bohn, 1854-1857 (via Perseus). A numeração IV.4.x segue a tradução inglesa do Perseus."
+tradutor: "H. C. Hamilton e W. Falconer (inglês, 1854-1857); a tradução para o português é nossa, feita com IA a partir do grego."
+resumo: "Descrição geográfica do mundo conhecido, escrita por um geógrafo grego do tempo de Augusto e Tibério. O livro IV trata da Gália (Céltica), de seus povos, costumes e crenças, apoiando-se em autores anteriores como Posidônio."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

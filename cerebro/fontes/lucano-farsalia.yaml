@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: lucano-farsalia
+tipo: livro
+titulo: "Pharsalia (Farsália), livro I"
+autores: ["Marco Aneu Lucano"]
+ano: "c. 65 d.C."
+idioma: la
+link: "https://scaife.perseus.org/reader/urn:cts:latinLit:phi0917.phi001.perseus-lat2/"
+edicao: "Original latino: Pharsaliae libri X, ed. K. H. Weise, Leipzig, 1835 (via Perseus Digital Library); versos numerados como no Perseus. Tradução inglesa de apoio, em verso: Pharsalia, E. Ridley, Londres, Longmans, Green and Co., 1905 (via Perseus), sem numeração de versos. O texto digitalizado inglês traz notas do tradutor no meio do poema, omitidas aqui com [...]."
+tradutor: "Sir Edward Ridley (inglês, 1905); a tradução para o português é nossa, feita com IA a partir do latim."
+resumo: "Poema épico latino sobre a guerra civil entre César e Pompeu. No livro I, o catálogo das tropas de César inclui os povos da Gália e cita seus deuses, bardos e druidas."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

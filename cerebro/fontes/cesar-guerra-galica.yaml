@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: cesar-guerra-galica
+tipo: livro
+titulo: "Commentarii de Bello Gallico (A Guerra da Gália)"
+autores: ["Caio Júlio César"]
+ano: "c. 50 a.C."
+idioma: la
+link: "https://scaife.perseus.org/reader/urn:cts:latinLit:phi0448.phi001.perseus-lat2/"
+edicao: "Original latino: C. Iuli Commentarii Rerum in Gallia Gestarum, ed. T. Rice Holmes, Oxford, Clarendon Press, 1914 (via Perseus Digital Library). Tradução inglesa de apoio: Caesar's Commentaries, Harper and Brothers, Nova York, 1870 (via Perseus)."
+tradutor: "W. A. McDevitte e W. S. Bohn (inglês, 1869-1870); a tradução para o português é nossa, feita com IA a partir do latim."
+resumo: "Relato de César, general romano, sobre suas campanhas na Gália (58-50 a.C.). O livro VI traz o célebre excurso sobre os costumes dos gauleses e dos germanos, com a descrição dos druidas, dos deuses e dos sacrifícios. É texto de um conquistador, escrito para o público de Roma."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

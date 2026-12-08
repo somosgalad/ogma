@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: pomponio-mela-corografia
+tipo: livro
+titulo: "De Chorographia (Corografia), livro III"
+autores: ["Pompônio Mela"]
+ano: "c. 43 d.C."
+idioma: la
+link: "https://www.thelatinlibrary.com/pomponius3.html"
+edicao: "Texto latino de The Latin Library, página \"Pomponius Mela, De Chorographia III\", que não indica a edição impressa de origem; por isso a ficha fica como \"protegido\" por cautela e só trechos curtos são fichados. Numeração dos parágrafos: a da página."
+tradutor: "Tradução para o português nossa, feita com IA a partir do latim; não há tradução inglesa de domínio público conferida."
+resumo: "Descrição geográfica em latim, de um autor da Hispânia, do mundo conhecido. O livro III trata das costas do oceano; nos parágrafos 14-15, ao falar da Gália, Mela cita os druidas como mestres de sabedoria."
+direito_autoral: protegido   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08
