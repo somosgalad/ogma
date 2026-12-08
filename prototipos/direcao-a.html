@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ogma · Direção A, Pedra de marco (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens de estrutura (iguais nas duas direções) ---------- */
+:root {
+  --trilho: 15rem; --trilho-fechado: 4.5rem; --nota: 21rem; --coluna: 40rem;
+  --e1: .25rem; --e2: .5rem; --e3: .75rem; --e4: 1rem; --e5: 1.5rem; --e6: 2rem; --e7: 3rem; --e8: 4.5rem;
+  --canto: 12px; --canto-campo: 10px;
+  --linha-certeza: 2px;
+}
+/* ---------- Tokens da direção A: pedra calcária, tema claro fixo ---------- */
+:root {
+  color-scheme: light;
+  --fundo: #DCDAD3;
+  --fundo-2: #E6E4DE;      /* folha de leitura, um tom acima da pedra */
+  --texto: #23272A;
+  --texto-2: #4B5054;
+  --acao: #3F7A70;         /* pátina de bronze */
+  --acao-texto: #F4F3EF;
+  --hipotese: #7A8540;     /* líquen, reservado ao nível "hipótese" */
+  --linha: #9A978E;
+  --entalhe: #23272A;      /* cor dos traços do ogam */
+  --f-titulo: "Archivo", system-ui, sans-serif;
+  --f-texto: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--f-texto); color: var(--texto); background: var(--fundo);
+  font-size: 1.0625rem; line-height: 1.6;
+  /* pedra: manchas largas e suaves, sem padrão repetido */
+  background-image:
+    radial-gradient(60rem 40rem at 12% 8%, rgb(255 255 255 / .35), transparent 70%),
+    radial-gradient(50rem 36rem at 88% 60%, rgb(120 118 105 / .14), transparent 70%),
+    radial-gradient(30rem 24rem at 40% 95%, rgb(90 100 80 / .10), transparent 70%);
+  background-attachment: fixed;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--acao); outline-offset: 3px; }
+
+/* ---------- Abertura ---------- */
+.abertura {
+  min-height: 100svh; display: grid; grid-template-rows: 1fr auto 1fr;
+  padding: var(--e6) var(--e5); overflow-x: clip;
+}
+.abertura__pedra { grid-row: 2; display: grid; gap: var(--e6); justify-items: start;
+  width: min(100%, 72rem); margin-inline: auto; }
+.ogam-grande { width: min(100%, 40rem); height: auto; display: block; overflow: visible; }
+.ogam-grande .guia { stroke: var(--entalhe); stroke-width: 3; }
+.ogam-grande .traco { stroke: var(--entalhe); stroke-width: 9; stroke-linecap: round; }
+.ogam-grande .rotulo { fill: var(--texto-2); font: 600 15px var(--f-texto); letter-spacing: .04em; }
+.marca {
+  font-family: var(--f-titulo); font-weight: 750; font-stretch: 68%;
+  font-size: clamp(4.5rem, 14vw, 11rem); line-height: .85; letter-spacing: -.01em;
+}
+.abertura__frase { max-width: 34ch; font-size: clamp(1.125rem, 2vw, 1.375rem); color: var(--texto-2); }
+.botao {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: 0 var(--e5);
+  border-radius: var(--canto); background: var(--acao); color: var(--acao-texto);
+  font: 600 1.0625rem var(--f-texto); text-decoration: none; border: 0; cursor: pointer;
+}
+.botao:hover { filter: brightness(1.08); }
+
+/* ---------- Tela de aula: trilho | texto | margem ---------- */
+.menu-chave { position: absolute; opacity: 0; pointer-events: none; }
+.aula {
+  min-height: 100svh; display: grid;
+  grid-template-columns: var(--trilho) minmax(0, 1fr) var(--nota);
+  border-top: 1px solid var(--linha);
+}
+body:has(.menu-chave:checked) .aula { grid-template-columns: var(--trilho-fechado) minmax(0, 1fr) var(--nota); }
+
+.trilho {
+  position: sticky; top: 0; height: 100svh; padding: var(--e5) 0 var(--e5) var(--e4);
+  display: flex; flex-direction: column; gap: var(--e6);
+  border-right: 3px solid var(--entalhe);   /* a linha-guia do ogam */
+  overflow: hidden;
+}
+.trilho__marca { display: flex; align-items: center; gap: var(--e3); text-decoration: none; padding-right: var(--e4); }
+.trilho__marca svg { width: 2.75rem; flex: none; }
+.trilho__marca span { font: 750 1.5rem var(--f-titulo); font-stretch: 70%; }
+.trilho__cultura { font-size: .875rem; color: var(--texto-2); padding-right: var(--e4); }
+.trilho__cultura strong { display: block; color: var(--texto); font-size: 1rem; }
+.trilho nav ul { list-style: none; padding: 0; display: grid; gap: var(--e1); }
+.trilho nav a {
+  display: flex; align-items: center; min-height: 2.75rem; padding-right: var(--e4);
+  text-decoration: none; color: var(--texto-2); position: relative; white-space: nowrap;
+}
+.trilho nav a:hover { color: var(--texto); }
+.trilho nav a[aria-current="page"] { color: var(--texto); font-weight: 600; }
+/* item aberto: a própria linha-guia engrossa no trecho dele (não é letra de ogam) */
+.trilho nav a[aria-current="page"]::after {
+  content: ""; position: absolute; right: -3px; top: 0; bottom: 0; width: 7px; background: var(--acao);
+}
+.trilho__inicial { display: none; }
+.so-celular { display: none; }
+.recolher {
+  margin-top: auto; display: inline-flex; align-items: center; gap: var(--e2);
+  min-height: 2.75rem; padding: 0 var(--e3); margin-right: var(--e4);
+  border: 1px solid var(--linha); border-radius: var(--canto); cursor: pointer;
+  font-size: .9375rem; color: var(--texto-2); width: fit-content;
+}
+.recolher:hover { color: var(--texto); border-color: var(--texto-2); }
+body:has(.menu-chave:focus-visible) .recolher { outline: 3px solid var(--acao); outline-offset: 3px; }
+.recolher__seta { display: inline-block; width: .5rem; height: .5rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+body:has(.menu-chave:checked) .recolher__seta { transform: rotate(-135deg); }
+body:has(.menu-chave:checked) .trilho__texto { display: none; }
+body:has(.menu-chave:checked) .trilho__inicial { display: inline; font-family: var(--f-titulo); font-weight: 700; font-size: 1.125rem; }
+body:has(.menu-chave:checked) .trilho__marca span,
+body:has(.menu-chave:checked) .trilho__cultura { display: none; }
+
+.texto { padding: var(--e7) var(--e6) var(--e8); }
+.folha { max-width: var(--coluna); margin-inline: auto; }
+.aviso-prototipo { font-size: .875rem; color: var(--texto-2); border-left: 3px solid var(--linha); padding-left: var(--e3); margin-bottom: var(--e6); }
+.trilha-pagina { font-size: .9375rem; color: var(--texto-2); margin-bottom: var(--e3); }
+.trilha-pagina a { text-decoration-color: var(--linha); }
+h1 { font-family: var(--f-titulo); font-weight: 750; font-stretch: 75%; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1; margin-bottom: var(--e6); }
+.folha p { max-width: 66ch; margin-bottom: var(--e5); }
+
+/* citação: o sublinhado diz a certeza (cheio = atestado, tracejado = hipótese, pontilhado = tradição) */
+.cit {
+  font: inherit; color: var(--acao); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration-line: underline; text-decoration-thickness: var(--linha-certeza); text-underline-offset: .25em;
+  font-weight: 600; white-space: nowrap;
+}
+.cit--atestado { text-decoration-style: solid; }
+.cit--hipotese { text-decoration-style: dashed; color: var(--hipotese); }
+.cit--tradicao { text-decoration-style: dotted; }
+.cit[aria-expanded="true"] { background: rgb(63 122 112 / .14); border-radius: 4px; }
+
+.legenda { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e5); font-size: .875rem; color: var(--texto-2);
+  border-top: 1px solid var(--linha); padding-top: var(--e4); margin-top: var(--e6); }
+.legenda span::before { content: ""; display: inline-block; width: 1.75rem; margin-right: var(--e2); vertical-align: middle; border-top: var(--linha-certeza) solid var(--texto-2); }
+.legenda .l-hip::before { border-top-style: dashed; }
+.legenda .l-tra::before { border-top-style: dotted; }
+
+/* ---------- Nota na margem ---------- */
+.margem { border-left: 1px solid var(--linha); padding: var(--e7) var(--e5) var(--e5); }
+.nota { position: sticky; top: var(--e6); display: grid; gap: var(--e4); font-size: .9375rem; line-height: 1.55; }
+.nota__vazio { color: var(--texto-2); font-size: .9375rem; }
+.js .nota[hidden] { display: none; }
+.nota__cabeca { display: flex; justify-content: space-between; align-items: start; gap: var(--e3); }
+.nota h2 { font: 700 1.25rem/1.15 var(--f-titulo); font-stretch: 80%; }
+.nota__fechar { flex: none; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--linha); border-radius: var(--canto-campo);
+  background: none; color: var(--texto-2); font: 600 .875rem var(--f-texto); cursor: pointer; }
+.certeza { display: flex; align-items: center; gap: var(--e2); font-weight: 600; }
+.certeza::before { content: ""; width: 1.75rem; border-top: var(--linha-certeza) solid var(--acao); }
+.trecho { margin: 0; padding-left: var(--e4); border-left: 3px solid var(--entalhe); }
+.trecho p + p { margin-top: var(--e3); }
+.trecho__lingua { display: block; font-size: .8125rem; font-weight: 600; color: var(--texto-2); margin-bottom: var(--e1); }
+.trecho [lang="la"] { font-style: italic; }
+.ficha { display: grid; grid-template-columns: auto 1fr; gap: var(--e1) var(--e3); font-size: .875rem; color: var(--texto-2); }
+.ficha dt { font-weight: 600; color: var(--texto); }
+.nota a { color: var(--acao); font-weight: 600; text-underline-offset: .2em; }
+
+/* ---------- Movimento mínimo ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ogam-grande .traco { stroke-dasharray: 60; stroke-dashoffset: 60; animation: gravar .5s ease-out forwards; }
+  /* nth-of-type conta todas as <line>: a 1ª é a linha-guia, os traços vão da 2ª à 7ª */
+  .ogam-grande .traco:nth-of-type(3) { animation-delay: .15s; }
+  .ogam-grande .traco:nth-of-type(4) { animation-delay: .35s; }
+  .ogam-grande .traco:nth-of-type(5) { animation-delay: .5s; }
+  .ogam-grande .traco:nth-of-type(6) { animation-delay: .7s; }
+  .ogam-grande .traco:nth-of-type(7) { animation-delay: .9s; }
+  .nota:not([hidden]) { animation: abrir .22s ease-out; }
+  .aula { transition: grid-template-columns .2s ease; }
+}
+@keyframes gravar { to { stroke-dashoffset: 0; } }
+@keyframes abrir { from { opacity: 0; transform: translateX(8px); } }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1100px) {
+  .aula, body:has(.menu-chave:checked) .aula { grid-template-columns: var(--trilho-fechado) minmax(0, 1fr); }
+  .trilho__texto, .trilho__marca span, .trilho__cultura, .recolher { display: none; }
+  .trilho__inicial { display: inline; font-family: var(--f-titulo); font-weight: 700; font-size: 1.125rem; }
+  .margem { position: fixed; inset: auto 0 0 auto; width: min(26rem, 100%); max-height: 80svh; overflow: auto;
+    background: var(--fundo-2); border: 1px solid var(--linha); border-radius: var(--canto) var(--canto) 0 0;
+    padding: var(--e5); box-shadow: 0 -8px 30px rgb(35 39 42 / .18); }
+  .margem:not(:has(.nota:not([hidden]))) { display: none; }
+  .nota { position: static; }
+}
+@media (max-width: 640px) {
+  .aula, body:has(.menu-chave:checked) .aula { grid-template-columns: minmax(0, 1fr); }
+  .trilho { position: fixed; inset: auto 0 0 0; top: auto; height: auto; z-index: 5; padding: 0;
+    border-right: 0; border-top: 3px solid var(--entalhe); background: var(--fundo-2); flex-direction: row; }
+  .trilho__marca { display: none; }
+  .trilho nav { width: 100%; }
+  .trilho nav ul { grid-template-columns: repeat(5, 1fr); gap: 0; }
+  .trilho nav a { justify-content: center; padding: 0; min-height: 3.25rem; font-size: .8125rem; }
+  .trilho__texto { display: inline; } .trilho__inicial { display: none; }
+  .so-largo { display: none; } .so-celular { display: inline; }
+  .trilho nav a[aria-current="page"]::after { right: 0; left: 0; top: -3px; bottom: auto; width: auto; height: 6px; }
+  .texto { padding: var(--e6) var(--e4) 6rem; }
+  .margem { width: 100%; bottom: 3.4rem; }
+  .abertura { padding: var(--e5) var(--e4); }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Abertura ===== -->
+<header class="abertura">
+  <div class="abertura__pedra">
+    <!-- O G M A em ogam, conferido na Wikipedia "Ogham": onn = 2 traços perpendiculares cruzando a linha,
+         gort = 2 oblíquos cruzando, muin = 1 oblíquo cruzando, ailm = 1 perpendicular cruzando. -->
+    <svg class="ogam-grande" viewBox="0 0 640 150" role="img" aria-label="Ogma escrito em ogam: O, G, M, A">
+      <line class="guia" x1="-3000" y1="60" x2="3000" y2="60"/>
+      <line class="traco" x1="96"  y1="28" x2="96"  y2="92"/>
+      <line class="traco" x1="124" y1="28" x2="124" y2="92"/>
+      <line class="traco" x1="234" y1="104" x2="270" y2="16"/>
+      <line class="traco" x1="262" y1="104" x2="298" y2="16"/>
+      <line class="traco" x1="382" y1="104" x2="418" y2="16"/>
+      <line class="traco" x1="530" y1="28" x2="530" y2="92"/>
+      <text class="rotulo" x="110" y="140" text-anchor="middle">O</text>
+      <text class="rotulo" x="266" y="140" text-anchor="middle">G</text>
+      <text class="rotulo" x="400" y="140" text-anchor="middle">M</text>
+      <text class="rotulo" x="530" y="140" text-anchor="middle">A</text>
+    </svg>
+    <h1 class="marca">Ogma</h1>
+    <p class="abertura__frase">Culturas antigas estudadas a partir das fontes. Cada frase leva ao trecho de onde veio.</p>
+    <a class="botao" href="#aula">Entrar</a>
+  </div>
+</header>
+
+<!-- ===== Tela de aula ===== -->
+<input type="checkbox" id="menu-chave" class="menu-chave" aria-label="Recolher menu">
+<div class="aula" id="aula">
+  <aside class="trilho" aria-label="Navegação">
+    <a class="trilho__marca" href="#">
+      <svg viewBox="0 0 120 60" aria-hidden="true"><line x1="0" y1="30" x2="120" y2="30" stroke="currentColor" stroke-width="3"/>
+        <g stroke="currentColor" stroke-width="5" stroke-linecap="round">
+        <line x1="10" y1="16" x2="10" y2="44"/><line x1="20" y1="16" x2="20" y2="44"/>
+        <line x1="34" y1="50" x2="46" y2="10"/><line x1="46" y1="50" x2="58" y2="10"/>
+        <line x1="72" y1="50" x2="84" y2="10"/><line x1="104" y1="16" x2="104" y2="44"/></g></svg>
+      <span>Ogma</span>
+    </a>
+    <p class="trilho__cultura">Cultura<strong>Celtas</strong></p>
+    <nav>
+      <ul>
+        <li><a href="#" aria-current="page"><span class="trilho__inicial" aria-hidden="true">Au</span><span class="trilho__texto">Aulas</span></a></li>
+        <li><a href="#"><span class="trilho__inicial" aria-hidden="true">Bi</span><span class="trilho__texto">Biblioteca</span></a></li>
+        <li><a href="#"><span class="trilho__inicial" aria-hidden="true">Ga</span><span class="trilho__texto">Galeria</span></a></li>
+        <li><a href="#"><span class="trilho__inicial" aria-hidden="true">Bu</span><span class="trilho__texto">Busca</span></a></li>
+        <li><a href="#"><span class="trilho__inicial" aria-hidden="true">Mé</span><span class="trilho__texto"><span class="so-largo">Como pesquisamos</span><span class="so-celular">Método</span></span></a></li>
+      </ul>
+    </nav>
+    <label class="recolher" for="menu-chave"><span class="recolher__seta" aria-hidden="true"></span><span class="trilho__texto">Recolher</span></label>
+  </aside>
+
+  <main class="texto">
+    <article class="folha">
+      <p class="aviso-prototipo">Protótipo de aparência. O título é provisório; o parágrafo resume o fichamento de César, VI.14.</p>
+      <p class="trilha-pagina"><a href="#">Celtas</a> / <a href="#">Aulas</a></p>
+      <h1>Os druidas segundo César</h1>
+      <p>Segundo César, os druidas ficavam fora da guerra e não pagavam tributos como os demais. Muitos procuravam a instrução por vontade própria; outros eram enviados por pais e parentes. Ali aprendiam de cor um grande número de versos, e alguns ficavam vinte anos nesse aprendizado. A doutrina não era posta por escrito, embora nas contas públicas e privadas se usassem letras gregas. César atribui a eles ainda a crença de que as almas não morrem, mas passam depois da morte de um corpo a outro, e o ensino aos jovens sobre os astros, a grandeza do mundo e o poder dos deuses <button class="cit cit--atestado" type="button" aria-expanded="false" aria-controls="nota-vi14">César, VI.14</button>.</p>
+      <div class="legenda" aria-label="Como ler o sublinhado das citações">
+        <span>atestado nas fontes</span><span class="l-hip">hipótese de estudioso</span><span class="l-tra">tradição posterior</span>
+      </div>
+    </article>
+  </main>
+
+  <aside class="margem" aria-label="Fonte da citação">
+    <p class="nota__vazio">Clique numa citação para ver o trecho da fonte.</p>
+    <section class="nota" id="nota-vi14" aria-labelledby="nota-titulo" tabindex="-1">
+      <div class="nota__cabeca">
+        <h2 id="nota-titulo">Commentarii de Bello Gallico, VI.14</h2>
+        <button class="nota__fechar" type="button" aria-label="Fechar nota">Fechar</button>
+      </div>
+      <p class="certeza">Certeza: atestado</p>
+      <blockquote class="trecho">
+        <p lang="la"><span class="trecho__lingua">Latim</span>Druides a bello abesse consuerunt neque tributa una cum reliquis pendunt; militiae vacationem omniumque rerum habent immunitatem. [...] Magnum ibi numerum versuum ediscere dicuntur. Itaque annos nonnulli vicenos in disciplina permanent. Neque fas esse existimant ea litteris mandare, cum in reliquis fere rebus, publicis privatisque rationibus Graecis litteris utantur. [...]</p>
+        <p lang="en"><span class="trecho__lingua">Inglês (McDevitte e Bohn, 1869-1870)</span>The Druids do not go to war, nor pay tribute together with the rest; they have an exemption from military service and a dispensation in all matters. [...] They are said there to learn by heart a great number of verses; accordingly some remain in the course of training twenty years. Nor do they regard it lawful to commit these to writing, though in almost all other matters, in their public and private transactions, they use Greek characters. [...]</p>
+      </blockquote>
+      <dl class="ficha">
+        <dt>Autor</dt><dd>Caio Júlio César, c. 50 a.C.</dd>
+        <dt>Local</dt><dd>Livro VI, capítulo 14</dd>
+        <dt>Edição</dt><dd>T. Rice Holmes, Oxford, 1914 (Perseus)</dd>
+      </dl>
+      <a href="https://scaife.perseus.org/reader/urn:cts:latinLit:phi0448.phi001.perseus-lat2/" rel="noopener">Ler o original no Perseus</a>
+    </section>
+  </aside>
+</div>
+
+<script>
+// Sem JS a nota fica visível; com JS ela abre pela citação.
+document.documentElement.classList.add("js");
+const cit = document.querySelector(".cit"), nota = document.getElementById("nota-vi14"),
+      vazio = document.querySelector(".nota__vazio"), fechar = nota.querySelector(".nota__fechar");
+nota.hidden = true;
+function abrir(sim) {
+  nota.hidden = !sim; vazio.hidden = sim; cit.setAttribute("aria-expanded", sim);
+  (sim ? nota : cit).focus({ preventScroll: true });
+}
+cit.addEventListener("click", () => abrir(nota.hidden));
+fechar.addEventListener("click", () => abrir(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !nota.hidden) abrir(false); });
+</script>
+</body>
+</html>

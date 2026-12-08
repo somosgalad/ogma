@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ogma · Camadas (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Hanken+Grotesk:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Conceito: um corte de escavação. Rolar é descer no tempo.
+   Cada camada tem a cor de um solo real, a sua época, as fontes e as peças que saíram dela.
+   Quanto mais fundo, mais perto dos celtas antigos; a letra vai se estreitando, comprimida pela terra.
+   A citação abre como um "testemunho": a amostra cilíndrica que se tira do solo, e quem viu e contou. */
+:root {
+  --verdete: #3F8F7E;      /* pátina do bronze: a única cor de ação */
+  --verdete-claro: #8FD3C0;
+  --escuro: #241D16;
+  --claro: #F0EADC;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.0625rem/1.62 "Hanken Grotesk", system-ui, sans-serif; color: var(--escuro); background: #3B3D3A; overflow-x: hidden; }
+:focus-visible { outline: 3px solid var(--verdete-claro); outline-offset: 3px; }
+a { color: inherit; }
+
+/* ---------- Camadas ---------- */
+.camada { position: relative; min-height: 92vh; padding: 16vh 8vw 12vh calc(8vw + 7rem); background: var(--solo); color: var(--tinta, var(--escuro));
+  margin-top: -5vh; /* cada camada sobe um pouco sobre a anterior */
+  clip-path: polygon(0 3.5vh, 7% 1.2vh, 15% 4vh, 26% .8vh, 38% 3.2vh, 52% 1vh, 63% 4.2vh, 77% 1.6vh, 88% 3.6vh, 100% .9vh, 100% 100%, 0 100%); }
+.camada:nth-of-type(even) { clip-path: polygon(0 1vh, 11% 4vh, 22% 1.8vh, 34% 4.4vh, 47% .6vh, 58% 3vh, 70% 1.2vh, 83% 4vh, 94% 1.4vh, 100% 3vh, 100% 100%, 0 100%); }
+.camada::after { /* grão do solo */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.camada > * { position: relative; z-index: 1; }
+.superficie { margin-top: 0; clip-path: none; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 18vh; }
+
+.epoca { font: 600 1rem/1.2 "Hanken Grotesk"; opacity: .8; }
+.camada h2 { font-family: "Anybody"; font-weight: 800; font-size: clamp(2.6rem, 7vw, 6.4rem); line-height: .9; font-stretch: var(--largura, 100%); margin: .4rem 0 1.4rem; max-width: 14ch; }
+.camada p { max-width: 36rem; margin-bottom: 1.1rem; }
+.fontes { list-style: none; padding: 0; margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .5rem .6rem; max-width: 46rem; }
+.fontes li { border: 1px solid currentColor; border-radius: 12px; padding: .3rem .75rem; font-size: .92rem; opacity: .92; }
+.tradicao { display: inline-block; margin-top: .4rem; font-size: .9rem; border-bottom: 2px dotted currentColor; }
+
+.superficie h1 { font-family: "Anybody"; font-weight: 900; font-stretch: 150%; font-size: clamp(3.2rem, 15.5vw, 12.5rem); line-height: .8; letter-spacing: -.02em; }
+.superficie .lede { font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 34rem; margin-top: 3.4rem; }
+/* o corte em miniatura: todas as camadas já na abertura, cada faixa leva até a sua */
+.mini { display: flex; flex-direction: column; margin-top: 3rem; max-width: 46rem; border-radius: 6px; overflow: hidden; }
+.mini a { display: flex; justify-content: space-between; gap: 1rem; padding: .32rem .9rem; font-size: .88rem; text-decoration: none; background: var(--c); color: var(--t, var(--escuro)); transition: padding .2s; }
+.mini a:hover, .mini a:focus-visible { padding-top: .7rem; padding-bottom: .7rem; }
+.superficie { padding-bottom: 12vh; }
+.descer { margin-top: 2.2rem; align-self: flex-start; display: inline-flex; align-items: center; gap: .7rem; background: var(--escuro); color: var(--claro); padding: .9rem 1.3rem; border-radius: 12px; text-decoration: none; font-weight: 600; }
+.descer svg { width: 14px; height: 18px; }
+.grama { position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: #59693A;
+  clip-path: polygon(0 60%, 3% 20%, 5% 65%, 9% 10%, 12% 60%, 16% 25%, 20% 70%, 24% 15%, 28% 60%, 33% 30%, 37% 65%, 42% 5%, 46% 60%, 51% 25%, 55% 70%, 60% 15%, 64% 60%, 69% 30%, 73% 70%, 78% 10%, 82% 60%, 87% 25%, 91% 65%, 95% 15%, 100% 55%, 100% 100%, 0 100%); }
+
+/* Achados: peças reais "na terra", com etiqueta de campo */
+.achados { display: flex; flex-wrap: wrap; gap: 2.2rem 2.6rem; margin-top: 2.6rem; align-items: flex-start; }
+.achado { width: min(17rem, 80vw); }
+.achado:nth-child(2n) { transform: rotate(2.2deg); margin-top: 3rem; }
+.achado:nth-child(3n) { transform: rotate(-1.6deg); }
+.achado img { width: 100%; display: block; border-radius: 3px; box-shadow: 0 18px 30px -12px rgb(0 0 0 / .55); }
+.etiqueta { display: inline-block; margin-top: .6rem; background: var(--claro); color: var(--escuro); padding: .35rem .65rem; border-radius: 6px; font-size: .85rem; line-height: 1.35; box-shadow: 0 2px 0 rgb(0 0 0 / .15); }
+.etiqueta b { font-weight: 600; }
+
+/* Citação e testemunho */
+.cita { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-bottom: 2px solid currentColor; }
+.cita:hover, .cita[aria-expanded="true"] { color: var(--verdete-claro); }
+.testemunho { position: fixed; z-index: 20; right: 3vw; top: 50%; width: min(22rem, 88vw); max-height: 82vh; overflow: auto;
+  transform: translate(0, -50%) scaleY(.2); transform-origin: bottom; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, #CDB894 0 12%, #A9865A 12% 38%, #7D8580 38% 70%, #D8D3C4 70%);
+  border-radius: 999px / 3.2rem; padding: 3.2rem 1.6rem 3.2rem; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+.testemunho.aberto { transform: translate(0, -50%) scaleY(1); opacity: 1; pointer-events: auto; }
+.testemunho .miolo { background: rgb(240 234 220 / .94); border-radius: 14px; padding: 1.1rem 1.1rem 1.2rem; color: var(--escuro); font-size: .98rem; }
+.testemunho .quem { font: 800 1.3rem/1.05 "Anybody"; font-stretch: 80%; margin-bottom: .6rem; }
+.testemunho .latim { font-style: italic; color: #4C4136; margin-bottom: .7rem; }
+.testemunho .meta { margin-top: .8rem; font-size: .85rem; color: #4C4136; }
+.testemunho button { margin-top: .9rem; background: var(--escuro); color: var(--claro); border: 0; border-radius: 12px; padding: .5rem .9rem; font: inherit; font-size: .9rem; cursor: pointer; }
+
+/* Régua de profundidade */
+.regua { position: fixed; z-index: 10; left: 2.2vw; top: 12vh; bottom: 12vh; width: 5.5rem; color: var(--claro); mix-blend-mode: difference; pointer-events: none; }
+.regua::before { content: ""; position: absolute; left: .4rem; top: 0; bottom: 0; width: 2px; background: currentColor; opacity: .7; }
+.regua .ponto { position: absolute; left: 0; width: 1rem; height: 1rem; border-radius: 50%; background: currentColor; transform: translateY(-50%); transition: top .3s; }
+.regua .ha { position: absolute; left: 1.6rem; font: 800 1.05rem/1.1 "Anybody"; font-stretch: 70%; transform: translateY(-50%); transition: top .3s; white-space: nowrap; }
+
+.fim { min-height: 60vh; }
+.fim nav { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.fim nav a { text-decoration: none; border: 1px solid currentColor; border-radius: 12px; padding: .6rem 1rem; }
+.fim nav a:hover { background: var(--claro); color: var(--escuro); }
+
+.nota-proto { position: fixed; right: 1rem; top: 1rem; z-index: 30; font-size: .78rem; background: var(--escuro); color: var(--claro); padding: .3rem .6rem; border-radius: 8px; }
+
+@media (max-width: 760px) {
+  .camada { padding: 14vh 6vw 10vh 4.6rem; }
+  .regua { left: 1rem; width: 3rem; } .regua .ha { font-size: .82rem; left: 1.2rem; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); }
+  .testemunho { right: 0; left: 0; top: auto; bottom: 0; width: 100%; transform: translateY(100%); border-radius: 22px 22px 0 0; padding: 1.6rem 1rem 1.4rem; transform-origin: bottom; }
+  .testemunho.aberto { transform: none; }
+  .achado:nth-child(2n) { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .testemunho, .regua .ponto, .regua .ha { transition: none; } }
+</style>
+</head>
+<body>
+<span class="nota-proto">protótipo · versão 2</span>
+
+<div class="regua" aria-hidden="true"><span class="ponto" id="ponto"></span><span class="ha" id="ha">hoje</span></div>
+
+<main>
+  <section class="camada superficie" style="--solo:#E1E5D7" data-ha="hoje">
+    <h1>Ogma</h1>
+    <p class="lede">Desça pelas camadas do tempo até os celtas. Em cada uma, as fontes e as peças que saíram dela, e de quem é cada palavra.</p>
+    <nav class="mini" aria-label="O corte inteiro"><a href="#edicoes" style="--c:#4A3B2E;--t:#EFE7D7"><span>Quem imprimiu e traduziu</span><span>1849–1938</span></a><a href="#manuscritos" style="--c:#6E5640;--t:#F3EBDB"><span>Os manuscritos</span><span>séc. XIV</span></a><a href="#romanos" style="--c:#C2A878"><span>Os romanos olham para eles</span><span>c. 50 a.C.–115 d.C.</span></a><a href="#herodoto" style="--c:#A88E62"><span>Heródoto e os Keltoi</span><span>c. 430 a.C.</span></a><a href="#latene" style="--c:#6F7874;--t:#EEF0EA"><span>La Tène: o metal</span><span>séc. V–I a.C.</span></a><a href="#hallstatt" style="--c:#D8D3C4"><span>Hallstatt</span><span>650–450 a.C.</span></a></nav>
+    <a class="descer" href="#edicoes"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0v16M1 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Descer</a>
+    <span class="grama" aria-hidden="true"></span>
+  </section>
+
+  <section class="camada" id="edicoes" style="--solo:#4A3B2E;--tinta:#EFE7D7;--largura:135%" data-ha="há 90 a 180 anos">
+    <p class="epoca">1849 a 1938</p>
+    <h2>Quem imprimiu e traduziu</h2>
+    <p>Antes de chegar até nós, os textos irlandeses e galeses passaram pelas mãos de estudiosos que os editaram e traduziram para o inglês.</p>
+    <ul class="fontes"><li>Mabinogion, trad. Guest, 1849</li><li>Glossário de Cormac, Stokes, 1868</li><li>Cath Maige Tuired, Stokes, 1891</li><li>Viagem de Bran, Meyer, 1895</li><li>Táin Bó Cúailnge, Dunn, 1914</li><li>Auraicept na nÉces, Calder, 1917</li></ul>
+  </section>
+
+  <section class="camada" id="manuscritos" style="--solo:#6E5640;--tinta:#F3EBDB;--largura:120%" data-ha="há cerca de 650 anos">
+    <p class="epoca">século XIV</p>
+    <h2>Os manuscritos de Hergest e Ballymote</h2>
+    <p>O Livro Vermelho de Hergest guarda contos galeses; o Livro de Ballymote, o tratado do ogam. São textos da Idade Média, escritos muito depois dos celtas antigos.</p>
+    <span class="tradicao">no Ogma, isto conta como tradição posterior</span>
+  </section>
+
+  <section class="camada" id="romanos" style="--solo:#C2A878;--largura:95%" data-ha="há cerca de 2.000 anos">
+    <p class="epoca">c. 50 a.C. a c. 115 d.C.</p>
+    <h2>Os romanos olham para eles</h2>
+    <p>Não temos textos escritos por druidas. O que se lê sobre eles vem sobretudo de gregos e romanos, e o próprio César diz que os druidas <button class="cita" aria-expanded="false" aria-controls="testemunho">não consideravam lícito pôr a doutrina por escrito</button>. Por isso, em cada trecho, repare em quem está falando.</p>
+    <ul class="fontes"><li>César, c. 50 a.C.</li><li>Lucano, c. 65 d.C.</li><li>Plínio, c. 77 d.C.</li><li>Tácito, 98 e c. 115 d.C.</li></ul>
+  </section>
+
+  <section class="camada" id="herodoto" style="--solo:#A88E62;--largura:85%" data-ha="há cerca de 2.450 anos">
+    <p class="epoca">c. 430 a.C.</p>
+    <h2>Heródoto ouve falar dos Keltoi</h2>
+    <p>O nome Keltoi aparece nas Histórias de Heródoto, para um povo do extremo oeste da Europa. Ele escreve por informação de segunda mão.</p>
+  </section>
+
+  <section class="camada" id="latene" style="--solo:#6F7874;--tinta:#EEF0EA;--largura:70%" data-ha="há 2.100 a 2.500 anos">
+    <p class="epoca">séculos V a I a.C. · La Tène</p>
+    <h2>O metal que eles mesmos deixaram</h2>
+    <p>Aqui as palavras são deles por outro caminho: o que fizeram com as mãos.</p>
+    <div class="achados">
+      <figure class="achado"><img src="https://images.metmuseum.org/CRDImages/md/web-large/sf17-191-243s1.jpg" alt="Bracelete de liga de cobre com espirais"><figcaption class="etiqueta"><b>Bracelete com espirais</b><br>séc. II a.C. · Met, CC0</figcaption></figure>
+      <figure class="achado"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP100663.jpg" alt="Anel de pescoço com restos de pasta de vidro"><figcaption class="etiqueta"><b>Anel de pescoço</b><br>400–300 a.C. · Met, CC0</figcaption></figure>
+      <figure class="achado"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DT6438.jpg" alt="Fecho de cinto de bronze com prata embutida"><figcaption class="etiqueta"><b>Fecho de cinto</b><br>séc. II a.C. · Met, CC0</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="camada" id="hallstatt" style="--solo:#D8D3C4;--largura:55%" data-ha="há 2.500 a 2.700 anos">
+    <p class="epoca">650 a 450 a.C. · Hallstatt</p>
+    <h2>As camadas mais fundas</h2>
+    <div class="achados">
+      <figure class="achado"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DT202814.jpg" alt="Fíbula de bronze em forma de cavalo"><figcaption class="etiqueta"><b>Fíbula em forma de cavalo</b><br>650–550 a.C. · Met, CC0</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="camada fim" style="--solo:#3B3D3A;--tinta:#E8E6DF;--largura:60%" data-ha="fim do corte">
+    <h2>Fim do corte</h2>
+    <p>Volte por outro caminho:</p>
+    <nav aria-label="Seções"><a href="#">Aulas</a><a href="#">Biblioteca</a><a href="#">Peças</a><a href="#">Como pesquisamos</a></nav>
+  </section>
+</main>
+
+<aside class="testemunho" id="testemunho" aria-label="Testemunho: o trecho da fonte" aria-live="polite">
+  <div class="miolo">
+    <div class="quem">César, Guerra da Gália VI.14</div>
+    <div class="latim">Magnum ibi numerum versuum ediscere dicuntur. Itaque annos nonnulli vicenos in disciplina permanent. Neque fas esse existimant ea litteris mandare…</div>
+    <div>Diz-se que ali aprendem de cor um grande número de versos; por isso alguns permanecem vinte anos na instrução. Não consideram lícito pô-los por escrito…</div>
+    <div class="meta">Latim: ed. T. Rice Holmes, Oxford, 1914 · tradução feita com IA · certeza: atestado, por um autor romano que combatia os gauleses</div>
+    <button type="button" id="fechar">Guardar o testemunho</button>
+  </div>
+</aside>
+
+<script>
+// Régua: mostra há quanto tempo fica a camada à vista
+const camadas = [...document.querySelectorAll(".camada")];
+const ponto = document.getElementById("ponto"), ha = document.getElementById("ha");
+const obs = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  const i = camadas.indexOf(e.target), pos = `${(i / (camadas.length - 1)) * 100}%`;
+  ponto.style.top = pos; ha.style.top = pos; ha.textContent = e.target.dataset.ha;
+}), { rootMargin: "-45% 0px -45% 0px" });
+camadas.forEach((c) => obs.observe(c));
+
+// Citação: abre o testemunho
+const t = document.getElementById("testemunho");
+document.querySelectorAll(".cita").forEach((b) => b.addEventListener("click", () => {
+  const abrir = !t.classList.contains("aberto");
+  t.classList.toggle("aberto", abrir); b.setAttribute("aria-expanded", abrir);
+  if (abrir) document.getElementById("fechar").focus();
+}));
+document.getElementById("fechar").addEventListener("click", () => {
+  t.classList.remove("aberto");
+  const c = document.querySelector('.cita[aria-expanded="true"]'); c?.setAttribute("aria-expanded", "false"); c?.focus();
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape" && t.classList.contains("aberto")) document.getElementById("fechar").click(); });
+</script>
+</body>
+</html>

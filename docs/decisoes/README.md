@@ -9,3 +9,4 @@ antiga: a antiga ganha "Substituída por NNNN".
 | [0002](0002-nome-ogma.md) | Nome Ogma | 08/12/2026 |
 | [0003](0003-conferencia-sem-a-dona.md) | Conferência do conteúdo sem esperar a dona | 08/12/2026 |
 | [0004](0004-licencas.md) | Licenças: CC BY-SA 4.0 e MIT | 08/12/2026 |
+| [0005](0005-visual-frio.md) | Visual escuro e frio, com cenas de partículas | 08/12/2026 |
