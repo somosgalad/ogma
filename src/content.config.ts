@@ -47,6 +47,8 @@ const imagens = defineCollection({
   schema: z.object({
     id,
     titulo: z.string().min(1),
+    // Nome como aparece no acervo, quando o título acima é tradução nossa.
+    titulo_original: z.string().optional(),
     cultura: id,
     datacao: z.string().min(1),
     acervo: z.string().min(1),
