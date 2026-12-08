@@ -9,6 +9,23 @@ import { fichamentoDa } from "../../scripts/travas/fichamentos.ts";
 
 const RAIZ = "./cerebro";
 
+// Escapa texto para dentro de HTML (conteúdo e atributos entre aspas).
+const escapar = (texto: string) =>
+  texto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// O repositório é público e aceita PR de conteúdo: o Markdown do cérebro é tratado como texto de terceiros.
+// HTML cru aparece como texto (não vira tag) e link só pode ser https, caminho do site (/) ou âncora (#).
+// Achado do Ares em 08/12/2026; a CSP (astro.config.mjs) é a segunda barreira.
+marked.use({
+  renderer: { html: ({ text }) => escapar(text) },
+  walkTokens(token) {
+    if ((token.type === "link" || token.type === "image") && !/^(https:|\/|#)/i.test(token.href)) token.href = "#";
+  },
+});
+
+// Só endereço https vira link nas páginas (barra "javascript:" e afins que viessem num YAML).
+export const ehHttps = (url?: string): url is string => !!url && /^https:\/\//i.test(url);
+
 // "celtas/aulas/02-druidas" → "druidas": o número só serve para ordenar, não precisa ficar no endereço.
 export function slugAula(id: string): string {
   return id.split("/").pop()?.replace(/^\d+-/, "") ?? id;
@@ -83,16 +100,23 @@ export interface CitacaoNumerada {
 // com JavaScript ele abre o painel ao lado (src/scripts/citacoes.ts).
 export function aulaEmHtml(markdown: string): { html: string; citacoes: CitacaoNumerada[] } {
   const numeros = new Map<string, CitacaoNumerada>();
-  const comNumeros = markdown.replace(/[ \t]*\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
+  // 1º passo: cada citação vira uma marca neutra (CITA7FIM), que o Markdown não mexe. O espaço antes dela sai,
+  // para o número ficar colado na palavra, como nota de rodapé.
+  const marcado = markdown.replace(/[ \t]*\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
     const [{ fonte, local }] = extrairCitacoes(bruto);
     const chave = `${fonte}|${local ?? ""}`;
     if (!numeros.has(chave)) numeros.set(chave, { n: numeros.size + 1, fonte, local });
-    const { n } = numeros.get(chave) as CitacaoNumerada;
-    const href = `/biblioteca/${fonte}${local ? `#${ancora(local)}` : ""}`;
-    return `<a class="cita" href="${href}" data-cita="${chave}" aria-label="Fonte ${n}">${n}</a>`;
+    return `CITA${(numeros.get(chave) as CitacaoNumerada).n}FIM`;
   });
-  // O espaço antes de cada citação já saiu na troca acima: o número fica colado na palavra, como nota de rodapé.
-  return { html: marked.parse(comNumeros, { async: false }), citacoes: [...numeros.values()] };
+  // 2º passo: o Markdown vira HTML (com o HTML cru já desarmado) e só então as marcas viram os links.
+  const porNumero = new Map([...numeros.values()].map((c) => [c.n, c]));
+  const html = marked.parse(marcado, { async: false }).replace(/CITA(\d+)FIM/g, (_, n) => {
+    const { fonte, local } = porNumero.get(Number(n)) as CitacaoNumerada;
+    const href = `/biblioteca/${fonte}${local ? `#${ancora(local)}` : ""}`;
+    const chave = `${fonte}|${local ?? ""}`;
+    return `<a class="cita" href="${escapar(href)}" data-cita="${escapar(chave)}" aria-label="Fonte ${n}">${n}</a>`;
+  });
+  return { html, citacoes: [...numeros.values()] };
 }
 
 // Obras inteiras em domínio público (cerebro/obras/<id>/obra.yaml): fonte → onde está o texto completo.
@@ -105,6 +129,7 @@ export function obras(): Map<string, { texto_base: string; traducao_nossa: boole
     const arquivo = join(pasta, nome, "obra.yaml");
     if (!existsSync(arquivo)) continue;
     const dados = parse(readFileSync(arquivo, "utf8"));
+    if (!ehHttps(dados.texto_base)) throw new Error(`${arquivo}: texto_base precisa ser um endereço https`);
     lista.set(dados.fonte, { texto_base: dados.texto_base, traducao_nossa: Boolean(dados.traducao_nossa) });
   }
   return lista;

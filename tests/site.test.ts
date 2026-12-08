@@ -36,3 +36,12 @@ test("trechos do fichamento trazem a certeza à parte e sem a linha no texto", (
   assert.equal(vi14?.certeza, "atestado");
   assert.doesNotMatch(vi14?.html ?? "", /Certeza/);
 });
+
+test("HTML cru e link javascript: do Markdown não viram código na página", () => {
+  const { html } = aulaEmHtml(
+    'Texto <img src=x onerror=alert(1)> e [clique](javascript:alert(2)) [[fonte:cesar, VI" onmouseover="x]].',
+  );
+  assert.doesNotMatch(html, /<img/);
+  assert.doesNotMatch(html, /javascript:/);
+  assert.doesNotMatch(html, /" onmouseover="/);
+});

@@ -531,12 +531,13 @@ let segAtual = function () {
 let iniIntro = null;
 const testeAgito = +(new URLSearchParams(location.search).get("agito") || 0);
 // Atalho só para conferir prints: ?ir=N fixa o trecho N (o navegador sem janela não fotografa página rolada)
-const ir = new URLSearchParams(location.search).get("ir");
+const irBruto = new URLSearchParams(location.search).get("ir");
+const ir = irBruto !== null && Number.isInteger(+irBruto) && secoes[+irBruto] ? irBruto : null; // valor inválido = ignorado
 if (ir !== null) {
   const k = +ir, y = secoes[k].offsetTop + secoes[k].offsetHeight * 0.5 - innerHeight * 0.5;
   document.querySelector("main").style.transform = `translateY(${-y}px)`;
   secoes[k].classList.add("visivel"); segAtual = () => k;
-  const g = new URLSearchParams(location.search).get("troca"); if (g) segAtual = () => k + +g;
+  const g = new URLSearchParams(location.search).get("troca"); if (g && Number.isFinite(+g)) segAtual = () => k + +g;
   document.getElementById("abre").style.display = "none"; raiz.classList.add("pronto"); iniIntro = -1e9;
   document.querySelectorAll(".trilho, .nome span").forEach((e) => { e.style.transition = "none"; });
 }

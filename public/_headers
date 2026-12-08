@@ -1,0 +1,9 @@
+# Cabeçalhos de segurança de todas as páginas (o Cloudflare lê este arquivo; ele não fica visível no site).
+# frame-ancestors só funciona em cabeçalho, não na CSP da página: impede o Ogma de ser posto dentro de outro site.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'

@@ -4,7 +4,7 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { extrairCitacoes } from "../../../scripts/travas/citacoes.ts";
-import { CERTEZA, UMA_CATEGORIA, ancora, obras, slugAula, trechosDa } from "../../lib/cerebro.ts";
+import { CERTEZA, UMA_CATEGORIA, ancora, ehHttps, obras, slugAula, trechosDa } from "../../lib/cerebro.ts";
 
 export async function getStaticPaths() {
   const fontes = await getCollection("fontes");
@@ -24,7 +24,6 @@ const DIREITO = {
   "licenca-aberta": "Licença aberta",
   protegido: "Protegido por direito autoral (aqui só a ficha e trechos curtos)",
 } as const;
-const ehLink = (s?: string) => !!s && /^https?:\/\//.test(s);
 ---
 <Base titulo={fonte.titulo} descricao={fonte.resumo ?? `Ficha de ${fonte.titulo} na biblioteca do Ogma.`}>
   <article class="pagina" data-pagefind-body data-pagefind-meta="tipo:Fonte">
@@ -44,8 +43,8 @@ const ehLink = (s?: string) => !!s && /^https?:\/\//.test(s);
       {fonte.isbn && <><dt>ISBN</dt><dd>{fonte.isbn}</dd></>}
       {fonte.doi && <><dt>DOI</dt><dd><a href={`https://doi.org/${fonte.doi}`}>{fonte.doi}</a></dd></>}
       <dt>Direito autoral</dt><dd>{DIREITO[fonte.direito_autoral]}</dd>
-      {ehLink(fonte.link) && <><dt>Onde ler</dt><dd><a href={fonte.link}>{new URL(fonte.link as string).hostname}</a></dd></>}
-      {ehLink(fonte.onde_comprar) && <><dt>Onde comprar</dt><dd><a href={fonte.onde_comprar}>{new URL(fonte.onde_comprar as string).hostname}</a></dd></>}
+      {ehHttps(fonte.link) && <><dt>Onde ler</dt><dd><a href={fonte.link}>{new URL(fonte.link).hostname}</a></dd></>}
+      {ehHttps(fonte.onde_comprar) && <><dt>Onde comprar</dt><dd><a href={fonte.onde_comprar}>{new URL(fonte.onde_comprar).hostname}</a></dd></>}
       {obra && <><dt>Texto inteiro</dt><dd><a href={obra.texto_base}>{new URL(obra.texto_base).hostname}</a> (o original digitalizado; a versão lado a lado ainda vai entrar aqui)</dd></>}
     </dl>
 

@@ -8,3 +8,6 @@ dist/
 .env.*
 # cópias que o iCloud cria ao sincronizar ("arquivo 2.ts")
 * 2.*
+# segredos e estado local do wrangler (o repositório é público)
+.dev.vars*
+.wrangler/
