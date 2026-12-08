@@ -10,6 +10,26 @@
 
 O que não está no cérebro não existe para o Ogma. Ninguém (pessoa ou IA) escreve de memória.
 
+## Formato do fichamento
+
+`cerebro/fichamentos/<id-da-fonte>.md`, um bloco por passagem:
+
+```markdown
+---
+fonte: cesar-guerra-galica
+---
+
+## VI.13
+> trecho exato, copiado da edição registrada na ficha (no idioma dela)
+
+- **Tradução (IA):** a passagem em português, quando a edição não é em português
+- **Sustenta:** o que esta passagem permite afirmar
+- **Certeza:** atestado | hipotese | tradicao
+```
+
+O trecho é sempre **copiado** da página ou do livro consultado, nunca reescrito de memória. Obra protegida:
+só trecho curto (até umas 3 linhas) ou paráfrase marcada como tal.
+
 ## Como citar
 
 No meio do texto, logo depois da afirmação:
