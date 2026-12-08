@@ -2,7 +2,7 @@
 // Biblioteca: todas as fontes do cérebro, separadas pelo tipo (antiga, acadêmica, divulgação).
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { CATEGORIA, obras } from "../../lib/cerebro.ts";
+import { CATEGORIA, obraLadoALado, obras } from "../../lib/cerebro.ts";
 
 const fontes = await getCollection("fontes");
 const inteiras = obras();
@@ -33,7 +33,7 @@ const grupos = (Object.keys(CATEGORIA) as (keyof typeof CATEGORIA)[])
                 <span class="nome">{f.data.titulo}</span>
                 <span class="sobre">
                   {f.data.autores.join(", ")}, {f.data.ano}
-                  {inteiras.has(f.data.id) && <span class="selo-obra">Texto inteiro em domínio público</span>}
+                  {inteiras.has(f.data.id) && <span class="selo-obra">{obraLadoALado(f.data.id).length > 0 ? "Lado a lado em português" : "Texto inteiro em domínio público"}</span>}
                 </span>
               </a>
             </li>

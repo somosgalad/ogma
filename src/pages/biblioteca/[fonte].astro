@@ -4,7 +4,7 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { extrairCitacoes } from "../../../scripts/travas/citacoes.ts";
-import { CERTEZA, UMA_CATEGORIA, ancora, ehHttps, obras, slugAula, trechosDa } from "../../lib/cerebro.ts";
+import { CERTEZA, UMA_CATEGORIA, ancora, ehHttps, obraLadoALado, obras, slugAula, trechosDa } from "../../lib/cerebro.ts";
 
 export async function getStaticPaths() {
   const fontes = await getCollection("fontes");
@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 const { fonte } = Astro.props;
 const trechos = trechosDa(fonte.id);
 const obra = obras().get(fonte.id);
+const temLadoALado = obraLadoALado(fonte.id).length > 0;
 const citadaEm = (await getCollection("aulas"))
   .filter((a) => extrairCitacoes(a.body ?? "").some((c) => c.fonte === fonte.id))
   .sort((a, b) => a.data.ordem - b.data.ordem);
@@ -45,7 +46,8 @@ const DIREITO = {
       <dt>Direito autoral</dt><dd>{DIREITO[fonte.direito_autoral]}</dd>
       {ehHttps(fonte.link) && <><dt>Onde ler</dt><dd><a href={fonte.link}>{new URL(fonte.link).hostname}</a></dd></>}
       {ehHttps(fonte.onde_comprar) && <><dt>Onde comprar</dt><dd><a href={fonte.onde_comprar}>{new URL(fonte.onde_comprar).hostname}</a></dd></>}
-      {obra && <><dt>Texto inteiro</dt><dd><a href={obra.texto_base}>{new URL(obra.texto_base).hostname}</a> (o original digitalizado; a versão lado a lado ainda vai entrar aqui)</dd></>}
+      {obra && <><dt>Texto inteiro</dt><dd><a href={obra.texto_base}>{new URL(obra.texto_base).hostname}</a> (o original digitalizado)</dd></>}
+      {temLadoALado && <><dt>Lado a lado</dt><dd><a href={`/obras/${fonte.id}`}>Ler com a tradução em português</a></dd></>}
     </dl>
 
     {citadaEm.length > 0 && (

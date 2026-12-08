@@ -47,6 +47,7 @@ img { max-width: 100%; }
 .topo a { text-decoration: none; }
 .topo .marca { color: var(--osso); font-weight: 700; margin-right: auto; }
 .topo nav { display: flex; gap: 28px; }
+.topo nav a { white-space: nowrap; }
 .topo nav a[aria-current="page"] { color: var(--osso); }
 /* Na abertura o topo flutua sobre a cena, sem fundo */
 .com-cena .topo { position: fixed; left: 0; right: 0; background: none; backdrop-filter: none; }
@@ -250,3 +251,21 @@ img { max-width: 100%; }
 .resultados .sobre mark { background: none; color: var(--osso); font-weight: 700; }
 .resultado-tipo { margin-left: 10px; font-family: var(--texto); font-weight: 400; color: var(--gelo); font-size: 14px; white-space: nowrap; }
 .busca input::-webkit-search-cancel-button { -webkit-appearance: none; } /* Esc já limpa o campo */
+
+/* ---------- Obra lado a lado ---------- */
+.obra-aviso { margin: -32px 0 56px; }
+.lado-a-lado { max-width: 72rem; }
+.lado-a-lado__cabeca, .par { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; }
+.lado-a-lado__cabeca { padding-bottom: 14px; border-bottom: 1px solid var(--linha); color: var(--nevoa); font-size: 14px; }
+.lado-a-lado__cabeca span:first-child { grid-column: 2; }
+.par { padding: 26px 0; border-bottom: 1px solid var(--linha); scroll-margin-top: 90px; }
+.par__num { font-family: var(--titulo); font-stretch: 108%; color: var(--gelo); font-size: 15px; padding-top: 0.2em; }
+.par__num small { display: block; font-family: var(--texto); color: var(--nevoa); font-size: 13px; }
+.par p { margin: 0; line-height: 1.65; }
+.par__original { color: var(--nevoa); font-size: 16px; }
+.par__traducao { font-size: 18px; }
+.par:target { background: linear-gradient(90deg, #9cc3dc0d, transparent 70%); }
+@media (max-width: 760px) {
+  .lado-a-lado__cabeca { display: none; }
+  .par { grid-template-columns: 1fr; gap: 10px; }
+}
