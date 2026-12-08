@@ -1,10 +1,11 @@
 // Configuração do Cloudflare (Workers com arquivos estáticos).
 // O Ogma é feito só de páginas prontas: o Cloudflare roda "npm run build" (travas + Astro)
-// e entrega a pasta dist/. Não há código rodando no servidor.
+// e entrega a pasta dist/. O único código no servidor é o porteiro (servidor/index.ts), que troca http por https.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ogma",
   "compatibility_date": "2026-12-08",
+  "main": "servidor/index.ts",
   // Endereço oficial. O Cloudflare cria o registro de DNS e o certificado sozinho na publicação.
   "routes": [{ "pattern": "ogma.galad.dev.br", "custom_domain": true }],
   // Sem endereço .workers.dev em produção: um site, um endereço.
@@ -16,6 +17,9 @@
     // Endereço que não existe mostra a página 404 do site, em vez de um erro genérico.
     "not_found_handling": "404-page",
     // /como-pesquisamos encontra como-pesquisamos.html (o Astro gera arquivos .html)
-    "html_handling": "drop-trailing-slash"
+    "html_handling": "drop-trailing-slash",
+    "binding": "ASSETS",
+    // O porteiro vê todo pedido antes das páginas, para pegar o http:// também nos arquivos.
+    "run_worker_first": true
   }
 }
