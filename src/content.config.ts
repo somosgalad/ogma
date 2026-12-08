@@ -1,0 +1,86 @@
+// Esquemas do cérebro: o que cada ficha PRECISA ter.
+// Se uma ficha vier sem um campo obrigatório, o Astro recusa o build. É a primeira trava contra conteúdo
+// sem origem (as outras ficam em scripts/travas/).
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+// Ids só com letras minúsculas, números e hífen: viram endereço de página e são citados no texto,
+// então não podem ter acento nem espaço.
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use só a-z, 0-9 e hífen");
+
+// Uma fonte: livro, artigo, manuscrito, peça de museu, acervo...
+const fontes = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./cerebro/fontes" }),
+  schema: z.object({
+    id,
+    tipo: z.enum(["livro", "artigo", "estudo", "manuscrito", "peca", "acervo", "site"]),
+    titulo: z.string().min(1),
+    autores: z.array(z.string().min(1)).min(1),
+    ano: z.union([z.number().int(), z.string()]), // string para datas como "séc. IX"
+    idioma: z.string().min(2),
+    editora: z.string().optional(),
+    isbn: z.string().optional(),
+    doi: z.string().optional(),
+    link: z.string().optional(),
+    onde_comprar: z.string().optional(),
+    // Decide se a obra pode entrar inteira (domínio público, licença aberta) ou só como ficha.
+    direito_autoral: z.enum(["dominio-publico", "licenca-aberta", "protegido"]),
+    // Uma divulgação nunca sustenta sozinha uma afirmação forte (ver docs/metodo-de-pesquisa.md).
+    categoria: z.enum(["primaria-antiga", "estudo-academico", "divulgacao"]),
+    consultado_em: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "data no formato AAAA-MM-DD"),
+  }),
+});
+
+// Uma imagem real (peça, manuscrito, escavação), sempre com acervo e licença.
+const imagens = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./cerebro/imagens" }),
+  schema: z.object({
+    id,
+    titulo: z.string().min(1),
+    cultura: id,
+    datacao: z.string().min(1),
+    acervo: z.string().min(1),
+    link: z.string().min(1),
+    licenca: z.enum(["dominio-publico", "cc0", "cc-by", "cc-by-sa"]),
+    // Reconstrução moderna ou imagem de IA nunca passa por peça antiga.
+    reconstrucao_moderna: z.boolean(),
+    arquivo: z.string().optional(),
+  }),
+});
+
+// Uma aula: o texto fica no Markdown, com citações [[fonte:id, local]] em cada parágrafo.
+const aulas = defineCollection({
+  loader: glob({ pattern: "*/aulas/**/*.md", base: "./cerebro/culturas", generateId: ({ entry }) => entry.replace(/\.md$/, "") }),
+  schema: z.object({
+    titulo: z.string().min(1),
+    cultura: id,
+    ordem: z.number().int().positive(),
+    resumo: z.string().min(1),
+  }),
+});
+
+// Termos do glossário, cada um com a fonte que o define.
+const glossario = defineCollection({
+  loader: glob({ pattern: "**/*.yaml", base: "./cerebro/glossario" }),
+  schema: z.object({
+    id,
+    termo: z.string().min(1),
+    definicao: z.string().min(1),
+    fontes: z.array(z.string()).min(1),
+  }),
+});
+
+// Uma cultura: o resumo que abre a página dela.
+const culturas = defineCollection({
+  loader: glob({ pattern: "*/cultura.yaml", base: "./cerebro/culturas" }),
+  schema: z.object({
+    id,
+    nome: z.string().min(1),
+    periodo: z.string().min(1),
+    regioes: z.array(z.string()).min(1),
+    resumo: z.string().min(1),
+  }),
+});
+
+export const collections = { fontes, imagens, aulas, glossario, culturas };

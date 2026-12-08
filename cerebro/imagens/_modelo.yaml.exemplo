@@ -1,0 +1,9 @@
+# Modelo de ficha de imagem. Copie para <id>.yaml.
+id: exemplo-peca
+titulo: Nome da peça
+cultura: celtas
+datacao: "séc. I a.C."
+acervo: Museu, cidade
+link: https://... (página da peça no acervo)
+licenca: cc0                     # dominio-publico | cc0 | cc-by | cc-by-sa
+reconstrucao_moderna: false

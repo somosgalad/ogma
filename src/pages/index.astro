@@ -1,0 +1,24 @@
+---
+// Página inicial provisória (fase 0). A abertura definitiva é desenhada na fase 2.
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const fontes = await getCollection("fontes");
+const imagens = await getCollection("imagens");
+---
+<Base titulo="Ogma">
+  <p class="situacao">Em construção · fase 0</p>
+  <h1>Ogma</h1>
+  <p class="chamada">
+    Um lugar para estudar culturas a fundo (religião, modo de vida e arte), em que toda informação
+    aponta para a fonte de onde veio.
+  </p>
+  <p>Começamos pelos <strong>celtas</strong>. Depois, uma cultura por vez.</p>
+
+  <h2>Por enquanto</h2>
+  <p>
+    {fontes.length} fontes registradas · {imagens.length} imagens reais.
+    {fontes.length === 0 && " O cérebro está sendo montado: nada entra sem fonte."}
+  </p>
+  <p><a href="/como-pesquisamos">Veja como pesquisamos</a>.</p>
+</Base>

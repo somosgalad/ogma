@@ -1,0 +1,30 @@
+/* Estilo provisório da fase 0. O visual definitivo vem da fase 2 (design), com referências reais.
+   Aqui só o essencial: leitura confortável, contraste bom e foco visível. */
+:root {
+  --papel: #f3efe6;
+  --tinta: #1d1f1c;
+  --tinta-suave: #4a4d47;
+  --musgo: #2f4a3a;
+  --linha: #d6d0c2;
+  color-scheme: light; /* não seguir o tema escuro do aparelho */
+}
+* { box-sizing: border-box; }
+html { font-size: 112.5%; } /* 18px: leitura longa */
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--musgo); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--musgo); outline-offset: 3px; }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; background: var(--papel); padding: 0.5rem 1rem; }
+main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
+h1 { font-size: 3rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 1rem; }
+h2 { font-size: 1.4rem; margin-top: 2.5rem; }
+.chamada { font-size: 1.25rem; color: var(--tinta-suave); }
+.situacao { display: inline-block; border: 1px solid var(--linha); border-radius: 12px; padding: 0.25rem 0.75rem; font-size: 0.85rem; }
+footer { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; border-top: 1px solid var(--linha); font-size: 0.85rem; color: var(--tinta-suave); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }

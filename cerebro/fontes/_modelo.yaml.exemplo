@@ -1,0 +1,11 @@
+# Modelo de ficha de fonte. Copie para <id>.yaml (o id é o mesmo nome do arquivo).
+id: cesar-guerra-galica
+tipo: livro                      # livro | artigo | estudo | manuscrito | peca | acervo | site
+titulo: Commentarii de Bello Gallico
+autores: [Caio Júlio César]
+ano: "c. 50 a.C."
+idioma: la
+link: https://...
+direito_autoral: dominio-publico # dominio-publico | licenca-aberta | protegido
+categoria: primaria-antiga       # primaria-antiga | estudo-academico | divulgacao
+consultado_em: 2026-12-08

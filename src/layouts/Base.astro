@@ -1,0 +1,39 @@
+---
+// Moldura de todas as páginas: cabeçalho de acessibilidade, conteúdo e rodapé com licenças.
+import "../styles/base.css";
+
+interface Props {
+  titulo: string;
+  descricao?: string;
+}
+const { titulo, descricao = "Plataforma pública para estudar culturas, com fonte em cada afirmação." } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo === "Ogma" ? "Ogma" : `${titulo} · Ogma`}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <main id="conteudo">
+      <slot />
+    </main>
+    <footer>
+      <nav aria-label="Rodapé">
+        <a href="/">Início</a>
+        <a href="/como-pesquisamos">Como pesquisamos</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="https://github.com/somosgalad/ogma">Código e conteúdo no GitHub</a>
+      </nav>
+      <p>
+        Conteúdo sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a> ·
+        código sob MIT · obras e imagens de terceiros seguem a licença de cada ficha.
+      </p>
+      <p>Feito pela <a href="https://galad.dev.br">Galad</a>.</p>
+    </footer>
+  </body>
+</html>
