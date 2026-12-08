@@ -1,7 +1,7 @@
 // Testes da ponte entre o cérebro e as páginas (src/lib/cerebro.ts).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ancora, aulaEmHtml, slugAula, trechosDa } from "../src/lib/cerebro.ts";
+import { ancora, aulaEmHtml, obraLadoALado, slugAula, trechosDa } from "../src/lib/cerebro.ts";
 
 test("endereço da aula tira o número de ordem", () => {
   assert.equal(slugAula("celtas/aulas/02-druidas"), "druidas");
@@ -44,4 +44,13 @@ test("HTML cru e link javascript: do Markdown não viram código na página", ()
   assert.doesNotMatch(html, /<img/);
   assert.doesNotMatch(html, /javascript:/);
   assert.doesNotMatch(html, /" onmouseover="/);
+});
+
+test("obra lado a lado: cada parágrafo traz o inglês e a nossa tradução, verso a verso", () => {
+  const trechos = obraLadoALado("imram-brain-meyer-1895");
+  assert.equal(trechos.length, 30);
+  assert.equal(trechos[0].local, "§ 1 (p. 2)");
+  const quadra = trechos.find((t) => t.local.startsWith("§ 3 "));
+  assert.match(quadra?.original ?? "", /apple-tree from Emain<br \/>/);
+  assert.match(quadra?.traducao ?? "", /macieira de Emain<br \/>/);
 });

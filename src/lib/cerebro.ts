@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { marked } from "marked";
 import { parse } from "yaml";
 import { extrairCitacoes } from "../../scripts/travas/citacoes.ts";
-import { fichamentoDa } from "../../scripts/travas/fichamentos.ts";
+import { fichamentoDa, lerFichamento } from "../../scripts/travas/fichamentos.ts";
 
 const RAIZ = "./cerebro";
 
@@ -142,3 +142,32 @@ export const LICENCA = {
   "cc-by": { nome: "CC BY", link: "https://creativecommons.org/licenses/by/4.0/deed.pt-br" },
   "cc-by-sa": { nome: "CC BY-SA", link: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" },
 } as const;
+
+export interface TrechoObra {
+  local: string;
+  original: string;
+  traducao: string;
+}
+
+// Texto de uma obra lado a lado (cerebro/obras/<fonte>/trechos.md): cada bloco "## §N" traz a tradução-base
+// em citação (linhas com ">") e, abaixo, a nossa tradução. Devolve os dois já em HTML, par a par.
+export function obraLadoALado(fonte: string): TrechoObra[] {
+  const arquivo = join(RAIZ, "obras", fonte, "trechos.md");
+  if (!existsSync(arquivo)) return [];
+  const blocos = lerFichamento(readFileSync(arquivo, "utf8"));
+  // Os versos vêm separados por " / " (uma quadra por linha no arquivo): no site cada verso ganha sua linha.
+  const versos = (texto: string) => escapar(texto).replace(/ \/ /g, "<br />");
+  return [...blocos].map(([local, texto]) => {
+    const linhas = texto.split("\n");
+    const original = linhas
+      .filter((l) => l.startsWith(">"))
+      .map((l) => l.replace(/^>\s?/, ""))
+      .join(" ")
+      .trim();
+    const traducao = linhas
+      .filter((l) => !l.startsWith(">"))
+      .join(" ")
+      .trim();
+    return { local, original: versos(original), traducao: versos(traducao) };
+  });
+}

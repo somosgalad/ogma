@@ -1,0 +1,46 @@
+---
+// Obra lado a lado: a tradução-base (domínio público) à esquerda e a nossa tradução à direita, trecho a trecho.
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { obraLadoALado, obras } from "../../lib/cerebro.ts";
+
+export async function getStaticPaths() {
+  const comTexto = [...obras().keys()].filter((id) => obraLadoALado(id).length > 0);
+  const fontes = await getCollection("fontes", (f) => comTexto.includes(f.data.id));
+  return fontes.map((f) => ({ params: { fonte: f.data.id }, props: { fonte: f.data } }));
+}
+
+const { fonte } = Astro.props;
+const trechos = obraLadoALado(fonte.id);
+const obra = obras().get(fonte.id);
+// "§ 2 (pp. 2-4)" → número "2" e página "pp. 2-4", mostrados em duas linhas na margem.
+const numero = (local: string) => local.match(/\d+/)?.[0] ?? local;
+const pagina = (local: string) => local.match(/\(([^)]+)\)/)?.[1] ?? "";
+---
+<Base titulo={fonte.titulo} descricao={`${fonte.titulo}: texto e tradução lado a lado.`}>
+  <article class="pagina" data-pagefind-body data-pagefind-meta="tipo:Obra">
+    <header class="cabeca">
+      <p class="onde" data-pagefind-ignore><a href="/biblioteca">Biblioteca</a>, <a href={`/biblioteca/${fonte.id}`}>ficha da obra</a></p>
+      <h1 class="titulo-longo">{fonte.titulo}</h1>
+      <p class="resumo resumo-largo">
+        Cada parágrafo traz a tradução inglesa de {fonte.tradutor ?? fonte.autores[0]} ({fonte.ano}), em domínio
+        público, e a nossa tradução para o português, feita com IA e ainda sem revisão humana.
+      </p>
+    </header>
+    {obra && (
+      <p class="nota obra-aviso" data-pagefind-ignore>
+        Por enquanto, os parágrafos {numero(trechos[0]?.local ?? "")} a {numero(trechos.at(-1)?.local ?? "")}. O original em irlandês antigo entra depois de transcrito e conferido contra as <a href={obra.texto_base}>páginas digitalizadas</a>.
+      </p>
+    )}
+    <div class="lado-a-lado" role="list">
+      <div class="lado-a-lado__cabeca" aria-hidden="true"><span>Inglês, {fonte.ano}</span><span>Português (IA)</span></div>
+      {trechos.map((t) => (
+        <section class="par" id={t.local.replace(/\D+/g, "p")} role="listitem" aria-label={t.local}>
+          <span class="par__num">§ {numero(t.local)}<small>{pagina(t.local)}</small></span>
+          <p class="par__original" lang="en" set:html={t.original} />
+          <p class="par__traducao" set:html={t.traducao} />
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>

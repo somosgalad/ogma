@@ -1,4 +1,11 @@
-# Obra de domínio público. Texto completo ainda não copiado; por ora só o link.
+# Obra de domínio público (Meyer, 1895). Primeira obra lado a lado do Ogma (issue #16), escolhida pelo Claude
+# em 08/12/2026: é curta, numerada por parágrafo (§) e já está no cérebro.
 fonte: imram-brain-meyer-1895
-traducao_nossa: false
 texto_base: https://archive.org/details/voyageofbransono01meye
+# Tradução nossa, feita com IA a partir da tradução inglesa de Meyer, ainda sem revisão humana.
+traducao_nossa: true
+traducao_ia: true
+# Texto em trechos.md: um bloco "## §N" por parágrafo, com a tradução-base (inglês de Meyer) e a nossa.
+# O original em irlandês antigo ainda não entrou: o OCR da edição de 1895 mistura as notas de rodapé no texto,
+# e ele só entra depois de transcrito e conferido contra as páginas digitalizadas.
+trechos: "§§ 1-30 (o canto da mulher do Outromundo)"
