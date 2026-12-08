@@ -54,3 +54,8 @@ test("obra lado a lado: cada parágrafo traz o inglês e a nossa tradução, ver
   assert.match(quadra?.original ?? "", /apple-tree from Emain<br \/>/);
   assert.match(quadra?.traducao ?? "", /macieira de Emain<br \/>/);
 });
+
+test("o original do trecho leva o idioma (lang) para o leitor de tela", () => {
+  const trechos = trechosDa("cesar-guerra-galica");
+  assert.ok(trechos.some((t) => t.html.includes('<span lang="la">')));
+});

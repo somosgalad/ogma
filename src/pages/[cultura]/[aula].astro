@@ -77,21 +77,21 @@ const base = `/${aula.data.cultura}`;
       <div class="painel-fonte__local">
         {n.local && <span>{n.local}</span>}
         {n.trecho?.certeza && (
-          <span class={`certeza ${n.trecho.certeza}`} title={CERTEZA[n.trecho.certeza].explica}>
-            {CERTEZA[n.trecho.certeza].nome}
-          </span>
+          <span class={`certeza ${n.trecho.certeza}`}>{CERTEZA[n.trecho.certeza].nome}</span>
         )}
       </div>
+      {n.trecho?.certeza && <p class="certeza-explica">{CERTEZA[n.trecho.certeza].explica}</p>}
       {n.trecho ? <div class="painel-fonte__trecho" set:html={n.trecho.html} /> : <p class="nota">Trecho ainda não fichado.</p>}
       <a class="painel-fonte__mais" href={`/biblioteca/${n.fonte.id}`}>Ficha completa da fonte</a>
     </template>
   ))}
 
   <aside id="painel-fonte" class="painel-fonte" aria-label="Fonte citada" hidden>
+    {/* O corpo vem antes do botão Fechar: quem usa o teclado lê o trecho primeiro e o Tab leva ao Fechar */}
+    <div class="painel-fonte__corpo" tabindex="-1"></div>
     <button class="painel-fonte__fechar" type="button" aria-label="Fechar">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
     </button>
-    <div class="painel-fonte__corpo" tabindex="-1"></div>
   </aside>
 </Base>
 

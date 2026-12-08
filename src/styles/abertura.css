@@ -12,7 +12,9 @@ canvas#cena{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-inde
 @keyframes aparece{to{opacity:1}}
 
 .som{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--nevoa);font-size:15px;border-radius:8px;padding:2px 4px}
-.som:hover{color:var(--osso)}
+.som:hover,.pausa:hover{color:var(--osso)}
+.pausa{all:unset;cursor:pointer;color:var(--nevoa);font-size:15px;border-radius:8px;padding:2px 4px}
+.pausa[aria-pressed="true"]{color:var(--gelo)}
 .som svg{width:22px;height:14px}
 .som svg rect{fill:currentColor;transform-origin:bottom;transform-box:fill-box}
 .som[aria-pressed="true"]{color:var(--gelo)}
@@ -69,6 +71,8 @@ canvas#cena{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-inde
 /* Citação que abre o trecho original */
 .abre-cita{all:unset;cursor:pointer;color:var(--osso);text-decoration:underline;text-decoration-color:var(--gelo);text-underline-offset:.22em;text-decoration-thickness:1px;border-radius:4px}
 .abre-cita:hover{color:#fff}
+/* all:unset apaga o anel de foco do navegador; aqui ele volta para quem usa o teclado */
+.som:focus-visible,.pausa:focus-visible,.abre-cita:focus-visible{outline:2px solid var(--gelo);outline-offset:4px}
 .trecho-home{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
 .trecho-home.aberto{grid-template-rows:1fr}
 .trecho-home>div{overflow:hidden}

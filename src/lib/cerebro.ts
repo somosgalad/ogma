@@ -71,6 +71,16 @@ export interface Trecho {
 
 // Trechos fichados de uma fonte, já em HTML. A linha "Certeza" sai do texto e vira um campo,
 // porque a página mostra o nível como selo, não como item de lista.
+// Idioma do original, pelo rótulo do fichamento ("**Latim (...):**"). O leitor de tela precisa do lang
+// para pronunciar o latim como latim, e não como português.
+const IDIOMA_DO_ROTULO: Record<string, string> = { Latim: "la", Inglês: "en", Grego: "grc" };
+function marcarIdioma(html: string): string {
+  return html.replace(
+    /(<strong>(Latim|Inglês|Grego)\b[^<]*<\/strong>)\s*([\s\S]*?)(<\/p>)/g,
+    (_, rotulo, idioma, texto, fim) => `${rotulo} <span lang="${IDIOMA_DO_ROTULO[idioma]}">${texto}</span>${fim}`,
+  );
+}
+
 export function trechosDa(fonte: string): Trecho[] {
   const blocos = fichamentoDa(RAIZ, fonte);
   if (!blocos) return [];
@@ -84,7 +94,7 @@ export function trechosDa(fonte: string): Trecho[] {
       .filter((l) => !l.startsWith(">"))
       .join("\n")
       .trim();
-    const html = marked.parse(`${resto}\n\n${original}`, { async: false });
+    const html = marcarIdioma(marked.parse(`${resto}\n\n${original}`, { async: false }));
     return { local, html, certeza: (achou?.[1] as Certeza) ?? null };
   });
 }

@@ -67,8 +67,9 @@ const DIREITO = {
           <section class="trecho" id={ancora(t.local)}>
             <h3>
               <span>{t.local}</span>
-              {t.certeza && <span class={`certeza ${t.certeza}`} title={CERTEZA[t.certeza].explica}>{CERTEZA[t.certeza].nome}</span>}
+              {t.certeza && <span class={`certeza ${t.certeza}`}>{CERTEZA[t.certeza].nome}</span>}
             </h3>
+            {t.certeza && <p class="certeza-explica">{CERTEZA[t.certeza].explica}</p>}
             <div set:html={t.html} />
           </section>
         ))}
