@@ -5,6 +5,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ogma",
   "compatibility_date": "2026-12-08",
+  // Endereço oficial. O Cloudflare cria o registro de DNS e o certificado sozinho na publicação.
+  "routes": [{ "pattern": "ogma.galad.dev.br", "custom_domain": true }],
+  // Sem endereço .workers.dev em produção: um site, um endereço.
+  "workers_dev": false,
+  // Cada PR ganha um link de prévia (*-ogma.dnmtech.workers.dev) para conferir antes de ir ao ar.
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     // Endereço que não existe mostra a página 404 do site, em vez de um erro genérico.
