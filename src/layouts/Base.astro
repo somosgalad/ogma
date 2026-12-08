@@ -53,7 +53,7 @@ const atual = (href: string) => caminho === href || caminho.startsWith(`${href}/
       <slot name="topo" />
     </header>
     <slot name="fora" /><!-- elementos fixos da abertura (cena 3D, trilho), fora do <main> -->
-    <main id="conteudo">
+    <main id="conteudo" tabindex="-1">
       <slot />
     </main>
     <footer class="rodape">
