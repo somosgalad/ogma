@@ -29,6 +29,10 @@ body {
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { color: #fff; }
 :focus-visible { outline: 2px solid var(--gelo); outline-offset: 4px; border-radius: 6px; }
+/* O "Pular para o conteúdo" põe o foco no main inteiro: sem anel em volta da página toda */
+main:focus-visible { outline: none; }
+/* Âncoras (letras do glossário, trechos da biblioteca) param abaixo do cabeçalho fixo */
+html { scroll-padding-top: 110px; }
 button { font: inherit; color: inherit; }
 img { max-width: 100%; }
 
@@ -51,6 +55,11 @@ img { max-width: 100%; }
 .topo nav a[aria-current="page"] { color: var(--osso); }
 /* Na abertura o topo flutua sobre a cena, sem fundo */
 .com-cena .topo { position: fixed; left: 0; right: 0; background: none; backdrop-filter: none; }
+/* Na abertura, entre 761 e 900 px os 6 itens + Som + Pausar não cabem numa linha: o menu desce e rola de lado */
+@media (max-width: 900px) {
+  .com-cena .topo { flex-wrap: wrap; row-gap: 10px; }
+  .com-cena .topo nav { order: 3; width: 100%; overflow-x: auto; }
+}
 
 /* ---------- Rodapé ---------- */
 .rodape {
@@ -161,7 +170,9 @@ img { max-width: 100%; }
   .topo { gap: 14px; padding: 16px 20px; font-size: 14px; flex-wrap: wrap; }
   /* O menu rola de lado; o esmaecido na borda direita avisa que há mais itens (como "Buscar") */
   .topo nav { gap: 14px; overflow-x: auto; width: 100%; order: 3; padding-right: 28px;
-    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    /* folga para o anel de foco não ser cortado pela rolagem lateral */
+    padding-top: 6px; padding-bottom: 6px; padding-left: 6px; margin-left: -6px; }
   .pagina { padding: 6vh 20px 10vh; }
   .texto { font-size: 18px; }
   .indice a { grid-template-columns: 2.6rem 1fr; padding: 20px 0; }
@@ -238,11 +249,15 @@ img { max-width: 100%; }
 .peca { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
 .peca__foto { margin: 0; position: sticky; top: 90px; }
 .peca__foto img { display: block; width: 100%; max-height: 80vh; object-fit: contain; border-radius: 12px; background: var(--breu-2); }
+.peca__foto figcaption { margin-top: 10px; font-size: 15px; }
+.peca__foto figcaption a { color: var(--gelo); }
 .peca .titulo { font-size: clamp(2rem, 4vw, 3.4rem); }
 .peca .ficha { grid-template-columns: 9rem 1fr; }
 @media (max-width: 860px) {
   .peca { grid-template-columns: 1fr; }
   .peca__foto { position: static; }
+  /* Espaço guardado para a foto: a ficha não pula para baixo quando ela carrega */
+  .peca__foto img { min-height: 320px; }
 }
 
 /* ---------- Busca ---------- */
@@ -291,6 +306,7 @@ img { max-width: 100%; }
 .verbete dt { font-family: var(--titulo); font-stretch: 108%; font-weight: 500; font-size: 1.3rem; margin-bottom: 6px; }
 .verbete .variantes { margin-left: 12px; font-family: var(--texto); font-stretch: 100%; font-weight: 400; font-size: 15px; color: var(--nevoa); font-style: italic; }
 .verbete dd { margin: 0; line-height: 1.6; }
-.cita-curta { color: var(--nevoa); text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 0.2em; }
+/* O sublinhado na cor do texto distingue o link sem depender só da cor (WCAG 1.4.1) */
+.cita-curta { color: var(--nevoa); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 0.2em; }
 .cita-curta:hover { color: var(--osso); text-decoration-color: var(--gelo); }
 .verbete:target dt { color: var(--gelo); }

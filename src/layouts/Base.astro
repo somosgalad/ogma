@@ -71,5 +71,9 @@ const atual = (href: string) => caminho === href || caminho.startsWith(`${href}/
       </p>
       <p>Feito pela <a href="https://galad.dev.br">Galad</a>.</p>
     </footer>
+    <script>
+      // No celular o menu rola de lado: a página atual (ex.: Buscar) aparece já à vista, não escondida à direita.
+      document.querySelector(".topo nav [aria-current]")?.scrollIntoView({ inline: "nearest", block: "nearest" });
+    </script>
   </body>
 </html>

@@ -20,6 +20,9 @@ const fontes = defineCollection({
     tipo: z.enum(["livro", "artigo", "estudo", "manuscrito", "peca", "acervo", "site"]),
     titulo: z.string().min(1),
     autores: z.array(z.string().min(1)).min(1),
+    // Como citar no meio do texto quando o nome do autor não serve: obra medieval anônima cujo "autor" é o
+    // tradutor (ex.: "Glossário de Cormac"). Sem o campo, vale o primeiro autor.
+    citar_como: z.string().min(1).optional(),
     ano: z.union([z.number().int(), z.string()]), // string para datas como "séc. IX"
     idioma: z.string().min(2),
     editora: z.string().optional(),
@@ -58,7 +61,7 @@ const imagens = defineCollection({
     reconstrucao_moderna: z.boolean(),
     arquivo: z.string().optional(),
     // Link direto do arquivo de imagem no acervo (quando o acervo permite exibir de lá).
-    imagem_url: https.optional(),
+    imagem_url: https.refine((u) => !u.includes("utm_"), "tire os parâmetros utm_ do endereço").optional(),
     // Onde a licença foi conferida (página do item que diz a licença).
     licenca_conferida_em: https.optional(),
     material: z.string().optional(),
