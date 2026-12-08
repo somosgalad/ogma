@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: plinio-historia-natural
+tipo: livro
+titulo: "Naturalis Historia (História Natural)"
+autores: ["Caio Plínio Segundo (Plínio, o Velho)"]
+ano: "c. 77 d.C."
+idioma: la
+link: "https://scaife.perseus.org/reader/urn:cts:latinLit:phi0978.phi001.perseus-lat2/"
+edicao: "Original latino: C. Plini Secundi Naturalis Historiae, ed. K. Mayhoff, Leipzig, Teubner, 1906 (via Perseus Digital Library); a numeração em algarismos romanos e parágrafos (ex. XVI.249) é a de Mayhoff. Tradução inglesa de apoio: The Natural History, J. Bostock e H. T. Riley, Londres, Taylor and Francis, 1855 (via Perseus), que numera por capítulos próprios; o texto digitalizado do Perseus tem hifens de fim de linha, que foram juntados."
+tradutor: "J. Bostock e H. T. Riley (inglês, 1855); a tradução para o português é nossa, feita com IA a partir do latim."
+resumo: "Enciclopédia latina em 37 livros sobre mundo natural, plantas, animais, medicina e magia. Plínio cita os druidas e os gauleses em passagens sobre o visco, ervas rituais, o \"ovo de serpente\" e a magia."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: diodoro-biblioteca-historica
+tipo: livro
+titulo: "Bibliotheca Historica (Biblioteca Histórica), livro V"
+autores: ["Diodoro Sículo"]
+ano: "séc. I a.C."
+idioma: grc
+link: "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0060.tlg001.perseus-grc5/"
+edicao: "Original grego: Diodori Bibliotheca Historica, ed. I. Bekker, L. Dindorf e F. Vogel, Leipzig, Teubner, 1888-1890 (via Perseus Digital Library). Numeração: livro V, capítulo e seção, como no Perseus. A tradução de Oldfather (Loeb, 1939) foi consultada só para conferir o sentido e não é reproduzida aqui."
+tradutor: "Tradução para o português nossa, feita com IA a partir do grego."
+resumo: "História universal em 40 livros, escrita em grego por Diodoro, da Sicília. O livro V reúne descrições de ilhas e povos do Ocidente; os capítulos 24 a 32 tratam dos gauleses, de sua aparência, costumes de guerra, bardos, druidas e sacrifícios."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08

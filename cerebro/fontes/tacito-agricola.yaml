@@ -1,0 +1,14 @@
+# Fonte antiga (grega ou romana) sobre os celtas, registrada na pesquisa da issue #6.
+id: tacito-agricola
+tipo: livro
+titulo: "De vita et moribus Iulii Agricolae (Vida de Agrícola)"
+autores: ["Públio Cornélio Tácito"]
+ano: "98 d.C."
+idioma: la
+link: "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi1351/phi001/phi1351.phi001.perseus-lat2.xml"
+edicao: "Original latino: Cornelii Taciti De vita Agricolae, ed. H. Furneaux, Oxford, Clarendon Press, 1899-1900 (via Perseus Digital Library). Tradução inglesa de apoio: The Agricola and Germania of Tacitus, Church e Brodribb, Macmillan, 1877 (via Perseus). A numeração do capítulo segue o Perseus."
+tradutor: "A. J. Church e W. J. Brodribb (inglês, 1877); a tradução para o português é nossa, feita com IA a partir do latim."
+resumo: "Biografia de Cneu Júlio Agrícola, sogro de Tácito e governador da Britânia. O capítulo 11 compara os habitantes da ilha com os gauleses em aparência, língua, religião e temperamento."
+direito_autoral: dominio-publico   # dominio-publico | protegido
+categoria: primaria-antiga
+consultado_em: 2026-12-08
