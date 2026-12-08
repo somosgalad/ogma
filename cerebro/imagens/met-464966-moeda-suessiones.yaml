@@ -1,0 +1,13 @@
+id: met-464966-moeda-suessiones
+titulo: "Moeda dos Suessiões"
+titulo_original: "Coin of the Suessiones"  # nome como está no acervo do Met
+cultura: celtas
+datacao: "séc. I a.C."
+acervo: "The Metropolitan Museum of Art, Nova York · Gift of J. Pierpont Morgan, 1917"
+link: https://www.metmuseum.org/art/collection/search/464966
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/md/web-large/sf17-191-260s2.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/464966
+material: "Liga de cobre"
+fontes: [acervo-met-celtic]

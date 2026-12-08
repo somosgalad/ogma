@@ -1,0 +1,13 @@
+id: met-466245-fibula-s
+titulo: "Fíbula em forma de S"
+titulo_original: "S-Shaped Brooch"  # nome como está no acervo do Met
+cultura: celtas
+datacao: "séc. VI a.C."
+acervo: "The Metropolitan Museum of Art, Nova York · Purchase, Alastair B. Martin Gift, 1992"
+link: https://www.metmuseum.org/art/collection/search/466245
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/md/web-large/DP100657.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/466245
+material: "Bronze"
+fontes: [acervo-met-celtic]

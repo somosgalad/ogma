@@ -1,0 +1,13 @@
+id: met-249569-bracelete-vidro
+titulo: "Bracelete de vidro"
+titulo_original: "Glass bracelet"  # nome como está no acervo do Met
+cultura: celtas
+datacao: "fim do séc. III – séc. II a.C."
+acervo: "The Metropolitan Museum of Art, Nova York · Gift of J. Pierpont Morgan, 1917"
+link: https://www.metmuseum.org/art/collection/search/249569
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/gr/web-large/DP121012.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/249569
+material: "Vidro"
+fontes: [acervo-met-celtic]
