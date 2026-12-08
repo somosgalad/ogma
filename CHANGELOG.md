@@ -3,8 +3,17 @@
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Cada fase fechada vira uma versão.
 
 ## [Não lançado]
+
+## [1.0.0] — 08/12/2026 · Fase 5 (Versão 1.0)
+O tamanho combinado para a 1.0 em `docs/objetivo.md`, cumprido: 6 aulas, 30 fontes fichadas, 60 imagens reais, glossário inicial e obras completas (a Viagem de Bran inteira, traduzida; as demais com o texto completo a um clique, decisão da dona em 08/12).
 ### Conteúdo
-- *Immram Brain* completo: §§ 31 a 66 (viagem, canto de Manannán e volta de Bran), inglês de Meyer conferido contra as páginas 16-34 digitalizadas e português feito com IA, ainda sem revisão humana.
+- *Immram Brain* completo: §§ 31 a 66, inglês de Meyer conferido contra as páginas 16-34 digitalizadas e português feito com IA, ainda sem revisão humana.
+- Glossário com 30 termos (/glossario, no menu): cada definição cita o trecho fichado; onde as fontes discordam, cita as duas.
+- Três fontes antigas novas (Políbio, Tito Lívio, Suetônio): 30 fontes com trechos fichados.
+- 31 imagens novas (62 no total), com licença conferida em cada uma: cabeças e estelas de pedra, pedras com ogam, Glauberg, Strettweg, Vix, carnyx, moedas, cerâmica de Hallstatt.
+### Site
+- http:// sempre leva a https:// e a Cloudflare não injeta mais estatísticas (Cache-Control no-transform).
+- Auditorias finais: Ares (portão liberado, achados corrigidos) e Linceu (12 achados corrigidos: contraste das citações, abertura no celular, menu, foco, peças).
 
 ## [0.4.0] — 08/12/2026 · Fases 1 a 4
 ### Cérebro dos celtas (fase 1)
