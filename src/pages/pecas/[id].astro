@@ -23,6 +23,7 @@ const licenca = LICENCA[peca.licenca];
       <h1 class="titulo">{peca.titulo}</h1>
       {peca.reconstrucao_moderna && <p class="nota">Reconstrução moderna, não é a peça antiga.</p>}
       <dl class="ficha">
+        {peca.titulo_original && <><dt>Nome no acervo</dt><dd lang="en">{peca.titulo_original}</dd></>}
         <dt>Datação</dt><dd>{peca.datacao}</dd>
         {peca.material && <><dt>Material</dt><dd>{peca.material}</dd></>}
         <dt>Acervo e foto</dt><dd>{peca.acervo}</dd>
