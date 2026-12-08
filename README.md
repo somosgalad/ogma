@@ -5,7 +5,7 @@ informação aponta para a fonte de onde veio.**
 
 Começa pelos **celtas** e cresce uma cultura por vez.
 
-> Endereço: [ogma.galad.dev.br](https://ogma.galad.dev.br) · Situação: fase 0 (base) em construção
+> Endereço: [ogma.galad.dev.br](https://ogma.galad.dev.br) · Situação: fase 0 concluída (v0.1.0) · próxima: fase 1, o cérebro dos celtas
 
 ## O que tem (ou terá) aqui
 
