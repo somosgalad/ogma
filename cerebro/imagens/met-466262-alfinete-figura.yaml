@@ -1,0 +1,13 @@
+id: met-466262-alfinete-figura
+titulo: "Alfinete com cabeça e torso de figura"
+titulo_original: "Pin with the Head and Torso of a Figure"  # nome como está no acervo do Met
+cultura: celtas
+datacao: "séc. VII a.C."
+acervo: "The Metropolitan Museum of Art, Nova York · Bequest of Zita Spiss, 1991"
+link: https://www.metmuseum.org/art/collection/search/466262
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/md/web-large/sf1993-3-5s1.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/466262
+material: "Liga de cobre"
+fontes: [acervo-met-celtic]
