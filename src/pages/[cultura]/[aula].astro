@@ -1,0 +1,100 @@
+---
+// Leitura de uma aula. Cada número no texto é uma citação: abre ao lado o trecho original da fonte,
+// a tradução e o nível de certeza. Sem JavaScript, o número leva ao trecho na biblioteca.
+import { getCollection, getEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { CERTEZA, UMA_CATEGORIA, aulaEmHtml, slugAula, trechosDa } from "../../lib/cerebro.ts";
+
+export async function getStaticPaths() {
+  const aulas = await getCollection("aulas");
+  return aulas.map((a) => ({ params: { cultura: a.data.cultura, aula: slugAula(a.id) }, props: { id: a.id } }));
+}
+
+const aula = await getEntry("aulas", Astro.props.id);
+if (!aula) throw new Error(`Aula não encontrada: ${Astro.props.id}`);
+const [cultura] = await getCollection("culturas", (c) => c.data.id === aula.data.cultura);
+const irmas = (await getCollection("aulas", (a) => a.data.cultura === aula.data.cultura)).sort(
+  (a, b) => a.data.ordem - b.data.ordem,
+);
+const pos = irmas.findIndex((a) => a.id === aula.id);
+const anterior = irmas[pos - 1];
+const proxima = irmas[pos + 1];
+
+const { html, citacoes } = aulaEmHtml(aula.body ?? "");
+// Para cada citação: a ficha da fonte e o trecho fichado daquele local.
+const notas = await Promise.all(
+  citacoes.map(async (c) => {
+    const fonte = await getEntry("fontes", c.fonte);
+    if (!fonte) throw new Error(`Fonte citada sem ficha: ${c.fonte}`);
+    const trecho = trechosDa(c.fonte).find((t) => t.local === c.local) ?? null;
+    return { ...c, fonte: fonte.data, trecho };
+  }),
+);
+const base = `/${aula.data.cultura}`;
+---
+<Base titulo={aula.data.titulo} descricao={aula.data.resumo}>
+  <article class="pagina">
+    <header class="cabeca">
+      <p class="onde"><a href={base}>{cultura?.data.nome}</a>, aula {aula.data.ordem} de {irmas.length}</p>
+      <h1>{aula.data.titulo}</h1>
+      <p class="resumo">{aula.data.resumo}</p>
+    </header>
+
+    <div class="texto" set:html={html} />
+
+    <section class="fontes-da-aula" aria-labelledby="fontes-titulo">
+      <h2 id="fontes-titulo" class="secao-titulo">Fontes desta aula</h2>
+      <ol>
+        {notas.map((n) => (
+          <li value={n.n}>
+            <a href={`/biblioteca/${n.fonte.id}`}>{n.fonte.titulo}</a>
+            {n.local && <span>, {n.local}</span>}
+            {n.trecho?.certeza && <span class={`certeza ${n.trecho.certeza}`}>{CERTEZA[n.trecho.certeza].nome}</span>}
+          </li>
+        ))}
+      </ol>
+      <p class="nota">
+        Os números no texto abrem o trecho original de cada fonte. O que quer dizer cada nível de certeza está em
+        <a href="/como-pesquisamos">Como pesquisamos</a>.
+      </p>
+    </section>
+
+    <nav class="vizinhas" aria-label="Outras aulas">
+      {anterior && (
+        <a href={`${base}/${slugAula(anterior.id)}`}><small>Aula anterior</small><span>{anterior.data.titulo}</span></a>
+      )}
+      {proxima && (
+        <a class="prox" href={`${base}/${slugAula(proxima.id)}`}><small>Próxima aula</small><span>{proxima.data.titulo}</span></a>
+      )}
+    </nav>
+  </article>
+
+  {/* Conteúdo de cada citação, pronto para o painel. Fica guardado em <template> e não aparece até o clique. */}
+  {notas.map((n) => (
+    <template data-cita={`${n.fonte.id}|${n.local ?? ""}`}>
+      <h2 class="painel-fonte__titulo">{n.fonte.titulo}</h2>
+      <p class="painel-fonte__meta">{n.fonte.autores.join(", ")}, {n.fonte.ano}<br />{UMA_CATEGORIA[n.fonte.categoria]}</p>
+      <div class="painel-fonte__local">
+        {n.local && <span>{n.local}</span>}
+        {n.trecho?.certeza && (
+          <span class={`certeza ${n.trecho.certeza}`} title={CERTEZA[n.trecho.certeza].explica}>
+            {CERTEZA[n.trecho.certeza].nome}
+          </span>
+        )}
+      </div>
+      {n.trecho ? <div class="painel-fonte__trecho" set:html={n.trecho.html} /> : <p class="nota">Trecho ainda não fichado.</p>}
+      <a class="painel-fonte__mais" href={`/biblioteca/${n.fonte.id}`}>Ficha completa da fonte</a>
+    </template>
+  ))}
+
+  <aside id="painel-fonte" class="painel-fonte" aria-label="Fonte citada" hidden>
+    <button class="painel-fonte__fechar" type="button" aria-label="Fechar">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+    </button>
+    <div class="painel-fonte__corpo" tabindex="-1"></div>
+  </aside>
+</Base>
+
+<script>
+  import "../../scripts/citacoes.ts";
+</script>

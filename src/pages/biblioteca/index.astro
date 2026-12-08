@@ -1,0 +1,45 @@
+---
+// Biblioteca: todas as fontes do cérebro, separadas pelo tipo (antiga, acadêmica, divulgação).
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { CATEGORIA, obras } from "../../lib/cerebro.ts";
+
+const fontes = await getCollection("fontes");
+const inteiras = obras();
+const grupos = (Object.keys(CATEGORIA) as (keyof typeof CATEGORIA)[])
+  .map((cat) => ({
+    cat,
+    nome: CATEGORIA[cat],
+    itens: fontes.filter((f) => f.data.categoria === cat).sort((a, b) => a.data.titulo.localeCompare(b.data.titulo, "pt")),
+  }))
+  .filter((g) => g.itens.length > 0);
+---
+<Base titulo="Biblioteca" descricao="As fontes do Ogma: textos antigos e medievais, estudos acadêmicos e onde encontrar cada um.">
+  <div class="pagina">
+    <header class="cabeca">
+      <h1>Biblioteca</h1>
+      <p class="resumo">
+        {fontes.length} fontes. Cada uma com quem escreveu, que edição usamos e onde encontrar. Obra em domínio
+        público aponta para o texto inteiro.
+      </p>
+    </header>
+    {grupos.map((g) => (
+      <section aria-labelledby={`g-${g.cat}`}>
+        <h2 id={`g-${g.cat}`} class="secao-titulo">{g.nome}</h2>
+        <ul class="indice sem-num">
+          {g.itens.map((f) => (
+            <li>
+              <a href={`/biblioteca/${f.data.id}`}>
+                <span class="nome">{f.data.titulo}</span>
+                <span class="sobre">
+                  {f.data.autores.join(", ")}, {f.data.ano}
+                  {inteiras.has(f.data.id) && <span class="selo-obra">Texto inteiro em domínio público</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

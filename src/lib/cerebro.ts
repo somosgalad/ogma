@@ -1,0 +1,119 @@
+// Ponte entre o cérebro (cerebro/) e as páginas: endereços, citações e fichamentos prontos para exibir.
+// Tudo roda na hora do build; nada disso vai para o navegador.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { marked } from "marked";
+import { parse } from "yaml";
+import { extrairCitacoes } from "../../scripts/travas/citacoes.ts";
+import { fichamentoDa } from "../../scripts/travas/fichamentos.ts";
+
+const RAIZ = "./cerebro";
+
+// "celtas/aulas/02-druidas" → "druidas": o número só serve para ordenar, não precisa ficar no endereço.
+export function slugAula(id: string): string {
+  return id.split("/").pop()?.replace(/^\d+-/, "") ?? id;
+}
+
+// "VI.14" → "vi-14": vira âncora (#vi-14) na página da fonte, para o link cair no trecho certo.
+export function ancora(local: string): string {
+  return local
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export type Certeza = "atestado" | "hipotese" | "tradicao";
+
+// O que cada nível quer dizer, nas palavras de docs/metodo-de-pesquisa.md.
+export const CERTEZA: Record<Certeza, { nome: string; explica: string }> = {
+  atestado: { nome: "Atestado", explica: "Está nas fontes antigas ou na arqueologia." },
+  hipotese: { nome: "Hipótese", explica: "Interpretação de estudioso, ainda discutida." },
+  tradicao: { nome: "Tradição", explica: "Lenda ou tradição escrita séculos depois." },
+};
+
+export const CATEGORIA = {
+  "primaria-antiga": "Fontes antigas e medievais",
+  "estudo-academico": "Estudos acadêmicos",
+  divulgacao: "Divulgação",
+} as const;
+
+// O mesmo, no singular, para falar de uma fonte só.
+export const UMA_CATEGORIA = {
+  "primaria-antiga": "Fonte antiga ou medieval",
+  "estudo-academico": "Estudo acadêmico",
+  divulgacao: "Divulgação",
+} as const;
+
+export interface Trecho {
+  local: string;
+  html: string;
+  certeza: Certeza | null;
+}
+
+// Trechos fichados de uma fonte, já em HTML. A linha "Certeza" sai do texto e vira um campo,
+// porque a página mostra o nível como selo, não como item de lista.
+export function trechosDa(fonte: string): Trecho[] {
+  const blocos = fichamentoDa(RAIZ, fonte);
+  if (!blocos) return [];
+  return [...blocos].map(([local, texto]) => {
+    const achou = texto.match(/^- \*\*Certeza:\*\*\s*(atestado|hipotese|tradicao)\s*$/m);
+    const semCerteza = texto.replace(/^- \*\*Certeza:\*\*.*$/m, "").trim();
+    // Quem lê em português vê primeiro a tradução e o que o trecho sustenta; o original vem logo abaixo.
+    const linhas = semCerteza.split("\n");
+    const original = linhas.filter((l) => l.startsWith(">")).join("\n");
+    const resto = linhas
+      .filter((l) => !l.startsWith(">"))
+      .join("\n")
+      .trim();
+    const html = marked.parse(`${resto}\n\n${original}`, { async: false });
+    return { local, html, certeza: (achou?.[1] as Certeza) ?? null };
+  });
+}
+
+export interface CitacaoNumerada {
+  n: number;
+  fonte: string;
+  local: string | null;
+}
+
+// Troca cada [[fonte:id, local]] da aula por um número clicável. A mesma fonte no mesmo local ganha
+// o mesmo número em toda a aula. Sem JavaScript o número é um link comum para o trecho na biblioteca;
+// com JavaScript ele abre o painel ao lado (src/scripts/citacoes.ts).
+export function aulaEmHtml(markdown: string): { html: string; citacoes: CitacaoNumerada[] } {
+  const numeros = new Map<string, CitacaoNumerada>();
+  const comNumeros = markdown.replace(/[ \t]*\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
+    const [{ fonte, local }] = extrairCitacoes(bruto);
+    const chave = `${fonte}|${local ?? ""}`;
+    if (!numeros.has(chave)) numeros.set(chave, { n: numeros.size + 1, fonte, local });
+    const { n } = numeros.get(chave) as CitacaoNumerada;
+    const href = `/biblioteca/${fonte}${local ? `#${ancora(local)}` : ""}`;
+    return `<a class="cita" href="${href}" data-cita="${chave}" aria-label="Fonte ${n}">${n}</a>`;
+  });
+  // O espaço antes de cada citação já saiu na troca acima: o número fica colado na palavra, como nota de rodapé.
+  return { html: marked.parse(comNumeros, { async: false }), citacoes: [...numeros.values()] };
+}
+
+// Obras inteiras em domínio público (cerebro/obras/<id>/obra.yaml): fonte → onde está o texto completo.
+// Por enquanto o texto ainda não foi copiado para o cérebro; a página aponta para o original no acervo.
+export function obras(): Map<string, { texto_base: string; traducao_nossa: boolean }> {
+  const pasta = join(RAIZ, "obras");
+  const lista = new Map<string, { texto_base: string; traducao_nossa: boolean }>();
+  if (!existsSync(pasta)) return lista;
+  for (const nome of readdirSync(pasta)) {
+    const arquivo = join(pasta, nome, "obra.yaml");
+    if (!existsSync(arquivo)) continue;
+    const dados = parse(readFileSync(arquivo, "utf8"));
+    lista.set(dados.fonte, { texto_base: dados.texto_base, traducao_nossa: Boolean(dados.traducao_nossa) });
+  }
+  return lista;
+}
+
+// Nome e endereço de cada licença de imagem, para o crédito que aparece junto da foto.
+export const LICENCA = {
+  "dominio-publico": { nome: "Domínio público", link: null },
+  cc0: { nome: "Domínio público (CC0)", link: "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br" },
+  "cc-by": { nome: "CC BY", link: "https://creativecommons.org/licenses/by/4.0/deed.pt-br" },
+  "cc-by-sa": { nome: "CC BY-SA", link: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" },
+} as const;

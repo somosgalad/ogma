@@ -1,0 +1,43 @@
+---
+// Uma peça: foto grande, ficha (data, material, acervo, licença) e, quando houver, notas de estilo para quem desenha.
+import { getCollection, getEntries } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { LICENCA } from "../../lib/cerebro.ts";
+
+export async function getStaticPaths() {
+  const pecas = await getCollection("imagens");
+  return pecas.map((p) => ({ params: { id: p.data.id }, props: { peca: p.data } }));
+}
+
+const { peca } = Astro.props;
+const fontes = peca.fontes?.length ? await getEntries(peca.fontes.map((id) => ({ collection: "fontes" as const, id }))) : [];
+const licenca = LICENCA[peca.licenca];
+---
+<Base titulo={peca.titulo} descricao={`${peca.titulo}: ${peca.datacao}. ${peca.acervo}.`}>
+  <article class="pagina peca">
+    <figure class="peca__foto">
+      <img src={peca.imagem_url} alt={peca.titulo} referrerpolicy="no-referrer" />
+    </figure>
+    <div class="peca__texto">
+      <p class="onde"><a href="/pecas">Peças</a></p>
+      <h1 class="titulo">{peca.titulo}</h1>
+      {peca.reconstrucao_moderna && <p class="nota">Reconstrução moderna, não é a peça antiga.</p>}
+      <dl class="ficha">
+        <dt>Datação</dt><dd>{peca.datacao}</dd>
+        {peca.material && <><dt>Material</dt><dd>{peca.material}</dd></>}
+        <dt>Acervo e foto</dt><dd>{peca.acervo}</dd>
+        <dt>Licença</dt><dd>{licenca.link ? <a href={licenca.link}>{licenca.nome}</a> : licenca.nome}</dd>
+        <dt>Página original</dt><dd><a href={peca.link}>{new URL(peca.link).hostname}</a></dd>
+        {fontes.length > 0 && (
+          <><dt>Registro</dt><dd>{fontes.map((f, i) => <>{i > 0 && ", "}<a href={`/biblioteca/${f.data.id}`}>{f.data.titulo}</a></>)}</dd></>
+        )}
+      </dl>
+      {peca.notas_de_estilo && (
+        <section aria-labelledby="estilo">
+          <h2 id="estilo" class="secao-titulo">Para quem desenha</h2>
+          <p class="texto">{peca.notas_de_estilo}</p>
+        </section>
+      )}
+    </div>
+  </article>
+</Base>

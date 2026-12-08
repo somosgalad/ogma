@@ -1,28 +1,61 @@
 ---
-// Moldura de todas as páginas: cabeçalho de acessibilidade, conteúdo e rodapé com licenças.
+// Moldura de todas as páginas: topo com o menu, conteúdo e rodapé com licenças.
+// A abertura (página inicial) passa cena={true}: o topo fica por cima da cena 3D e ganha o botão de som.
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/schibsted-grotesk/400.css";
+import "@fontsource/schibsted-grotesk/500.css";
+import "@fontsource/schibsted-grotesk/700.css";
+import "@fontsource/noto-sans-ogham/400.css";
 import "../styles/base.css";
 
 interface Props {
   titulo: string;
   descricao?: string;
+  cena?: boolean;
 }
-const { titulo, descricao = "Plataforma pública para estudar culturas, com fonte em cada afirmação." } = Astro.props;
+const {
+  titulo,
+  descricao = "Plataforma pública para estudar culturas, com fonte em cada afirmação.",
+  cena = false,
+} = Astro.props;
+
+// Marca no menu a seção em que a pessoa está (aria-current), para leitor de tela e para o destaque visual.
+const caminho = Astro.url.pathname;
+const menu = [
+  { href: "/celtas", nome: "Aulas" },
+  { href: "/biblioteca", nome: "Biblioteca" },
+  { href: "/pecas", nome: "Peças" },
+  { href: "/como-pesquisamos", nome: "Como pesquisamos" },
+];
+const atual = (href: string) => caminho === href || caminho.startsWith(`${href}/`);
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class={cena ? "com-cena" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#05080c" />
     <title>{titulo === "Ogma" ? "Ogma" : `${titulo} · Ogma`}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <a class="marca" href="/">Ogma</a>
+      <nav aria-label="Principal">
+        {menu.map((m) => (
+          <a href={m.href} aria-current={atual(m.href) ? "page" : undefined}>{m.nome}</a>
+        ))}
+      </nav>
+      <slot name="topo" />
+    </header>
+    <slot name="fora" /><!-- elementos fixos da abertura (cena 3D, trilho), fora do <main> -->
     <main id="conteudo">
       <slot />
     </main>
-    <footer>
+    <footer class="rodape">
       <nav aria-label="Rodapé">
         <a href="/">Início</a>
         <a href="/como-pesquisamos">Como pesquisamos</a>
@@ -30,8 +63,8 @@ const { titulo, descricao = "Plataforma pública para estudar culturas, com font
         <a href="https://github.com/somosgalad/ogma">Código e conteúdo no GitHub</a>
       </nav>
       <p>
-        Conteúdo sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a> ·
-        código sob MIT · obras e imagens de terceiros seguem a licença de cada ficha.
+        Conteúdo sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>, código
+        sob MIT. Obras e imagens de terceiros seguem a licença de cada ficha.
       </p>
       <p>Feito pela <a href="https://galad.dev.br">Galad</a>.</p>
     </footer>

@@ -1,0 +1,32 @@
+---
+// Peças: fotos de objetos reais, cada uma com acervo, data e licença. Pensada também para quem desenha.
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const pecas = (await getCollection("imagens")).sort((a, b) => a.data.titulo.localeCompare(b.data.titulo, "pt"));
+---
+<Base titulo="Peças" descricao="Fotos de peças reais dos celtas, com acervo, datação e licença de cada imagem.">
+  <div class="pagina">
+    <header class="cabeca">
+      <h1>Peças</h1>
+      <p class="resumo">
+        {pecas.length} fotos de objetos reais, com o acervo onde estão e a licença de cada imagem. Reconstrução
+        moderna vem marcada.
+      </p>
+    </header>
+    <ul class="galeria">
+      {pecas.map((p) => (
+        <li>
+          <a href={`/pecas/${p.data.id}`}>
+            <span class="galeria__foto">
+              <img src={p.data.imagem_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </span>
+            <span class="galeria__nome">{p.data.titulo}</span>
+            <span class="galeria__data">{p.data.datacao}</span>
+            {p.data.reconstrucao_moderna && <span class="galeria__data">Reconstrução moderna</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

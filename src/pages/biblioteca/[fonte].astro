@@ -1,0 +1,77 @@
+---
+// Ficha de uma fonte: de onde vem, que edição usamos, os trechos fichados e as aulas que a citam.
+// Cada trecho tem âncora (#vi-14), para o número de citação da aula cair direto nele.
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { extrairCitacoes } from "../../../scripts/travas/citacoes.ts";
+import { CERTEZA, UMA_CATEGORIA, ancora, obras, slugAula, trechosDa } from "../../lib/cerebro.ts";
+
+export async function getStaticPaths() {
+  const fontes = await getCollection("fontes");
+  return fontes.map((f) => ({ params: { fonte: f.data.id }, props: { fonte: f.data } }));
+}
+
+const { fonte } = Astro.props;
+const trechos = trechosDa(fonte.id);
+const obra = obras().get(fonte.id);
+const citadaEm = (await getCollection("aulas"))
+  .filter((a) => extrairCitacoes(a.body ?? "").some((c) => c.fonte === fonte.id))
+  .sort((a, b) => a.data.ordem - b.data.ordem);
+
+const IDIOMA: Record<string, string> = { la: "Latim", grc: "Grego antigo", ga: "Irlandês", en: "Inglês", pt: "Português" };
+const DIREITO = {
+  "dominio-publico": "Domínio público",
+  "licenca-aberta": "Licença aberta",
+  protegido: "Protegido por direito autoral (aqui só a ficha e trechos curtos)",
+} as const;
+const ehLink = (s?: string) => !!s && /^https?:\/\//.test(s);
+---
+<Base titulo={fonte.titulo} descricao={fonte.resumo ?? `Ficha de ${fonte.titulo} na biblioteca do Ogma.`}>
+  <article class="pagina">
+    <header class="cabeca">
+      <p class="onde"><a href="/biblioteca">Biblioteca</a>, {UMA_CATEGORIA[fonte.categoria].toLowerCase()}</p>
+      <h1 class="titulo-longo">{fonte.titulo}</h1>
+      {fonte.resumo && <p class="resumo resumo-largo">{fonte.resumo}</p>}
+    </header>
+
+    <dl class="ficha">
+      <dt>Autoria</dt><dd>{fonte.autores.join(", ")}</dd>
+      <dt>Data</dt><dd>{fonte.ano}</dd>
+      <dt>Língua</dt><dd>{IDIOMA[fonte.idioma] ?? fonte.idioma}</dd>
+      {fonte.edicao && <><dt>Edição usada</dt><dd>{fonte.edicao}</dd></>}
+      {fonte.tradutor && <><dt>Tradução</dt><dd>{fonte.tradutor}</dd></>}
+      {fonte.editora && <><dt>Editora</dt><dd>{fonte.editora}</dd></>}
+      {fonte.isbn && <><dt>ISBN</dt><dd>{fonte.isbn}</dd></>}
+      {fonte.doi && <><dt>DOI</dt><dd><a href={`https://doi.org/${fonte.doi}`}>{fonte.doi}</a></dd></>}
+      <dt>Direito autoral</dt><dd>{DIREITO[fonte.direito_autoral]}</dd>
+      {ehLink(fonte.link) && <><dt>Onde ler</dt><dd><a href={fonte.link}>{new URL(fonte.link as string).hostname}</a></dd></>}
+      {ehLink(fonte.onde_comprar) && <><dt>Onde comprar</dt><dd><a href={fonte.onde_comprar}>{new URL(fonte.onde_comprar as string).hostname}</a></dd></>}
+      {obra && <><dt>Texto inteiro</dt><dd><a href={obra.texto_base}>{new URL(obra.texto_base).hostname}</a> (o original digitalizado; a versão lado a lado ainda vai entrar aqui)</dd></>}
+    </dl>
+
+    {citadaEm.length > 0 && (
+      <section aria-labelledby="aulas-titulo">
+        <h2 id="aulas-titulo" class="secao-titulo">Citada nas aulas</h2>
+        <ul class="lista-simples">
+          {citadaEm.map((a) => <li><a href={`/${a.data.cultura}/${slugAula(a.id)}`}>{a.data.titulo}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    {trechos.length > 0 && (
+      <section aria-labelledby="trechos-titulo">
+        <h2 id="trechos-titulo" class="secao-titulo">Trechos fichados</h2>
+        <p class="nota">O trecho como está na fonte, a tradução e o que ele sustenta nas aulas.</p>
+        {trechos.map((t) => (
+          <section class="trecho" id={ancora(t.local)}>
+            <h3>
+              <span>{t.local}</span>
+              {t.certeza && <span class={`certeza ${t.certeza}`} title={CERTEZA[t.certeza].explica}>{CERTEZA[t.certeza].nome}</span>}
+            </h3>
+            <div set:html={t.html} />
+          </section>
+        ))}
+      </section>
+    )}
+  </article>
+</Base>
