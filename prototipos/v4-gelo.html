@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ogma · protótipo 4 (vitrine de gelo)</title>
+<!-- Protótipo 4: aprofunda o 3 na direção Igloo (escolha dela em 08/12).
+     Novidades: abertura em que o fio do ogam se desenha e vira o trilho de navegação; cada forma de pó
+     fica dentro de um bloco de cristal que "cresce" quando ela assenta; geada cobre a tela na troca; falha
+     de sinal quando a rolagem acelera; o pó foge do mouse; poeira no fundo dá profundidade; som opcional
+     que responde à rolagem; no fim a câmera mergulha na espiral. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Schibsted+Grotesk:wght@400;500;700&family=Noto+Sans+Ogham&display=swap" rel="stylesheet">
+<style>
+:root{
+  --breu:#06080b;   /* fundo: noite azulada */
+  --nevoa:#9aa4aa;  /* texto secundário */
+  --osso:#e4e7e4;   /* texto principal */
+  --bronze:#c9a45c; /* acento: o metal das peças */
+  --geada:#a9c7dd;  /* o cristal */
+}
+*{box-sizing:border-box}
+html{background:var(--breu);color:var(--osso);scrollbar-color:#2a3238 var(--breu);scrollbar-width:thin}
+::selection{background:var(--bronze);color:var(--breu)}
+body{margin:0;font:18px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;caret-color:var(--bronze)}
+canvas#cena{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:4px;border-radius:6px}
+button{font:inherit;color:inherit}
+
+/* ---------- Abertura: o fio do ogam se desenha enquanto a cena carrega ---------- */
+.abre{position:fixed;inset:0;z-index:20;background:var(--breu);display:grid;place-items:center;transition:opacity .9s ease .2s,visibility 0s linear 1.1s}
+.abre.foi{opacity:0;visibility:hidden}
+.abre svg{width:min(560px,80vw);height:90px;overflow:visible}
+.abre .haste{stroke:var(--osso);stroke-width:1.5;stroke-dasharray:560;stroke-dashoffset:560;animation:risca 1.1s cubic-bezier(.6,0,.2,1) forwards}
+.abre .traco{stroke:var(--bronze);stroke-width:1.5;opacity:0;animation:aparece .25s ease forwards}
+.abre p{position:absolute;bottom:14vh;margin:0;font-size:14px;color:var(--nevoa);letter-spacing:.02em}
+@keyframes risca{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+
+/* ---------- Topo ---------- */
+.topo{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:28px;align-items:center;padding:22px 4vw;font-size:15px;color:var(--nevoa)}
+.topo a{text-decoration:none}.topo a:hover{color:var(--osso)}
+.topo .marca{color:var(--osso);font-weight:700;margin-right:auto}
+.som{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--nevoa);font-size:15px;border-radius:8px;padding:2px 4px}
+.som:hover{color:var(--osso)}
+.som svg{width:22px;height:14px}
+.som svg rect{fill:currentColor;transform-origin:bottom;transform-box:fill-box}
+.som[aria-pressed="true"]{color:var(--bronze)}
+.som[aria-pressed="true"] rect{animation:barra 1s ease-in-out infinite alternate}
+.som rect:nth-child(2){animation-delay:-.3s}.som rect:nth-child(3){animation-delay:-.6s}.som rect:nth-child(4){animation-delay:-.15s}
+@keyframes barra{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+
+/* ---------- Trilho: o fio do ogam que mostra onde você está ---------- */
+.trilho{position:fixed;right:3.2vw;top:50%;transform:translateY(-50%);z-index:5;height:min(56vh,460px);width:44px;opacity:0;transition:opacity .8s ease 1.4s}
+.pronto .trilho{opacity:1}
+.trilho::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#ffffff38}
+.trilho .cursor{position:absolute;left:50%;top:0;width:1px;height:0;background:var(--bronze);transform-origin:top}
+.trilho a{position:absolute;left:0;width:44px;height:30px;transform:translateY(-50%);display:block;text-decoration:none;border-radius:6px}
+.trilho a i{position:absolute;top:50%;height:1px;background:var(--nevoa);transition:background .3s,width .3s}
+.trilho a.agora i{background:var(--bronze)}
+.trilho a span{position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:14px;color:var(--osso);opacity:0;transition:opacity .25s;pointer-events:none}
+.trilho a:hover span,.trilho a:focus-visible span{opacity:1}
+.trilho a.agora span{color:var(--bronze)}
+
+.selo{position:fixed;left:16px;bottom:16px;z-index:6;font-size:12px;background:#ffffff14;color:var(--nevoa);padding:6px 10px;border-radius:8px}
+
+main{position:relative;z-index:2}
+section{min-height:140vh;padding:0 8vw 0 6vw;display:flex;align-items:center}
+
+/* ---------- Primeira tela: nome gigante por cima da pedra de pó ---------- */
+.abertura{min-height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-end;padding-bottom:9vh}
+.nome{font-family:"Archivo";font-stretch:125%;font-weight:560;font-size:clamp(5rem,23vw,24rem);line-height:.78;letter-spacing:-.035em;margin:0 0 .14em -.06em;color:#c3c9cc;opacity:.42;mix-blend-mode:screen;user-select:none}
+.nome span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity 1.4s ease}
+.pronto .nome span{transform:none;opacity:1}
+.abaixo{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.abaixo p{margin:0;max-width:30ch;font-size:clamp(1.15rem,1.6vw,1.5rem);line-height:1.35}
+.desce{font-size:15px;color:var(--nevoa);text-decoration:none;display:flex;align-items:center;gap:10px}
+.desce i{display:block;width:1px;height:42px;background:linear-gradient(var(--nevoa),transparent);animation:fio 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes fio{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+/* ---------- Estações ---------- */
+.estacao.dir{justify-content:flex-end}
+.painel{max-width:440px}
+.painel h2{font-family:"Archivo","Noto Sans Ogham";font-stretch:112%;font-weight:420;font-size:clamp(2.2rem,4.4vw,4rem);line-height:.98;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.painel .quando{color:var(--bronze);font-size:15px;margin:0 0 20px}
+.painel p{margin:0 0 18px;color:#cdd2d0}
+
+/* Foto real: abre de baixo para cima, como a cortina de uma vitrine */
+.foto{margin:28px 0 0;width:min(340px,100%)}
+.foto img{display:block;width:100%;max-height:40vh;object-fit:cover;border-radius:10px;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1) .15s}
+.visivel .foto img{clip-path:inset(0 0 0 0)}
+.foto figcaption{font-size:13px;color:var(--nevoa);margin-top:8px;line-height:1.4}
+
+/* Citação que abre o trecho original */
+.cita{all:unset;cursor:pointer;color:var(--osso);text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:.22em;text-decoration-thickness:1px;border-radius:4px}
+.cita:hover{color:#fff}
+.trecho{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
+.trecho.aberto{grid-template-rows:1fr}
+.trecho>div{overflow:hidden}
+.trecho blockquote{margin:16px 0 0;padding:16px 18px;border:1px solid #c9a45c55;background:#c9a45c0d;border-radius:10px;font-size:16px}
+.trecho .la{font-style:italic;color:var(--nevoa);margin:0 0 10px}
+.trecho .ia{font-size:13px;color:var(--nevoa);margin:10px 0 0}
+
+/* Fim: ocupa exatamente uma tela, para a cena final ficar centrada quando a rolagem acaba */
+.fim{position:relative;height:100vh;min-height:620px;justify-content:center;align-items:flex-start;padding-top:13vh;text-align:center}
+.fim .painel{max-width:560px}
+.fim-a .so-b,.fim-b .so-a{display:none}
+/* Final A: letras latinas pequenas embaixo de cada letra ogâmica do pó */
+.legenda{position:absolute;left:50%;top:calc(50% + var(--u) * 1.18);transform:translateX(-50%);margin:0;display:flex;gap:0;color:var(--nevoa);font-size:14px}
+.legenda span{width:calc(var(--u) * 0.8);text-align:center}
+/* Final B: uma aula embaixo de cada pedra */
+.aulas{position:absolute;left:50%;top:calc(50% + var(--u) * 0.48);transform:translateX(-50%);margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,var(--u));text-align:center}
+.aulas a{display:block;padding:10px 8px;border-radius:12px;text-decoration:none;font-size:15px;line-height:1.3;color:var(--osso);transition:background .2s,color .2s}
+.aulas a:hover{background:#ffffff10;color:#fff}
+.aulas small{display:block;color:var(--bronze);font-size:13px;margin-bottom:4px}
+.botao{display:inline-block;margin-top:14px;padding:16px 26px;border-radius:12px;background:var(--osso);color:var(--breu);font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+.botao:hover{background:#fff}
+.botao:active{transform:scale(.98)}
+
+.sem3d canvas#cena{display:none}
+
+@media (max-width:760px){
+  .topo{gap:16px;font-size:14px}.topo .opc{display:none}
+  section{padding:0 22px;align-items:flex-end;padding-bottom:12vh}
+  .estacao.dir{justify-content:flex-start}
+  .painel{background:linear-gradient(transparent,#06080bd9 18%);padding-top:30px}
+  .abaixo{flex-direction:column;align-items:flex-start}
+  .trilho{right:6px;height:40vh;width:28px}.trilho a{width:28px}.trilho a span{display:none}
+  .fim{padding-top:10vh;height:auto;min-height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .aulas{position:static;transform:none;grid-template-columns:1fr 1fr;margin-top:46vh}
+  .legenda{top:auto;bottom:16vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .desce i,.som rect{animation:none!important}
+  .foto img,.trecho,.nome span{transition:none}
+  .abre .haste{animation:none;stroke-dashoffset:0}.abre .traco{animation:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="abre" id="abre" aria-hidden="true">
+  <svg viewBox="0 0 560 90"><line class="haste" x1="0" y1="45" x2="560" y2="45"/><g id="tracos"></g></svg>
+  <p>preparando a pedra</p>
+</div>
+
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<nav class="topo" aria-label="Principal">
+  <a class="marca" href="#inicio">Ogma</a>
+  <a class="opc" href="#pedra">Aulas</a>
+  <a class="opc" href="#livro">Biblioteca</a>
+  <a class="opc" href="#torque">Peças</a>
+  <a class="opc" href="#fim">Como pesquisamos</a>
+  <button class="som" id="som" aria-pressed="false" aria-label="Ligar som ambiente">
+    <svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="4" width="2" height="10"/><rect x="7" y="1" width="2" height="13"/><rect x="13" y="6" width="2" height="8"/><rect x="19" y="3" width="2" height="11"/></svg>
+    <span>Som</span>
+  </button>
+</nav>
+
+<nav class="trilho" id="trilho" aria-label="Trechos da página"><div class="cursor" id="cursor"></div></nav>
+
+<main>
+  <section class="abertura" id="inicio" data-nome="Início">
+    <h1 class="nome" aria-label="Ogma"><span>Ogma</span></h1>
+    <div class="abaixo">
+      <p>Os celtas, estudados pelas fontes. Cada frase diz de onde veio.</p>
+      <a class="desce" href="#pedra"><i></i>Role para entrar</a>
+    </div>
+  </section>
+
+  <section class="estacao" id="pedra" data-nome="O que não se escrevia">
+    <div class="painel">
+      <h2 data-embaralha>O que não se escrevia</h2>
+      <p>Segundo César, os druidas decoravam versos por anos e
+        <button class="cita" aria-expanded="false" aria-controls="t-cesar">não achavam lícito pôr a doutrina por escrito</button>.</p>
+      <div class="trecho" id="t-cesar"><div><blockquote>
+        <p class="la" lang="la">Magnum ibi numerum versuum ediscere dicuntur. Itaque annos nonnulli vicenos in disciplina permanent. Neque fas esse existimant ea litteris mandare…</p>
+        <p>Diz-se que ali aprendem de cor um grande número de versos; por isso alguns permanecem vinte anos na instrução. Não consideram lícito pô-los por escrito…</p>
+        <p class="ia">César, Guerra da Gália VI.14. Tradução feita com IA, ainda sem revisão humana.</p>
+      </blockquote></div></div>
+      <figure class="foto">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Detail_of_ogham_in_Dunloe_Ogham_site.jpg/1280px-Detail_of_ogham_in_Dunloe_Ogham_site.jpg" alt="Pedra alta coberta de líquen, com traços gravados ao longo da aresta" loading="lazy">
+        <figcaption>Pedra de ogam de Dunloe, Kerry, Irlanda. Foto HKath74, domínio público (CC0).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="estacao dir" id="torque" data-nome="Torque de Snettisham">
+    <div class="painel">
+      <h2 data-embaralha>O Grande Torque de Snettisham</h2>
+      <p class="quando">Enterrado por volta de 100 a.C.</p>
+      <p>Ouro misturado com prata. Fios de metal reunidos em cordas e torcidos uns sobre os outros; as pontas foram fundidas em molde e soldadas.</p>
+      <figure class="foto">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Britishmuseumsnettishamgreattorc.jpg/960px-Britishmuseumsnettishamgreattorc.jpg" alt="Colar rígido de ouro feito de cordas torcidas, com pontas em anel" loading="lazy">
+        <figcaption>Museu Britânico, Londres. Foto Ealdgyth, Wikimedia Commons, CC BY-SA.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="estacao" id="escudo" data-nome="Escudo de Battersea">
+    <div class="painel">
+      <h2 data-embaralha>O Escudo de Battersea</h2>
+      <p class="quando">Idade do Ferro</p>
+      <p>Bronze. Achado no Tâmisa, em Londres. A página do acervo não traz a data exata, então aqui ela também não aparece.</p>
+      <figure class="foto">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/British_Museum_Battersea_Shield.jpg/960px-British_Museum_Battersea_Shield.jpg" alt="Placa de escudo em bronze, alongada, com três medalhões redondos decorados" loading="lazy">
+        <figcaption>Museu Britânico, Londres. Foto BabelStone, domínio público (CC0).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="estacao dir" id="livro" data-nome="A biblioteca">
+    <div class="painel">
+      <h2 data-embaralha>A biblioteca</h2>
+      <p>Obras inteiras em domínio público, com o original de um lado e a tradução do outro. Quando a tradução é nossa, está escrito que foi feita com IA.</p>
+      <p>Livro que ainda tem dono vira ficha: quem escreveu, o que traz e onde comprar.</p>
+    </div>
+  </section>
+
+  <section class="fim" id="fim" data-nome="Aulas">
+    <div class="painel">
+      <h2 data-embaralha>Seis aulas para começar</h2>
+      <p class="so-a">Cada parágrafo aponta a fonte. Abaixo, o nome do site escrito em ogam: O, G, M, A.</p>
+      <p class="so-b">Cada parágrafo aponta a fonte. Escolha por onde entrar.</p>
+      <a class="botao so-a" href="#pedra">Começar pela aula dos druidas</a>
+    </div>
+    <p class="legenda so-a" aria-hidden="true"><span>O</span><span>G</span><span>M</span><span>A</span></p>
+    <ol class="aulas so-b">
+      <li><a href="#pedra"><small>Aula 1</small>Quem foram os celtas</a></li>
+      <li><a href="#pedra"><small>Aula 2</small>Druidas</a></li>
+      <li><a href="#pedra"><small>Aula 3</small>Deuses e sacrifícios</a></li>
+      <li><a href="#pedra"><small>Aula 4</small>Guerra e cotidiano</a></li>
+      <li><a href="#pedra"><small>Aula 5</small>Escrita e memória</a></li>
+      <li><a href="#pedra"><small>Aula 6</small>O que é tradição medieval</a></li>
+    </ol>
+  </section>
+</main>
+<span class="selo">protótipo 4</span>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+
+const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const celular = matchMedia("(max-width: 760px)").matches;
+const raiz = document.documentElement;
+const secoes = [...document.querySelectorAll("main > section")];
+
+/* ================= Interface (HTML) ================= */
+
+// Abertura: um grupo de traços de ogam por trecho da página, desenhados sobre o fio
+const tracos = document.getElementById("tracos");
+secoes.forEach((_, i) => {
+  const x = 60 + i * 88, n = (i % 5) + 1, cima = i % 2 === 0;
+  for (let k = 0; k < n; k++) {
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("class", "traco");
+    l.setAttribute("x1", x + k * 9); l.setAttribute("x2", x + k * 9);
+    l.setAttribute("y1", 45); l.setAttribute("y2", cima ? 18 : 72);
+    l.style.animationDelay = `${0.7 + i * 0.12 + k * 0.03}s`;
+    tracos.appendChild(l);
+  }
+});
+
+// Trilho lateral: o mesmo fio, em pé, com um grupo de traços por trecho (1 a 5 riscos, como as letras do ogam)
+const trilho = document.getElementById("trilho"), cursorTrilho = document.getElementById("cursor");
+const marcas = secoes.map((s, i) => {
+  const a = document.createElement("a");
+  a.href = "#" + s.id;
+  a.style.top = `${(i / (secoes.length - 1)) * 100}%`;
+  const n = (i % 5) + 1;
+  for (let k = 0; k < n; k++) {
+    const t = document.createElement("i");
+    // riscos alternam de lado do fio, como nas pedras
+    t.style.cssText = `left:${i % 2 ? "50%" : "auto"};right:${i % 2 ? "auto" : "50%"};width:12px;margin-top:${(k - (n - 1) / 2) * 5}px`;
+    a.appendChild(t);
+  }
+  const rot = document.createElement("span"); rot.textContent = s.dataset.nome; a.appendChild(rot);
+  a.setAttribute("aria-label", s.dataset.nome);
+  trilho.appendChild(a);
+  return a;
+});
+
+// Títulos que se formam a partir de letras do ogam
+const OGAM = "ᚁᚂᚃᚄᚅᚆᚇᚈᚉᚊᚋᚌᚍᚎᚏᚐᚑᚒᚓᚔ";
+function embaralhar(el) {
+  const final = el.dataset.final || (el.dataset.final = el.textContent);
+  el.setAttribute("aria-label", final);
+  if (reduzir) return;
+  const ini = performance.now(), dur = 1000;
+  const passo = (agora) => {
+    const t = Math.min(1, (agora - ini) / dur);
+    let s = "";
+    for (let i = 0; i < final.length; i++) {
+      const c = final[i];
+      s += c === " " || t > (i / final.length) * 0.75 + 0.25 ? c : OGAM[(Math.random() * OGAM.length) | 0];
+    }
+    el.textContent = s;
+    if (t < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+const vistos = new IntersectionObserver((itens) => {
+  for (const it of itens) if (it.isIntersecting) {
+    it.target.classList.add("visivel");
+    const h = it.target.querySelector("[data-embaralha]");
+    if (h && !h.dataset.feito) { h.dataset.feito = 1; embaralhar(h); }
+  }
+}, { threshold: 0.3 });
+secoes.forEach((s) => vistos.observe(s));
+
+document.querySelectorAll(".cita").forEach((b) => b.addEventListener("click", () => {
+  const alvo = document.getElementById(b.getAttribute("aria-controls"));
+  b.setAttribute("aria-expanded", alvo.classList.toggle("aberto"));
+}));
+
+/* ================= Som (só se a pessoa ligar) ================= */
+// Tudo gerado na hora, sem arquivo: vento (ruído filtrado) + um tom grave; a rolagem abre o filtro
+// e, quando uma forma assenta, toca uma nota curta.
+let audio = null;
+function ligarSom() {
+  const ctx = new AudioContext();
+  const mestre = ctx.createGain(); mestre.gain.value = 0; mestre.connect(ctx.destination);
+  mestre.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1.5);
+  const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), d = buf.getChannelData(0);
+  let ult = 0; for (let i = 0; i < d.length; i++) { ult = (ult + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = ult * 3.5; }
+  const vento = ctx.createBufferSource(); vento.buffer = buf; vento.loop = true;
+  const filtro = ctx.createBiquadFilter(); filtro.type = "bandpass"; filtro.frequency.value = 400; filtro.Q.value = 0.8;
+  const gv = ctx.createGain(); gv.gain.value = 0.35;
+  vento.connect(filtro).connect(gv).connect(mestre); vento.start();
+  const grave = ctx.createOscillator(); grave.frequency.value = 55;
+  const grave2 = ctx.createOscillator(); grave2.frequency.value = 55.4;
+  const gg = ctx.createGain(); gg.gain.value = 0.05;
+  grave.connect(gg); grave2.connect(gg); gg.connect(mestre); grave.start(); grave2.start();
+  const notas = [220, 247, 294, 330, 392, 440]; // escala pentatônica
+  const tocar = (i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = notas[i % notas.length] * 2;
+    g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.2);
+    o.connect(g).connect(mestre); o.start(); o.stop(ctx.currentTime + 2.3);
+  };
+  return { ctx, mestre, filtro, tocar };
+}
+const botaoSom = document.getElementById("som");
+botaoSom.addEventListener("click", () => {
+  const ligado = botaoSom.getAttribute("aria-pressed") !== "true";
+  botaoSom.setAttribute("aria-pressed", ligado);
+  botaoSom.setAttribute("aria-label", ligado ? "Desligar som ambiente" : "Ligar som ambiente");
+  if (ligado && !audio) audio = ligarSom();
+  if (audio) audio.mestre.gain.linearRampToValueAtTime(ligado ? 0.5 : 0, audio.ctx.currentTime + 0.6);
+});
+
+/* ================= Cena 3D ================= */
+const canvas = document.getElementById("cena");
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" }); }
+catch { raiz.classList.add("sem3d"); document.getElementById("abre").classList.add("foi"); raiz.classList.add("pronto"); throw new Error("sem WebGL"); }
+const dpr = Math.min(devicePixelRatio, 1.75);
+renderer.setPixelRatio(dpr);
+
+const cena = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+const N = celular ? 9000 : 20000;
+
+let semente = 7;
+const rnd = () => ((semente = (semente * 16807) % 2147483647) / 2147483647);
+function forma(fn) { const a = new Float32Array(N * 3); for (let i = 0; i < N; i++) a.set(fn(i), i * 3); return a; }
+
+const pedra = forma(() => {
+  const L = 0.9, A = 3.4, P = 0.55;
+  if (rnd() < 0.1) {
+    // traços gravados: grupos de riscos curtos cruzando a aresta da frente-direita
+    const grupo = Math.floor(rnd() * 9), risco = Math.floor(rnd() * 4);
+    const y = -1.3 + grupo * 0.32 + risco * 0.06;
+    const lado = grupo % 3 === 0 ? -1 : 1;
+    const s = rnd() * 0.22;
+    return [L / 2 + (lado > 0 ? -s : 0.02), y, P / 2 + (lado > 0 ? 0.02 : -s)];
+  }
+  // superfície da pedra, com ondulação para não parecer caixa
+  const f = Math.floor(rnd() * 6);
+  let x = (rnd() - 0.5) * L, y = (rnd() - 0.5) * A, z = (rnd() - 0.5) * P;
+  if (f === 0) x = L / 2; else if (f === 1) x = -L / 2; else if (f === 2) z = P / 2; else if (f === 3) z = -P / 2; else if (f === 4) y = A / 2; else y = -A / 2;
+  const h = (y + A / 2) / A;                       // 0 na base, 1 no topo
+  const afina = 1.12 - h * 0.38;                     // base larga, topo estreito
+  if (f === 4) y = A / 2 - (x / L + 0.5) * 0.45;      // topo quebrado em diagonal
+  const bojo = 1 + 0.18 * Math.cos((x / L) * Math.PI) * Math.cos((z / P) * Math.PI); // faces abauladas
+  const onda = Math.sin(y * 2.3 + x * 4) * 0.05 + Math.sin(y * 7.7) * 0.015;
+  return [x * afina * bojo + onda + h * 0.12, y, z * afina * bojo + onda];
+});
+
+// 2 · Torque: oito fios torcidos num arco aberto, com pontas em anel
+const torque = forma(() => {
+  const R = 1.35;
+  if (rnd() < 0.18) {
+    const ponta = rnd() < 0.5 ? -1 : 1, ang = Math.PI / 2 + ponta * 0.42;
+    const cx = Math.cos(ang) * R, cz = Math.sin(ang) * R;
+    const u = rnd() * Math.PI * 2, v = rnd() * Math.PI * 2, r = 0.2, t = 0.07;
+    return [cx + (r + t * Math.cos(v)) * Math.cos(u) * 0.8, (r + t * Math.cos(v)) * Math.sin(u), cz + t * Math.sin(v)];
+  }
+  const ang = Math.PI / 2 + 0.42 + rnd() * (Math.PI * 2 - 0.84); // deixa a abertura na frente
+  const fio = Math.floor(rnd() * 8), giro = ang * 9 + fio * (Math.PI / 4);
+  const r = 0.11 + rnd() * 0.012;
+  const cx = Math.cos(ang) * R, cz = Math.sin(ang) * R;
+  return [cx + Math.cos(ang) * Math.cos(giro) * r, Math.sin(giro) * r, cz + Math.sin(ang) * Math.cos(giro) * r];
+});
+
+// 3 · Escudo: placa alongada com cintura e três medalhões
+const escudo = forma(() => {
+  const r0 = rnd();
+  if (r0 < 0.5) {
+    // três medalhões: anéis concêntricos e um miolo, como os relevos do escudo
+    const qual = Math.floor(rnd() * 3), cy = [-1.05, 0, 1.05][qual], rr = qual === 1 ? 0.52 : 0.4;
+    const a = rnd() * Math.PI * 2;
+    const anel = [1, 0.72, 0.3][Math.floor(rnd() * 3)];
+    const r = rr * anel + (rnd() - 0.5) * 0.025;
+    const relevo = 0.14 + (1 - anel) * 0.16;
+    return [Math.cos(a) * r, cy + Math.sin(a) * r, relevo];
+  }
+  for (;;) {
+    const x = (rnd() - 0.5) * 1.4, y = (rnd() - 0.5) * 3.4;
+    const largura = 0.6 + 0.08 * Math.cos((y / 1.7) * Math.PI * 2);
+    const ponta = Math.abs(y) > 1.4 ? Math.sqrt(Math.max(0, 1 - ((Math.abs(y) - 1.4) / 0.3) ** 2)) : 1;
+    const lim = largura * ponta;
+    if (Math.abs(x) < lim) {
+      // metade dos grãos marca a borda: o contorno do escudo fica legível
+      if (rnd() < 0.35) return [Math.sign(x) * lim, y, 0.02];
+      return [x, y, 0.1 * (1 - (x / lim) ** 2)];
+    }
+  }
+});
+
+// 4 · Livro aberto, com linhas de texto nas páginas
+const livro = forma(() => {
+  const lado = rnd() < 0.5 ? -1 : 1, u = rnd(), y = (rnd() - 0.5) * 2.2;
+  const x = lado * (0.08 + u * 1.5);
+  let z = Math.sqrt(u) * 0.45 - u * 0.25;
+  if (rnd() < 0.45) { // linhas de texto: os grãos se juntam em faixas
+    const linha = Math.round(y * 6) / 6;
+    return [x * (u > 0.08 && u < 0.92 ? 1 : 0.97), linha + (rnd() - 0.5) * 0.02, z + 0.01];
+  }
+  if (rnd() < 0.15) z -= rnd() * 0.12; // espessura do bloco de folhas
+  return [x, y, z];
+});
+
+// 5 · Espiral tripla (motivo de arte do metal de La Tène)
+// Qual final usar: ?fim=b para as seis pedras; sem nada, o nome em ogam
+const FIM = new URLSearchParams(location.search).get("fim") === "b" ? "b" : "a";
+raiz.classList.add("fim-" + FIM);
+
+// Final A: "OGMA" escrito em ogam num fio horizontal.
+// O = 2 traços retos cruzando o fio; G = 2 diagonais cruzando; M = 1 diagonal; A = 1 traço reto.
+// Começa e termina com as marcas de início e fim de texto do ogam (as "penas").
+const LETRAS = [{ x: -1.2, n: 2, inclina: 0 }, { x: -0.4, n: 2, inclina: 0.28 }, { x: 0.4, n: 1, inclina: 0.28 }, { x: 1.2, n: 1, inclina: 0 }];
+const nomeOgam = forma(() => {
+  const r = rnd(), j = () => (rnd() - 0.5) * 0.03, z = (rnd() - 0.5) * 0.05;
+  if (r < 0.3) return [-2 + rnd() * 4 + j(), j(), z];              // o fio
+  if (r < 0.38) {                                                // penas nas pontas
+    const lado = rnd() < 0.5 ? -1 : 1, t = rnd(), braco = rnd() < 0.5 ? 1 : -1;
+    return [lado * (2 + t * 0.22), braco * t * 0.2 + j(), z];
+  }
+  const L = LETRAS[Math.floor(rnd() * 4)], k = Math.floor(rnd() * L.n);
+  const y = (rnd() - 0.5) * 0.9;
+  return [L.x + (k - (L.n - 1) / 2) * 0.16 + y * L.inclina + j(), y, z];
+});
+
+// Final B: seis pedras pequenas, uma para cada aula (no celular, duas filas de três)
+const seisPedras = forma((i) => {
+  const k = i % 6, q = 0.3;
+  const px = pedra[i * 3] * q, py = pedra[i * 3 + 1] * q, pz = pedra[i * 3 + 2] * q;
+  if (celular) return [px + ((k % 3) - 1) * 0.8, py + (k < 3 ? 0.6 : -0.6), pz];
+  return [px + (k - 2.5) * 1.0, py, pz + Math.cos((k - 2.5) * 0.5) * 0.3];
+});
+const fimForma = FIM === "b" ? seisPedras : nomeOgam;
+
+// Nuvem inicial: o pó espalhado antes de virar a pedra
+const nuvem = forma(() => { const r = 4 + rnd() * 5, a = rnd() * 6.283, b = Math.acos(2 * rnd() - 1); return [r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)]; });
+
+
+
+const formas = [pedra, pedra, torque, escudo, livro, fimForma];
+const geo = new THREE.BufferGeometry();
+geo.setAttribute("position", new THREE.BufferAttribute(nuvem, 3));
+formas.forEach((f, i) => geo.setAttribute("p" + i, new THREE.BufferAttribute(f, 3)));
+const acaso = new Float32Array(N); for (let i = 0; i < N; i++) acaso[i] = rnd();
+geo.setAttribute("acaso", new THREE.BufferAttribute(acaso, 1));
+const calor = [0.08, 0.08, 1, 0.85, 0.15, FIM === "b" ? 0.35 : 0.95];
+
+const mat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uSeg: { value: 0 }, uIntro: { value: reduzir ? 1 : 0 }, uTempo: { value: 0 }, uVel: { value: 0 },
+    uTam: { value: (celular ? 30 : 24) * dpr }, uCalorA: { value: 0 }, uCalorB: { value: 0 }, uMexe: { value: reduzir ? 0 : 1 },
+    uMouse: { value: new THREE.Vector3(99, 99, 99) }, uForca: { value: 0 }, uVento: { value: new THREE.Vector3() } },
+  vertexShader: `
+    attribute vec3 p0; attribute vec3 p1; attribute vec3 p2; attribute vec3 p3; attribute vec3 p4; attribute vec3 p5;
+    attribute float acaso;
+    uniform float uSeg, uIntro, uTempo, uVel, uTam, uMexe, uForca; uniform vec3 uMouse, uVento;
+    varying float vAcaso; varying float vMeio; varying float vFoge;
+    vec3 pega(float k){ return k<0.5?p0:k<1.5?p1:k<2.5?p2:k<3.5?p3:k<4.5?p4:p5; }
+    void main(){
+      float a = floor(uSeg); float t = fract(uSeg);
+      float m = smoothstep(0.25, 0.75, t);
+      float mg = clamp(m * 1.4 - acaso * 0.4, 0.0, 1.0);
+      vec3 pos = mix(pega(a), pega(min(a + 1.0, 5.0)), mg);
+      float meio = sin(3.14159 * mg) * uMexe;
+      float ang = meio * (acaso - 0.5) * 3.0;
+      pos.xz = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * pos.xz;
+      pos += normalize(vec3(acaso - 0.5, fract(acaso * 7.3) - 0.5, fract(acaso * 13.1) - 0.5)) * meio * 0.9;
+      pos += vec3(sin(uTempo * 0.7 + acaso * 40.0), cos(uTempo * 0.5 + acaso * 30.0), sin(uTempo * 0.6 + acaso * 20.0)) * 0.012 * uMexe;
+      // o mouse desfaz a poeira: os grãos perto do cursor se espalham em 3D (para os lados e em
+      // profundidade), puxados na direção do movimento, e voltam a assentar quando o mouse para.
+      // A distância é medida só no plano da tela, então a forma inteira é atravessada, não só a frente.
+      vec3 dm = pos - uMouse; float r = length(dm.xy);
+      float foge = (1.0 - smoothstep(0.0, 1.1, r)) * uForca;
+      foge *= 0.6 + acaso * 0.8;                                   // cada grão reage com força diferente
+      vec3 solto = normalize(vec3(fract(acaso * 91.7) - 0.5, fract(acaso * 47.3) - 0.5, fract(acaso * 23.9) - 0.5));
+      pos += (normalize(vec3(dm.xy, 0.0) + 1e-4) * 0.55 + solto * 1.15 + uVento * (0.5 + acaso)) * foge;
+      float ie = clamp(uIntro * 1.5 - acaso * 0.5, 0.0, 1.0);
+      ie = 1.0 - pow(1.0 - ie, 3.0);
+      pos = mix(position, pos, ie);
+      vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = uTam * (0.35 + acaso * 0.65) / -mv.z;
+      vAcaso = acaso; vMeio = meio + uVel * 0.6; vFoge = foge;
+    }`,
+  fragmentShader: `
+    uniform float uCalorA, uCalorB, uSeg;
+    varying float vAcaso; varying float vMeio; varying float vFoge;
+    void main(){
+      vec2 c = gl_PointCoord - 0.5; float d = dot(c, c);
+      if (d > 0.25) discard;
+      float alfa = smoothstep(0.25, 0.0, d) * (0.32 + vAcaso * 0.4);
+      float t = smoothstep(0.25, 0.75, fract(uSeg));
+      float calor = mix(uCalorA, uCalorB, t);
+      vec3 cor = mix(vec3(0.80, 0.85, 0.87), vec3(0.79, 0.62, 0.34), calor * (0.55 + vAcaso * 0.45));
+      cor = mix(cor, vec3(0.55, 0.75, 0.95), clamp(vMeio, 0.0, 1.0) * 0.55);
+      alfa *= 1.0 - vFoge * 0.35;                                   // grão solto fica mais fraco, como poeira no ar
+      gl_FragColor = vec4(cor * alfa, alfa);
+    }`,
+});
+const po = new THREE.Points(geo, mat);
+const grupo = new THREE.Group(); grupo.add(po); cena.add(grupo);
+if (celular) { grupo.scale.setScalar(0.62); grupo.position.y = 1.5; }
+
+/* ---------- Vitrine de cristal: um bloco facetado em volta de cada forma ---------- */
+// Lembra o gelo do Igloo e a vitrine de museu. Cresce de baixo para cima quando a forma assenta
+// e se desfaz durante a troca. Facetas vêm de uma esfera deformada com sombreamento chapado.
+const cristalGeo = new THREE.IcosahedronGeometry(1, 2);
+{
+  const p = cristalGeo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const k = 1 + 0.22 * Math.sin(v.x * 3.1 + v.y * 1.7) * Math.cos(v.z * 2.3 - v.y);
+    // achata para um bloco: aproxima de um cubo arredondado
+    v.set(Math.sign(v.x) * Math.pow(Math.abs(v.x), 0.55), Math.sign(v.y) * Math.pow(Math.abs(v.y), 0.55), Math.sign(v.z) * Math.pow(Math.abs(v.z), 0.55)).multiplyScalar(k);
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  cristalGeo.computeVertexNormals();
+}
+const cristalMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { uCresce: { value: 0 }, uTempo: { value: 0 }, uAlt: { value: 1 } },
+  vertexShader: `
+    varying vec3 vPos; varying vec3 vVista; varying float vY;
+    void main(){
+      vec4 mundo = modelMatrix * vec4(position, 1.0);
+      vPos = mundo.xyz; vVista = cameraPosition - mundo.xyz; vY = position.y;
+      gl_Position = projectionMatrix * viewMatrix * mundo;
+    }`,
+  fragmentShader: `
+    uniform float uCresce, uTempo;
+    varying vec3 vPos; varying vec3 vVista; varying float vY;
+    float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+    void main(){
+      // normal da faceta a partir da posição: cada face fica chapada, como cristal lapidado
+      vec3 n = normalize(cross(dFdx(vPos), dFdy(vPos)));
+      vec3 v = normalize(vVista);
+      float fres = pow(1.0 - abs(dot(n, v)), 2.6);
+      // crescimento: o gelo sobe de baixo para cima com borda irregular
+      float borda = vY * 0.5 + 0.5;
+      if (borda > uCresce * 1.1) discard;
+      float frente = smoothstep(uCresce * 1.1 - 0.04, uCresce * 1.1, borda);
+      // algumas facetas brilham de vez em quando
+      float faisca = step(0.992, h(floor(n * 40.0) + floor(uTempo * 0.6)));
+      vec3 cor = vec3(0.66, 0.78, 0.87);
+      float a = fres * 0.16 + faisca * 0.12 + frente * 0.25;
+      gl_FragColor = vec4(cor * a, a);
+    }`,
+});
+const cristal = new THREE.Group();
+cristal.add(new THREE.Mesh(cristalGeo, cristalMat));
+// arestas das facetas: linhas finas de luz, o que de fato faz parecer gelo lapidado
+const arestasMat = cristalMat.clone();
+arestasMat.uniforms = cristalMat.uniforms; // mesmo crescimento e mesmo tempo
+arestasMat.fragmentShader = `
+  uniform float uCresce, uTempo; varying vec3 vPos; varying vec3 vVista; varying float vY;
+  void main(){
+    float borda = vY * 0.5 + 0.5;
+    if (borda > uCresce * 1.1) discard;
+    float brilho = 0.22 + 0.5 * pow(sin(borda * 9.0 - uTempo * 0.8) * 0.5 + 0.5, 8.0);
+    vec3 cor = vec3(0.70, 0.82, 0.92) * brilho;
+    gl_FragColor = vec4(cor, brilho);
+  }`;
+cristal.add(new THREE.LineSegments(new THREE.EdgesGeometry(cristalGeo, 18), arestasMat));
+grupo.add(cristal);
+// tamanho do bloco para cada forma (largura, altura, profundidade); a espiral fica sem vitrine
+const blocos = [[0.95, 2.15, 0.62], [0.95, 2.15, 0.62], [1.75, 0.62, 1.75], [0.95, 2.05, 0.5], [1.95, 1.45, 0.7], [0.001, 0.001, 0.001]];
+
+/* ---------- Poeira de fundo: dá profundidade quando a câmera anda ---------- */
+const M = celular ? 600 : 1600;
+const poeiraPos = new Float32Array(M * 3);
+for (let i = 0; i < M; i++) poeiraPos.set([(rnd() - 0.5) * 30, (rnd() - 0.5) * 18, -rnd() * 26 + 4], i * 3);
+const poeiraGeo = new THREE.BufferGeometry(); poeiraGeo.setAttribute("position", new THREE.BufferAttribute(poeiraPos, 3));
+const poeira = new THREE.Points(poeiraGeo, new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uTempo: { value: 0 }, uTam: { value: 10 * dpr } },
+  vertexShader: `uniform float uTempo, uTam; varying float vA;
+    void main(){
+      vec4 mv = modelViewMatrix * vec4(position.x, position.y + sin(uTempo * 0.1 + position.x) * 0.3, position.z, 1.0);
+      gl_Position = projectionMatrix * mv; gl_PointSize = uTam / -mv.z; vA = clamp(1.0 + mv.z / 30.0, 0.0, 1.0); }`,
+  fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - 0.5; if (dot(c,c) > 0.25) discard; gl_FragColor = vec4(vec3(0.6,0.7,0.8) * 0.35 * vA, 1.0); }`,
+}));
+cena.add(poeira);
+
+/* ---------- Passo final na tela inteira ---------- */
+// aberração cromática pela velocidade, geada que entra pelas bordas na troca de forma,
+// falha de sinal em faixas quando a rolagem acelera, vinheta e grão.
+const alvo = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+const quadro = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms: { tCena: { value: alvo.texture }, uVel: { value: 0 }, uTempo: { value: 0 }, uGeada: { value: 0 }, uProp: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tCena; uniform float uVel, uTempo, uGeada, uProp; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
+    float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += ruido(p) * a; p *= 2.1; a *= 0.5; } return s; }
+    void main(){
+      vec2 uv = vUv;
+      // falha de sinal: faixas horizontais deslocadas
+      float faixa = floor(uv.y * 28.0);
+      float hf = h(vec2(faixa, floor(uTempo * 24.0)));
+      float liga = step(1.0 - max(0.0, uVel - 0.35) * 0.35, hf);
+      uv.x += (hf - 0.5) * 0.08 * liga;
+      // geada: cristais crescendo das bordas para o centro
+      vec2 c = (uv - 0.5) * vec2(uProp, 1.0);
+      float n = fbm(uv * vec2(uProp, 1.0) * 7.0);
+      float alcance = length(c) * 1.5 + n * 0.45;
+      float gelo = smoothstep(1.3 - uGeada * 0.45, 1.3 - uGeada * 0.45 + 0.25, alcance) * step(0.001, uGeada);
+      uv += (vec2(fbm(uv * 23.0), fbm(uv * 23.0 + 7.0)) - 0.5) * 0.045 * gelo;
+      vec2 dir = uv - 0.5; float desl = uVel * 0.012 + gelo * 0.006;
+      vec3 cor = vec3(texture2D(tCena, uv + dir * desl).r, texture2D(tCena, uv).g, texture2D(tCena, uv - dir * desl).b);
+      // veios: linhas finas onde o ruído cruza o meio, como rachaduras de gelo
+      float veio = 1.0 - smoothstep(0.0, 0.035, abs(fbm(uv * vec2(uProp, 1.0) * 9.0) - 0.5));
+      float fino = 1.0 - smoothstep(0.0, 0.02, abs(fbm(uv * vec2(uProp, 1.0) * 31.0 + 3.0) - 0.5));
+      cor += vec3(0.58, 0.72, 0.86) * (0.05 + veio * 0.28 + fino * 0.14) * gelo;
+      cor *= 1.0 - dot(dir, dir) * 0.9;
+      cor += (h(vUv * 900.0 + uTempo) - 0.5) * 0.025;
+      cor += vec3(0.024, 0.031, 0.043);
+      gl_FragColor = vec4(cor, 1.0);
+    }`,
+}));
+const cenaFinal = new THREE.Scene(); cenaFinal.add(quadro);
+const camFinal = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+/* [x da forma, z da câmera, y da câmera, giro] para cada trecho; no último a câmera mergulha na espiral */
+const poses = celular
+  ? [[0, 9.5, 0.6, 0], [0, 8.2, 1.4, 0.6], [0, 8.6, 1.5, 0.3], [0, 9, 1.4, 0], [0, 8.4, 1.4, -0.4], [0, 7.4, 1.2, 0]]
+  : [[0, 7.6, 0.2, 0], [1.5, 6.2, 0.3, 0.7], [-1.6, 6.4, 0.9, 0.35], [1.5, 7, 0.1, -0.3], [-1.5, 6.4, 1.1, -0.5], [0, 7.4, 0, 0]];
+
+function medir() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); alvo.setSize(w * dpr, h * dpr);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  quadro.material.uniforms.uProp.value = w / h;
+  // quantos pixels mede 1 unidade da cena no plano da forma final: alinha as legendas do fim com o pó
+  raiz.style.setProperty("--u", `${h / (2 * 7.4 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))}px`);
+}
+addEventListener("resize", medir); medir();
+
+let segAtual = function () {
+  const meio = scrollY + innerHeight * 0.5;
+  for (let i = 0; i < secoes.length - 1; i++) {
+    const a = secoes[i].offsetTop + secoes[i].offsetHeight * 0.5, b = secoes[i + 1].offsetTop + secoes[i + 1].offsetHeight * 0.5;
+    if (meio < b) return i + Math.max(0, Math.min(1, (meio - a) / (b - a)));
+  }
+  return secoes.length - 1;
+};
+
+let iniIntro = null;
+const testeAgito = +(new URLSearchParams(location.search).get("agito") || 0);
+// Atalho só para conferir prints: ?ir=N fixa o trecho N (o navegador sem janela não fotografa página rolada)
+const ir = new URLSearchParams(location.search).get("ir");
+if (ir !== null) {
+  const k = +ir, y = secoes[k].offsetTop + secoes[k].offsetHeight * 0.5 - innerHeight * 0.5;
+  document.querySelector("main").style.transform = `translateY(${-y}px)`;
+  secoes[k].classList.add("visivel"); segAtual = () => k;
+  const g = new URLSearchParams(location.search).get("troca"); if (g) segAtual = () => k + +g;
+  document.getElementById("abre").style.display = "none"; raiz.classList.add("pronto"); iniIntro = -1e9;
+  document.querySelectorAll(".trilho, .nome span").forEach((e) => { e.style.transition = "none"; });
+}
+
+// Mouse: vira um ponto no espaço da forma para o pó fugir dele
+const ray = new THREE.Raycaster(), ponteiro = new THREE.Vector2(9, 9), plano = new THREE.Plane(), tmp = new THREE.Vector3();
+let mx = 0, my = 0, forca = 0, agito = 0, podeMexer = !reduzir;
+const vento = new THREE.Vector3(), mouseAntes = new THREE.Vector3(), mouseLocal = new THREE.Vector3();
+addEventListener("pointermove", (e) => {
+  const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+  if (e.pointerType !== "touch") agito = Math.min(1, agito + Math.hypot(nx - mx, ny - my) * 18); // quanto mais rápido, mais espalha
+  mx = nx; my = ny; ponteiro.set(mx * 2, -my * 2);
+});
+
+let seg = segAtual(), segAntes = seg, vel = 0, ultimoAssentado = -1;
+const lerp = (a, b, t) => a + (b - a) * t;
+const suave = (x) => x * x * (3 - 2 * x);
+const relogio = new THREE.Clock();
+
+function quadroDaCena() {
+  const dt = Math.max(1e-3, Math.min(relogio.getDelta(), 0.05)), tempo = relogio.elapsedTime;
+  seg = lerp(seg, segAtual(), 1 - Math.pow(0.002, dt));
+  vel = lerp(vel, reduzir ? 0 : Math.min(1, Math.abs(seg - segAntes) / dt * 0.6), 0.12); segAntes = seg;
+
+  const a = Math.floor(seg), b = Math.min(a + 1, poses.length - 1), fr = seg - a;
+  const t = suave(Math.max(0, Math.min(1, (fr - 0.25) / 0.5)));
+  const meio = Math.sin(Math.PI * Math.max(0, Math.min(1, (fr - 0.2) / 0.6)));
+  const pa = poses[a], pb = poses[b];
+
+  grupo.position.x = lerp(pa[0], pb[0], t);
+  const fimPeso = Math.max(0, Math.min(1, seg - 4)); // perto do fim, a forma fica de frente e parada
+  if (!celular) grupo.position.y = (FIM === "b" ? 0.12 : -0.62) * suave(fimPeso);
+  grupo.rotation.y = (lerp(pa[3], pb[3], t) + (reduzir ? 0 : tempo * 0.06) + mx * 0.25) * (1 - fimPeso);
+  grupo.rotation.x = my * 0.12;
+  camera.position.set(0, lerp(pa[2], pb[2], t), lerp(pa[1], pb[1], t));
+  camera.lookAt(0, celular ? 0.6 : 0, 0);
+
+  // vitrine: muda de tamanho junto com a forma; some na troca e volta a crescer
+  const ba = blocos[a], bb = blocos[b];
+  cristal.scale.set(lerp(ba[0], bb[0], t), lerp(ba[1], bb[1], t), lerp(ba[2], bb[2], t)).multiplyScalar(1 + meio * 0.15);
+  const assentado = 1 - meio;
+  cristalMat.uniforms.uCresce.value = lerp(cristalMat.uniforms.uCresce.value, (seg < 0.15 ? 0 : assentado) * (mat.uniforms.uIntro.value >= 1 ? 1 : 0), 0.06);
+  cristalMat.uniforms.uTempo.value = tempo;
+  cristal.visible = !reduzir || assentado > 0.5;
+
+  // nota curta quando a forma assenta (só com som ligado)
+  const perto = Math.round(seg);
+  if (Math.abs(seg - perto) < 0.04 && perto !== ultimoAssentado) { ultimoAssentado = perto; if (audio && botaoSom.getAttribute("aria-pressed") === "true") audio.tocar(perto); }
+  if (audio) audio.filtro.frequency.value = lerp(audio.filtro.frequency.value, 300 + vel * 2400, 0.1);
+
+  // mouse no espaço da forma
+  // agitação sobe rápido quando o mouse anda e cai devagar: a poeira demora a assentar
+  agito *= Math.pow(0.25, dt);
+  if (testeAgito) { agito = testeAgito; ponteiro.set(0.42, 0.1); } // só no teste de print
+  forca = lerp(forca, podeMexer ? agito : 0, 1 - Math.pow(0.02, dt));
+  ray.setFromCamera(ponteiro, camera);
+  plano.setFromNormalAndCoplanarPoint(camera.getWorldDirection(tmp).negate(), grupo.getWorldPosition(new THREE.Vector3()));
+  if (ray.ray.intersectPlane(plano, tmp)) {
+    grupo.worldToLocal(tmp);
+    // vento: direção do movimento do mouse, suavizada; empurra os grãos soltos para onde o mouse vai
+    vento.lerp(mouseLocal.copy(tmp).sub(mouseAntes).multiplyScalar(1 / dt * 0.08).clampLength(0, 1.2), 0.15);
+    mouseAntes.copy(tmp);
+    mat.uniforms.uMouse.value.lerp(tmp, 0.35);
+  }
+  mat.uniforms.uVento.value.copy(vento);
+
+  const u = mat.uniforms;
+  u.uSeg.value = seg; u.uTempo.value = tempo; u.uVel.value = vel; u.uForca.value = forca;
+  u.uCalorA.value = calor[a]; u.uCalorB.value = calor[b];
+  if (!reduzir && iniIntro !== null) u.uIntro.value = Math.min(1, (performance.now() - iniIntro) / 2600);
+  poeira.material.uniforms.uTempo.value = tempo;
+  const q = quadro.material.uniforms;
+  q.uVel.value = vel; q.uTempo.value = tempo % 100; q.uGeada.value = reduzir ? 0 : meio * (a < 5 ? 1 : 0);
+
+  // trilho lateral: preenche até o trecho atual
+  const prog = seg / (secoes.length - 1);
+  cursorTrilho.style.height = `${prog * 100}%`;
+  marcas.forEach((m, i) => m.classList.toggle("agora", Math.round(seg) === i));
+
+  renderer.setRenderTarget(alvo); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(cena, camera);
+  renderer.setRenderTarget(null); renderer.render(cenaFinal, camFinal);
+  requestAnimationFrame(quadroDaCena);
+}
+
+// A abertura espera as fontes e os shaders ficarem prontos (no mínimo 1,6 s para o fio se desenhar)
+const minimo = new Promise((r) => setTimeout(r, reduzir ? 0 : 1600));
+if (ir === null) Promise.all([document.fonts.ready, minimo, renderer.compileAsync ? renderer.compileAsync(cena, camera) : Promise.resolve()]).then(() => {
+  document.getElementById("abre").classList.add("foi");
+  raiz.classList.add("pronto");
+  iniIntro = performance.now();
+});
+requestAnimationFrame(quadroDaCena);
+</script>
+</body>
+</html>

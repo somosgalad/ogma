@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ogma · duas direções para comparar</title>
+<style>
+  /* Página de apoio só para comparar: neutra de propósito, para não puxar para nenhuma das duas. */
+  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: #ECECEA; color: #222; }
+  main { max-width: 90rem; margin: 0 auto; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.25rem; margin: 0 0 1.5rem; }
+  .par { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
+  a.direcao { display: grid; gap: .75rem; color: inherit; text-decoration: none; }
+  a.direcao:focus-visible { outline: 3px solid #3F7A70; outline-offset: 4px; border-radius: 12px; }
+  .quadro { aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 1px solid #C9C8C3; background: #fff; }
+  .quadro iframe { width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  strong { font-size: 1.0625rem; }
+  span { color: #555; font-size: .9375rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ogma: duas ideias novas (rodada 2)</h1>
+  <div class="par">
+    <a class="direcao" href="v2-aresta.html">
+      <div class="quadro"><iframe src="v2-aresta.html" title="Prévia da Aresta" tabindex="-1" loading="lazy"></iframe></div>
+      <strong>1 · A Aresta</strong>
+      <span>Uma pedra de ogam de verdade ao lado do texto. O menu sobe pela aresta, como se lê a pedra.</span>
+    </a>
+    <a class="direcao" href="v2-camadas.html">
+      <div class="quadro"><iframe src="v2-camadas.html" title="Prévia das Camadas" tabindex="-1" loading="lazy"></iframe></div>
+      <strong>2 · Camadas</strong>
+      <span>Você desce pelas camadas de uma escavação, de hoje até os celtas, e a letra vai se apertando.</span>
+    </a>
+  </div>
+</main>
+<script>
+  // Encolhe a prévia de 1440 px para caber no quadro.
+  const ajustar = () => document.querySelectorAll(".quadro").forEach(q =>
+    q.querySelector("iframe").style.transform = `scale(${q.clientWidth / 1440})`);
+  addEventListener("resize", ajustar); ajustar();
+</script>
+</body>
+</html>
