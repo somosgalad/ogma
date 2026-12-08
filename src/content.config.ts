@@ -51,7 +51,11 @@ const imagens = defineCollection({
 
 // Uma aula: o texto fica no Markdown, com citações [[fonte:id, local]] em cada parágrafo.
 const aulas = defineCollection({
-  loader: glob({ pattern: "*/aulas/**/*.md", base: "./cerebro/culturas", generateId: ({ entry }) => entry.replace(/\.md$/, "") }),
+  loader: glob({
+    pattern: "*/aulas/**/*.md",
+    base: "./cerebro/culturas",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
   schema: z.object({
     titulo: z.string().min(1),
     cultura: id,

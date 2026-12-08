@@ -19,7 +19,8 @@ function cerebro(arquivos: Record<string, string>): string {
 }
 
 const FONTE_CESAR = `id: cesar\ntipo: livro\ntitulo: Guerra da Gália\nautores: [César]\nano: "c. 50 a.C."\nidioma: la\ndireito_autoral: dominio-publico\ncategoria: primaria-antiga\nconsultado_em: 2026-12-08\n`;
-const aula = (corpo: string) => `---\ntitulo: Druidas\ncultura: celtas\nordem: 1\nresumo: Quem eram.\n---\n\n${corpo}\n`;
+const aula = (corpo: string) =>
+  `---\ntitulo: Druidas\ncultura: celtas\nordem: 1\nresumo: Quem eram.\n---\n\n${corpo}\n`;
 
 test("extrai fonte e local de uma citação", () => {
   assert.deepEqual(extrairCitacoes("Texto [[fonte:cesar, VI.14]]."), [{ fonte: "cesar", local: "VI.14" }]);
@@ -76,14 +77,18 @@ test("recusa id com maiúscula ou acento", () => {
 
 test("recusa imagem com licença fora da lista", () => {
   const raiz = cerebro({
-    "imagens/peca.yaml": "id: peca\ntitulo: Peça\ncultura: celtas\ndatacao: x\nacervo: x\nlink: x\nlicenca: todos-os-direitos\nreconstrucao_moderna: false\n",
+    "imagens/peca.yaml":
+      "id: peca\ntitulo: Peça\ncultura: celtas\ndatacao: x\nacervo: x\nlink: x\nlicenca: todos-os-direitos\nreconstrucao_moderna: false\n",
   });
   assert.match(verificarCerebro(raiz).join("\n"), /licença "todos-os-direitos" não permitida/);
 });
 
 test("recusa obra completa de fonte protegida", () => {
   const raiz = cerebro({
-    "fontes/livro-novo.yaml": FONTE_CESAR.replace("id: cesar", "id: livro-novo").replace("dominio-publico", "protegido"),
+    "fontes/livro-novo.yaml": FONTE_CESAR.replace("id: cesar", "id: livro-novo").replace(
+      "dominio-publico",
+      "protegido",
+    ),
     "obras/livro-novo/obra.yaml": "fonte: livro-novo\ntraducao_nossa: false\n",
   });
   assert.match(verificarCerebro(raiz).join("\n"), /obra protegida/);

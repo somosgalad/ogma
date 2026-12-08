@@ -32,7 +32,8 @@ export function verificarCerebro(raiz: string): string[] {
     const ficha = lerYaml(caminho);
     const id = String(ficha.id ?? "");
     if (!ID_VALIDO.test(id)) problemas.push(`${onde(caminho)}: id inválido "${id}" (use só a-z, 0-9 e hífen)`);
-    else if (id !== basename(caminho, ".yaml")) problemas.push(`${onde(caminho)}: id "${id}" diferente do nome do arquivo`);
+    else if (id !== basename(caminho, ".yaml"))
+      problemas.push(`${onde(caminho)}: id "${id}" diferente do nome do arquivo`);
     fontes.set(id, ficha);
   }
   const exigirFonte = (id: string, caminho: string) => {
@@ -44,7 +45,8 @@ export function verificarCerebro(raiz: string): string[] {
     const texto = readFileSync(caminho, "utf8");
     for (const { fonte } of extrairCitacoes(texto)) exigirFonte(fonte, caminho);
     if (caminho.includes("/aulas/") && basename(caminho) !== "LEIA.md") {
-      for (const p of paragrafosSemFonte(texto)) problemas.push(`${onde(caminho)}: parágrafo sem fonte: "${p.slice(0, 60)}"`);
+      for (const p of paragrafosSemFonte(texto))
+        problemas.push(`${onde(caminho)}: parágrafo sem fonte: "${p.slice(0, 60)}"`);
     }
   }
 
@@ -66,7 +68,8 @@ export function verificarCerebro(raiz: string): string[] {
     const id = String(obra.fonte ?? "");
     const fonte = fontes.get(id);
     if (!fonte) exigirFonte(id, caminho);
-    else if (fonte.direito_autoral === "protegido") problemas.push(`${onde(caminho)}: obra protegida não pode entrar inteira`);
+    else if (fonte.direito_autoral === "protegido")
+      problemas.push(`${onde(caminho)}: obra protegida não pode entrar inteira`);
     if (obra.traducao_nossa === true && obra.traducao_ia !== true && !obra.revisada_por) {
       problemas.push(`${onde(caminho)}: tradução sem a marca "feita com IA" e sem revisor`);
     }
