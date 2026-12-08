@@ -1,0 +1,54 @@
+---
+// Glossário: os termos que aparecem nas aulas, em ordem alfabética. Cada definição cita o trecho fichado
+// que a sustenta (a trava do cérebro recusa definição sem fonte).
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { definicaoEmHtml } from "../lib/cerebro.ts";
+
+const fontes = new Map((await getCollection("fontes")).map((f) => [f.data.id, f.data]));
+const autoresDe = (id: string) => fontes.get(id)?.autores.join(" e ") ?? id;
+const termos = (await getCollection("glossario"))
+  .map((t) => t.data)
+  .sort((a, b) => a.termo.localeCompare(b.termo, "pt"));
+// Agrupa pela primeira letra (sem acento), para quem procura um termo correndo o olho.
+const letra = (termo: string) => termo.normalize("NFD").charAt(0).toUpperCase();
+const grupos = [...new Set(termos.map((t) => letra(t.termo)))].map((l) => ({
+  letra: l,
+  itens: termos.filter((t) => letra(t.termo) === l),
+}));
+---
+<Base titulo="Glossário" descricao="Os termos das aulas do Ogma, cada um com a fonte que o define.">
+  <div class="pagina">
+    <header class="cabeca">
+      <h1>Glossário</h1>
+      <p class="resumo">
+        {termos.length} termos que aparecem nas aulas. Entre parênteses, a fonte de cada definição: o link leva ao
+        trecho original.
+      </p>
+    </header>
+    {termos.length === 0 && <p class="nota">Os termos ainda estão sendo fichados.</p>}
+    {grupos.length > 1 && (
+      <nav class="letras" aria-label="Letras do glossário">
+        {grupos.map((g) => <a href={`#letra-${g.letra}`}>{g.letra}</a>)}
+      </nav>
+    )}
+    <div class="glossario" data-pagefind-body data-pagefind-meta="tipo:Glossário">
+      {grupos.map((g) => (
+        <section aria-labelledby={`letra-${g.letra}`}>
+          <h2 id={`letra-${g.letra}`} class="secao-titulo">{g.letra}</h2>
+          <dl>
+            {g.itens.map((t) => (
+              <div class="verbete" id={t.id}>
+                <dt>
+                  {t.termo}
+                  {t.variantes && t.variantes.length > 0 && <span class="variantes">{t.variantes.join(", ")}</span>}
+                </dt>
+                <dd set:html={definicaoEmHtml(t.definicao, autoresDe)} />
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

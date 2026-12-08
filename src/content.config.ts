@@ -83,14 +83,15 @@ const aulas = defineCollection({
   }),
 });
 
-// Termos do glossário, cada um com a fonte que o define.
+// Termos do glossário. A definição cita as fontes no texto, como as aulas: [[fonte:id, local]].
 const glossario = defineCollection({
   loader: glob({ pattern: "**/*.yaml", base: "./cerebro/glossario" }),
   schema: z.object({
     id,
     termo: z.string().min(1),
+    // Outras grafias ou a palavra na língua original (ex.: druides, drasidae), para a busca achar.
+    variantes: z.array(z.string()).optional(),
     definicao: z.string().min(1),
-    fontes: z.array(z.string()).min(1),
   }),
 });
 

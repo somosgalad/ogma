@@ -59,10 +59,21 @@ export function verificarCerebro(raiz: string): string[] {
     }
   }
 
-  // 3. Glossário: cada termo cita fontes existentes.
+  // 3. Glossário: a definição cita a fonte no próprio texto ([[fonte:id, local]]), como nas aulas,
+  // e só passagem fichada. Assim cada termo leva direto ao trecho que o sustenta.
   for (const caminho of arquivos(join(raiz, "glossario"), ".yaml")) {
-    const lista = lerYaml(caminho).fontes;
-    for (const id of Array.isArray(lista) ? lista : []) exigirFonte(String(id), caminho);
+    const citacoes = extrairCitacoes(String(lerYaml(caminho).definicao ?? ""));
+    if (citacoes.length === 0) problemas.push(`${onde(caminho)}: definição sem fonte`);
+    for (const { fonte, local } of citacoes) {
+      if (!fontes.has(fonte)) {
+        exigirFonte(fonte, caminho);
+        continue;
+      }
+      const fichamento = fichamentoDa(raiz, fonte);
+      if (!local) problemas.push(`${onde(caminho)}: citação de "${fonte}" sem local`);
+      else if (!fichamento) problemas.push(`${onde(caminho)}: fonte "${fonte}" citada sem fichamento`);
+      else if (!fichamento.has(local)) problemas.push(`${onde(caminho)}: local "${local}" não fichado em ${fonte}`);
+    }
   }
 
   // 4. Imagens: só licenças que permitem exibir.

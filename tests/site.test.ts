@@ -1,7 +1,7 @@
 // Testes da ponte entre o cérebro e as páginas (src/lib/cerebro.ts).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ancora, aulaEmHtml, obraLadoALado, slugAula, trechosDa } from "../src/lib/cerebro.ts";
+import { ancora, aulaEmHtml, definicaoEmHtml, obraLadoALado, slugAula, trechosDa } from "../src/lib/cerebro.ts";
 
 test("endereço da aula tira o número de ordem", () => {
   assert.equal(slugAula("celtas/aulas/02-druidas"), "druidas");
@@ -58,4 +58,12 @@ test("obra lado a lado: cada parágrafo traz o inglês e a nossa tradução, ver
 test("o original do trecho leva o idioma (lang) para o leitor de tela", () => {
   const trechos = trechosDa("cesar-guerra-galica");
   assert.ok(trechos.some((t) => t.html.includes('<span lang="la">')));
+});
+
+test("definição do glossário mostra a fonte por extenso, com link ao trecho", () => {
+  const html = definicaoEmHtml("Sacerdote *gaulês* [[fonte:cesar, VI.13]].", () => "César");
+  assert.equal(
+    html,
+    'Sacerdote <em>gaulês</em> (<a class="cita-curta" href="/biblioteca/cesar#vi-13">César, VI.13</a>).',
+  );
 });
