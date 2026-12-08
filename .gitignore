@@ -1,0 +1,10 @@
+# dependências e saídas geradas (recriadas por npm install e npm run build)
+node_modules/
+dist/
+.astro/
+# arquivos do sistema e de ambiente
+.DS_Store
+.env
+.env.*
+# cópias que o iCloud cria ao sincronizar ("arquivo 2.ts")
+* 2.*
