@@ -1,6 +1,15 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
-  "files": { "includes": ["src/**", "scripts/**", "tests/**", "*.mjs", "*.json"] },
-  "formatter": { "enabled": false },
-  "linter": { "enabled": true, "rules": { "recommended": true } }
+  "files": {
+    "includes": [
+      "scripts/**",
+      "tests/**",
+      "src/**/*.ts",
+      "*.mjs",
+      "*.json"
+    ]
+  },
+  "linter": {
+    "enabled": true
+  }
 }
