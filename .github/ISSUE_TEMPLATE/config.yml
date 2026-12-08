@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Como pesquisamos
+    url: https://github.com/somosgalad/ogma/blob/main/docs/metodo-de-pesquisa.md
+    about: O método do Ogma, antes de sugerir fonte ou correção.

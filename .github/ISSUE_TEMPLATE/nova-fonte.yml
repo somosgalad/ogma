@@ -1,0 +1,30 @@
+name: "Nova fonte"
+description: "Sugerir livro, artigo, estudo, manuscrito ou acervo"
+title: "Nova fonte: "
+labels: ["tipo: conteúdo", "área: cérebro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, leia o [objetivo](https://github.com/somosgalad/ogma/blob/main/docs/objetivo.md): **isso ajuda alguém a estudar uma cultura com informação real e conferível?**
+  - type: textarea
+    id: referencia
+    attributes:
+      label: "Referência"
+      description: "Título, autor(es), ano, editora ou periódico."
+    validations:
+      required: true
+  - type: textarea
+    id: onde
+    attributes:
+      label: "Onde achar"
+      description: "Link, biblioteca, loja ou acervo."
+    validations:
+      required: true
+  - type: textarea
+    id: por-que
+    attributes:
+      label: "Por que ela importa"
+      description: "O que ela traz que o Ogma ainda não tem."
+    validations:
+      required: true

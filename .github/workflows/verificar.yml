@@ -1,0 +1,28 @@
+# Roda a cada PR e a cada envio para o main: testes das travas, revisão do código e geração do site.
+# Se algo falhar, o PR fica vermelho e não deve ser juntado.
+name: Verificar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Testes das travas
+        run: npm test
+      - name: Revisão do código (Biome)
+        run: npx --yes @biomejs/biome@2.5.15 check .
+      - name: Travas do cérebro + site
+        run: npm run build

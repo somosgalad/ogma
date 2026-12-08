@@ -1,0 +1,30 @@
+name: "Nova imagem"
+description: "Peça real para a galeria de arte"
+title: "Nova imagem: "
+labels: ["tipo: conteúdo", "área: arte"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, leia o [objetivo](https://github.com/somosgalad/ogma/blob/main/docs/objetivo.md): **isso ajuda alguém a estudar uma cultura com informação real e conferível?**
+  - type: textarea
+    id: peca
+    attributes:
+      label: "Peça"
+      description: "Nome, datação e cultura."
+    validations:
+      required: true
+  - type: textarea
+    id: acervo
+    attributes:
+      label: "Acervo e link"
+      description: "Museu e página da peça."
+    validations:
+      required: true
+  - type: textarea
+    id: licenca
+    attributes:
+      label: "Licença conferida no item"
+      description: "Domínio público, CC0, CC BY ou CC BY-SA."
+    validations:
+      required: true

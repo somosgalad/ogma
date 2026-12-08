@@ -1,0 +1,23 @@
+name: "Conferir fonte"
+description: "Achou uma frase que a fonte não sustenta?"
+title: "Conferir: "
+labels: ["tipo: conferência", "área: cérebro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, leia o [objetivo](https://github.com/somosgalad/ogma/blob/main/docs/objetivo.md): **isso ajuda alguém a estudar uma cultura com informação real e conferível?**
+  - type: textarea
+    id: pagina
+    attributes:
+      label: "Página e frase"
+      description: "Endereço da página e a frase exata."
+    validations:
+      required: true
+  - type: textarea
+    id: o-que-diz
+    attributes:
+      label: "O que a fonte diz"
+      description: "Se puder, cite o trecho e o local (página, capítulo)."
+    validations:
+      required: true

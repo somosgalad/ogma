@@ -1,0 +1,30 @@
+name: "Nova obra ou tradução"
+description: "Obra de domínio público para a biblioteca"
+title: "Nova obra: "
+labels: ["tipo: conteúdo", "área: biblioteca"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, leia o [objetivo](https://github.com/somosgalad/ogma/blob/main/docs/objetivo.md): **isso ajuda alguém a estudar uma cultura com informação real e conferível?**
+  - type: textarea
+    id: obra
+    attributes:
+      label: "Obra"
+      description: "Título, autor, data e idioma original."
+    validations:
+      required: true
+  - type: textarea
+    id: dominio
+    attributes:
+      label: "Por que é domínio público ou licença aberta"
+      description: "Data de morte do autor, edição, tradutor e data da tradução."
+    validations:
+      required: true
+  - type: textarea
+    id: texto
+    attributes:
+      label: "Onde está o texto"
+      description: "Link do acervo (CELT, Perseus, Gutenberg, Wikisource...)."
+    validations:
+      required: true

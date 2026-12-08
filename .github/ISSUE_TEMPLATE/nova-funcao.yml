@@ -1,0 +1,29 @@
+name: "Nova função"
+description: "Algo novo no site ou no cérebro"
+title: "Nova função: "
+labels: ["tipo: função"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, leia o [objetivo](https://github.com/somosgalad/ogma/blob/main/docs/objetivo.md): **isso ajuda alguém a estudar uma cultura com informação real e conferível?**
+  - type: textarea
+    id: o-que
+    attributes:
+      label: "O que é"
+      description: "O que a função faz, para quem."
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: "Como conferir que ficou pronto"
+      description: "Uma lista de critérios que dá para testar."
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: "Como isso serve ao objetivo"
+    validations:
+      required: true

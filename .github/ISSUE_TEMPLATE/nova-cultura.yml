@@ -1,0 +1,29 @@
+name: "Nova cultura"
+description: "Propor a próxima cultura"
+title: "Nova cultura: "
+labels: ["tipo: função", "área: cérebro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, leia o [objetivo](https://github.com/somosgalad/ogma/blob/main/docs/objetivo.md): **isso ajuda alguém a estudar uma cultura com informação real e conferível?**
+  - type: textarea
+    id: cultura
+    attributes:
+      label: "Cultura"
+      description: "Qual, e o recorte (época, região)."
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: "Fontes de partida"
+      description: "Obras antigas, estudos e acervos que existem sobre ela."
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: "Como isso serve ao objetivo"
+    validations:
+      required: true
