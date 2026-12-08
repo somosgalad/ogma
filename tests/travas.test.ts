@@ -1,0 +1,103 @@
+// Testes das travas do cérebro. Cada teste monta um cérebro de mentira numa pasta temporária
+// (Arrumar), roda a verificação (Agir) e confere o resultado (Conferir).
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { test } from "node:test";
+import { extrairCitacoes, paragrafosSemFonte } from "../scripts/travas/citacoes.ts";
+import { verificarCerebro } from "../scripts/travas/regras.ts";
+
+// Cria um cérebro temporário com os arquivos pedidos ({ "caminho": "conteúdo" }).
+function cerebro(arquivos: Record<string, string>): string {
+  const raiz = mkdtempSync(join(tmpdir(), "ogma-"));
+  for (const [caminho, conteudo] of Object.entries(arquivos)) {
+    mkdirSync(dirname(join(raiz, caminho)), { recursive: true });
+    writeFileSync(join(raiz, caminho), conteudo);
+  }
+  return raiz;
+}
+
+const FONTE_CESAR = `id: cesar\ntipo: livro\ntitulo: Guerra da Gália\nautores: [César]\nano: "c. 50 a.C."\nidioma: la\ndireito_autoral: dominio-publico\ncategoria: primaria-antiga\nconsultado_em: 2026-12-08\n`;
+const aula = (corpo: string) => `---\ntitulo: Druidas\ncultura: celtas\nordem: 1\nresumo: Quem eram.\n---\n\n${corpo}\n`;
+
+test("extrai fonte e local de uma citação", () => {
+  assert.deepEqual(extrairCitacoes("Texto [[fonte:cesar, VI.14]]."), [{ fonte: "cesar", local: "VI.14" }]);
+});
+
+test("aceita citação sem local e com espaços a mais", () => {
+  assert.deepEqual(extrairCitacoes("a [[fonte:cesar]] b [[ fonte: tacito ,  12 ]]"), [
+    { fonte: "cesar", local: null },
+    { fonte: "tacito", local: "12" },
+  ]);
+});
+
+test("parágrafo com citação só no fim conta como citado; títulos não exigem fonte", () => {
+  const md = aula("# Os druidas\n\nPrimeira frase. Segunda frase [[fonte:cesar, VI.13]].\n\nParágrafo sem nada.");
+  assert.deepEqual(paragrafosSemFonte(md), ["Parágrafo sem nada."]);
+});
+
+test("listas e citações em bloco também exigem fonte", () => {
+  const md = aula("- item solto\n- outro\n\n> bloco sem fonte");
+  assert.equal(paragrafosSemFonte(md).length, 2);
+});
+
+test("cérebro vazio passa", () => {
+  assert.deepEqual(verificarCerebro(cerebro({})), []);
+});
+
+test("cérebro correto passa", () => {
+  const raiz = cerebro({
+    "fontes/cesar.yaml": FONTE_CESAR,
+    "culturas/celtas/aulas/druidas.md": aula("Os druidas ensinavam de memória [[fonte:cesar, VI.14]]."),
+  });
+  assert.deepEqual(verificarCerebro(raiz), []);
+});
+
+test("recusa citação para fonte que não existe", () => {
+  const raiz = cerebro({ "culturas/celtas/aulas/druidas.md": aula("Frase [[fonte:inventada, 1]].") });
+  assert.match(verificarCerebro(raiz).join("\n"), /fonte "inventada" não existe/);
+});
+
+test("recusa parágrafo de aula sem fonte", () => {
+  const raiz = cerebro({ "fontes/cesar.yaml": FONTE_CESAR, "culturas/celtas/aulas/druidas.md": aula("Frase solta.") });
+  assert.match(verificarCerebro(raiz).join("\n"), /parágrafo sem fonte/);
+});
+
+test("recusa ficha de fonte cujo id não bate com o nome do arquivo", () => {
+  const raiz = cerebro({ "fontes/outro-nome.yaml": FONTE_CESAR });
+  assert.match(verificarCerebro(raiz).join("\n"), /id "cesar" diferente do nome do arquivo/);
+});
+
+test("recusa id com maiúscula ou acento", () => {
+  const raiz = cerebro({ "fontes/César.yaml": FONTE_CESAR.replace("id: cesar", "id: César") });
+  assert.match(verificarCerebro(raiz).join("\n"), /id inválido/);
+});
+
+test("recusa imagem com licença fora da lista", () => {
+  const raiz = cerebro({
+    "imagens/peca.yaml": "id: peca\ntitulo: Peça\ncultura: celtas\ndatacao: x\nacervo: x\nlink: x\nlicenca: todos-os-direitos\nreconstrucao_moderna: false\n",
+  });
+  assert.match(verificarCerebro(raiz).join("\n"), /licença "todos-os-direitos" não permitida/);
+});
+
+test("recusa obra completa de fonte protegida", () => {
+  const raiz = cerebro({
+    "fontes/livro-novo.yaml": FONTE_CESAR.replace("id: cesar", "id: livro-novo").replace("dominio-publico", "protegido"),
+    "obras/livro-novo/obra.yaml": "fonte: livro-novo\ntraducao_nossa: false\n",
+  });
+  assert.match(verificarCerebro(raiz).join("\n"), /obra protegida/);
+});
+
+test("recusa tradução nossa sem marca de IA nem revisor", () => {
+  const raiz = cerebro({
+    "fontes/cesar.yaml": FONTE_CESAR,
+    "obras/cesar/obra.yaml": "fonte: cesar\ntraducao_nossa: true\ntraducao_ia: false\n",
+  });
+  assert.match(verificarCerebro(raiz).join("\n"), /tradução sem a marca/);
+});
+
+test("recusa termo do glossário que cita fonte inexistente", () => {
+  const raiz = cerebro({ "glossario/druida.yaml": "id: druida\ntermo: Druida\ndefinicao: x\nfontes: [sumida]\n" });
+  assert.match(verificarCerebro(raiz).join("\n"), /fonte "sumida" não existe/);
+});
