@@ -5,7 +5,7 @@ informação aponta para a fonte de onde veio.**
 
 Começa pelos **celtas** e cresce uma cultura por vez.
 
-> Endereço: [ogma.galad.dev.br](https://ogma.galad.dev.br) · Situação: fases 1 a 4 concluídas (v0.4.0) · próxima: fase 5, a versão 1.0 (#17)
+> Endereço: [ogma.galad.dev.br](https://ogma.galad.dev.br) · Situação: versão 1.0 no ar (v1.0.0) · próxima: fase 6, crescer (mais camadas e a próxima cultura, #18)
 
 ## O que tem (ou terá) aqui
 
