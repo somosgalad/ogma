@@ -37,6 +37,7 @@ for (const raiz of todos("[data-baralho]")) {
   controles.hidden = false;
   let atual = 0;
   const ir = (n: number) => {
+    const focado = document.activeElement;
     atual = Math.max(0, Math.min(cartas.length - 1, n));
     cartas.forEach((c, i) => {
       const d = i - atual;
@@ -49,6 +50,11 @@ for (const raiz of todos("[data-baralho]")) {
     });
     voltar.disabled = atual === 0;
     avancar.disabled = atual === cartas.length - 1;
+    // Botão desligado perde o foco e ele cairia no <body>: passa para a outra seta. E se o foco estava num
+    // link da carta que acabou de ir para trás (inerte), volta para o baralho.
+    if (focado === avancar && avancar.disabled) voltar.focus();
+    else if (focado === voltar && voltar.disabled) avancar.focus();
+    else if (focado instanceof HTMLElement && focado.closest<HTMLElement>(".carta")?.inert) raiz.focus();
     legenda.textContent = `${String(atual + 1).padStart(2, "0")} de ${String(cartas.length).padStart(2, "0")}`;
     // O "Repare" da carta atual vai para a caixa embaixo do baralho (a cópia de dentro da carta fica escondida).
     const daCarta = cartas[atual].querySelector(".carta__repare");
@@ -63,6 +69,8 @@ for (const raiz of todos("[data-baralho]")) {
     if (marca) ir(marcas.indexOf(marca));
   });
   raiz.tabIndex = 0;
+  // role="group": sem papel, o aria-label de uma div não é lido. A legenda "01 de 05" é aria-live (Baralho.astro).
+  raiz.setAttribute("role", "group");
   raiz.setAttribute("aria-label", "Cartas: use as setas do teclado para passar");
   raiz.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") ir(atual + 1);

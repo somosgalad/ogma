@@ -81,7 +81,8 @@ const nomeDoRepare = (final?: boolean) => (cena && !final ? "Cena" : "Repare");
       <div class="baralho__fio">
         {b.cartas.map((_, i) => <button type="button" aria-label={`Carta ${i + 1}`}></button>)}
       </div>
-      <span class="baralho__legenda t-dado"></span>
+      {/* aria-live: quem usa leitor de tela ouve "02 de 05" ao passar a carta */}
+      <span class="baralho__legenda t-dado" aria-live="polite"></span>
     </div>
   </div>
   <Pe depois={b.depois} ctx={ctx} />

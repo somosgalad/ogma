@@ -66,7 +66,7 @@ html { scroll-behavior: smooth; }
 /* ——— baralho ——— */
 .baralho { display: grid; gap: 20px; }
 .baralho__mesa { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.carta { position: relative; display: grid; grid-template-columns: 300px 1fr; border-radius: 18px; background: var(--placa); box-shadow: 0 30px 60px rgba(20, 26, 31, 0.35), inset 0 0 0 1px var(--risco); overflow: hidden; }
+.carta { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); border-radius: 18px; background: var(--placa); box-shadow: 0 30px 60px rgba(20, 26, 31, 0.35), inset 0 0 0 1px var(--risco); overflow: hidden; }
 .carta__lado { position: relative; isolation: isolate; overflow: hidden; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--fundo-fundo); }
 .carta__lado .t-ogam { font-size: 40px; color: var(--sinal); line-height: 1; overflow: hidden; white-space: nowrap; }
 .carta__nome { font-stretch: var(--largo); font-weight: 800; font-size: 34px; line-height: 0.95; margin: 0; }
@@ -91,9 +91,11 @@ html { scroll-behavior: smooth; }
 .regua__marco--a { left: 15%; } .regua__marco--b { left: 40%; } .regua__marco--c { left: 65%; } .regua__marco--d { left: 90%; }
 .regua__zero { position: absolute; top: 8px; left: 40%; width: 1px; height: 17px; background: var(--nevoa); }
 
-/* ligado: uma carta por vez, as próximas empilhadas atrás */
-.baralho.ligado .baralho__mesa { position: relative; display: block; height: 340px; perspective: 1400px; }
-.baralho.ligado .carta { position: absolute; inset: 0; transition: transform 0.6s var(--mola), opacity 0.5s; }
+/* ligado: uma carta por vez, as próximas empilhadas atrás.
+   Todas as cartas moram na MESMA célula da grade: a mesa fica com a altura da carta mais alta, sem número
+   fixo. Assim nada é cortado no celular nem com espaçamento de texto aumentado (WCAG 1.4.10 e 1.4.12). */
+.baralho.ligado .baralho__mesa { position: relative; display: grid; perspective: 1400px; }
+.baralho.ligado .carta { grid-area: 1 / 1; transition: transform 0.6s var(--mola), opacity 0.5s; }
 .baralho.ligado .carta__repare { display: none; }
 .carta[data-pos="0"] { z-index: 3; }
 .carta[data-pos="1"] { z-index: 2; transform: translate(18px, -14px) scale(0.97); opacity: 0.55; }
@@ -102,7 +104,7 @@ html { scroll-behavior: smooth; }
 .carta[data-pos="fora"] { opacity: 0; pointer-events: none; transform: translate(36px, -28px) scale(0.94); }
 .baralho.ligado { outline-offset: 6px; }
 
-.baralho__controles { display: flex; align-items: center; gap: 16px; }
+.baralho__controles { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .baralho__seta { width: 48px; height: 48px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--risco); font-size: 18px; transition: box-shadow 0.2s, transform 0.2s var(--mola); }
 .baralho__seta:hover { box-shadow: inset 0 0 0 1px var(--sinal); }
 .baralho__seta:active { transform: scale(0.94); }
@@ -110,14 +112,16 @@ html { scroll-behavior: smooth; }
 /* progresso do baralho = riscos de ogam num fio */
 .baralho__fio { position: relative; display: flex; gap: 10px; padding: 0 8px; height: 24px; align-items: center; }
 .baralho__fio::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--risco); }
-/* o risco cresce por scaleY (não por height): só transform anima */
-.baralho__fio button { position: relative; width: 3px; height: 24px; border-radius: 2px; background: var(--risco); transform: scaleY(0.5); transition: transform 0.3s var(--mola), background 0.3s; }
-.baralho__fio button[aria-current="true"] { transform: none; background: var(--sinal); }
-.baralho__fio button.vista { background: var(--sinal); opacity: 0.5; }
+/* Cada marca é um botão de 24 × 24 px (área de toque, WCAG 2.5.8); o traço de 3 px que se vê é o ::before.
+   O risco cresce por scaleY (não por height): só transform anima */
+.baralho__fio { gap: 0; padding: 0; }
+.baralho__fio button { position: relative; width: 24px; height: 24px; }
+.baralho__fio button::before { content: ""; position: absolute; left: 10.5px; top: 0; width: 3px; height: 24px; border-radius: 2px; background: var(--risco); transform: scaleY(0.5); transition: transform 0.3s var(--mola), background 0.3s; }
+.baralho__fio button[aria-current="true"]::before { transform: none; background: var(--sinal); }
+.baralho__fio button.vista::before { background: var(--sinal); opacity: 0.5; }
 .baralho__legenda { margin-left: auto; text-align: right; }
 
 /* modo cena: carta com número gigante; a última em bronze */
-.baralho--cena.ligado .baralho__mesa { height: 280px; }
 .baralho--cena .carta { grid-template-columns: 220px 1fr; }
 .baralho--cena .carta__lado { align-items: flex-start; }
 .baralho--cena .carta__passo { font-stretch: var(--largo); font-weight: 800; font-size: 120px; line-height: 0.8; color: var(--risco); }
@@ -348,9 +352,7 @@ html { scroll-behavior: smooth; }
   .numero b.numero--longo { font-size: clamp(28px, 8vw, 120px); }
   .baralho, .tempo, .galeria, .quiz__pergunta { grid-template-columns: minmax(0, 1fr); }
   .corpo { padding: 0 20px; }
-  .carta, .baralho--cena .carta { grid-template-columns: 1fr; }
-  .baralho.ligado .baralho__mesa { height: 560px; }
-  .baralho.ligado .carta { grid-template-rows: 130px 1fr; }
+  .carta, .baralho--cena .carta { grid-template-columns: minmax(0, 1fr); }
   .classes { grid-template-columns: 1fr !important; } .classe-painel { grid-template-columns: 1fr; }
   .classes button + button { box-shadow: 0 -1px 0 var(--risco); }
   .video, .video--pequeno { grid-template-columns: 1fr; }
