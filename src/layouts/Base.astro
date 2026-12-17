@@ -19,11 +19,12 @@ const { titulo, descricao = "Plataforma pública para estudar culturas, com font
 // Marca no menu a seção em que a pessoa está (aria-current), para leitor de tela e para o risco embaixo.
 // No build as páginas viram arquivos .html, e a inicial vira "/index.html": as duas formas voltam a "/...".
 const caminho = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
-// "Aulas" vale para a escolha de culturas (/) e para tudo dentro de cada cultura (/celtas, /egipcios/...).
+// "Aulas" leva à escolha de culturas, no fim da abertura (/#culturas), e fica marcado na abertura e em tudo
+// dentro de cada cultura (/celtas, /egipcios/...).
 const culturas = (await getCollection("cursos")).map((c) => `/${c.id}`);
 const emAulas = caminho === "/" || culturas.some((c) => caminho === c || caminho.startsWith(`${c}/`));
 const menu = [
-  { href: "/", nome: "Aulas", atual: emAulas },
+  { href: "/#culturas", nome: "Aulas", atual: emAulas },
   { href: "/biblioteca", nome: "Biblioteca" },
   { href: "/pecas", nome: "Peças" },
   { href: "/glossario", nome: "Glossário" },

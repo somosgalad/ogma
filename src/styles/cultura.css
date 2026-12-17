@@ -1,4 +1,4 @@
-/* Página de uma cultura e escolha de culturas (protótipo aprovado: prototipos/identidade/plataforma.html).
+/* Página de uma cultura (protótipo aprovado: prototipos/identidade/plataforma.html).
    A barra, a marca, a lâmina e os botões vêm do ogma.css; aqui fica só o que é desta página. */
 
 /* overflow-x: clip corta o que passa da lateral (a grade de fundo, o fio que rola) sem criar rolagem nova */
@@ -79,18 +79,6 @@ a.aula:hover .aula__resumo { opacity: 0; }
 .peca__legenda { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 28px 14px 12px; background: linear-gradient(transparent, rgba(30, 37, 42, 0.85)); display: flex; justify-content: space-between; gap: 12px; align-items: end; }
 .peca__legenda b { font-stretch: 105%; font-size: 15px; }
 
-/* ——— escolha de culturas (página inicial) ——— */
-.escolha { padding: 72px 0 120px; }
-.escolha h1 { font-size: clamp(64px, 10vw, 160px); margin: 0; }
-.escolha__fio { display: block; font-family: var(--ogam); color: var(--sinal); font-size: clamp(28px, 4vw, 60px); line-height: 0.8; margin-top: 10px; }
-.escolha__frase { font-size: 20px; line-height: 1.45; max-width: 36ch; margin: 28px 0 56px; font-stretch: 92%; }
-.escolha__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-.opcao { display: grid; gap: 18px; padding: 18px; border-radius: 18px; background: var(--placa); transition: transform 0.4s var(--mola); }
-.opcao:hover { transform: translateY(-3px); }
-.opcao .lamina { aspect-ratio: 4 / 3; }
-.opcao h2 { font-size: clamp(36px, 4vw, 56px); margin: 10px 0 12px; }
-.opcao p { margin: 0 0 18px; color: var(--nevoa); line-height: 1.5; max-width: 40ch; }
-
 @media (max-width: 960px) {
   .tela { padding: 0 20px; }
   .cultura { grid-template-columns: 1fr; padding-top: 40px; }
@@ -98,5 +86,4 @@ a.aula:hover .aula__resumo { opacity: 0; }
   .trilha__linha { overflow-x: auto; } .trecho { min-width: 160px; } .trecho__nome { font-size: 10px; }
   .aula { grid-template-columns: 40px 1fr; } .aula__resumo, .aula__meta, .aula__foto { display: none; }
   .pecas { grid-template-columns: 1fr 1fr; } .pecas .lamina:nth-child(1) { grid-row: auto; } .pecas .lamina:nth-child(4) { grid-column: auto; }
-  .escolha { padding: 40px 0 80px; }
 }

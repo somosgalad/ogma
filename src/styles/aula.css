@@ -37,9 +37,6 @@ html { scroll-behavior: smooth; }
 .abre__descer { position: absolute; left: 56px; bottom: 32px; display: flex; gap: 10px; color: var(--gelo); }
 .abre__descer span { animation: boia 2.4s ease-in-out infinite; }
 @keyframes boia { 50% { transform: translateY(5px); } }
-.mira__dado { position: absolute; z-index: 3; color: var(--gelo); background: rgba(38, 47, 54, 0.7); padding: 4px 8px; border-radius: 6px; }
-.mira__dado--cima { top: 14px; right: 16px; }
-.mira__dado--baixo { bottom: 14px; left: 16px; }
 .abre .lamina__varre { --altura: 700px; animation: varrer 2.4s var(--mola) 0.6s; }
 
 /* As cartas de trás do baralho ficam um pouco para a direita: no celular isso criava rolagem de lado.
@@ -321,13 +318,6 @@ html { scroll-behavior: smooth; }
 .gaveta details p { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--nevoa); }
 .gaveta__ia { margin-top: 18px; }
 .gaveta__mais { display: inline-block; margin-top: 18px; color: var(--sinal); text-decoration: underline; text-underline-offset: 0.2em; }
-
-/* certeza do trecho: 3 riscos = atestado, 2 = hipótese, 1 = tradição (forma + palavra, nunca só a cor) */
-.certeza { display: inline-flex; align-items: center; gap: 8px; }
-.certeza__riscos { position: relative; display: inline-flex; gap: 3px; height: 14px; align-items: center; padding: 0 3px; }
-.certeza__riscos::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; opacity: 0.5; }
-.certeza__riscos i { width: 2px; height: 14px; background: var(--risco); border-radius: 1px; }
-.certeza[data-n="1"] i:nth-child(-n + 1), .certeza[data-n="2"] i:nth-child(-n + 2), .certeza[data-n="3"] i:nth-child(-n + 3) { background: var(--sinal); }
 
 @media (max-width: 900px) {
   .barra__aula .t-rotulo, .barra__sair { display: none; }

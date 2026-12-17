@@ -1,44 +1,201 @@
 ---
-// Página inicial: a escolha da cultura. Com mais de uma cultura (celtas e egípcios), o começo do site é escolher
-// por onde entrar; cada cartão leva à página da cultura (/celtas, /egipcios).
-// Antes daqui havia a abertura com a cena 3D dos celtas (decisão 0005, 08/12/2026). Ela saiu com a identidade
-// "O fio": falava só dos celtas e era pesada para computador fraco. O código dela fica no histórico do git.
+// Página inicial: a abertura do Ogma em 2D, na identidade "O fio".
+// A dona pediu (17/12/2026) "sem 3d mas eu quero bastante efeitos e detalhes e complexidade". Por isso a cena
+// 3D antiga (three + lenis, decisão 0005) saiu e ficou só no histórico do git; no lugar, efeitos baratos para o
+// M1: só transform, opacity e clip-path, sem canvas, sem WebGL e sem desfoque animado.
+// Os textos das estações são os mesmos da abertura que estava no ar (commit a013cae); os números vêm do
+// cérebro na hora do build. No fim, a escolha da cultura.
+// Sem JavaScript (ou com "reduzir movimento") tudo aparece pronto e parado: o script só acrescenta o movimento.
 import { getCollection } from "astro:content";
+import Certeza from "../components/Certeza.astro";
 import Base from "../layouts/Base.astro";
+import { obraLadoALado, obras, trechosDa } from "../lib/cerebro.ts";
 import { ogam } from "../lib/ogam.ts";
-import "../styles/cultura.css";
+import { trechoGaveta } from "../lib/vivas.ts";
+import "../styles/abertura.css";
 
-const cursos = (await getCollection("cursos")).sort((a, b) => a.data.numero.localeCompare(b.data.numero));
+const fontes = await getCollection("fontes");
 const imagens = new Map((await getCollection("imagens")).map((i) => [i.data.id, i.data]));
+const cursos = (await getCollection("cursos")).sort((a, b) => a.data.numero.localeCompare(b.data.numero));
 const vivas = await getCollection("vivas");
+const verbetes = (await getCollection("glossario")).length;
 const quantas = (cultura: string) => vivas.filter((v) => v.id.startsWith(`${cultura}/`)).length;
+
+// Números do cérebro: contam na tela quando a estação aparece.
+const trechos = fontes.reduce((soma, f) => soma + trechosDa(f.data.id).length, 0);
+const inteiras = obras().size;
+const ladoALado = [...obras().keys()].filter((id) => obraLadoALado(id).length > 0).length;
+
+// A certeza do trecho de César que a primeira estação cita (VI.14), lida do fichamento.
+const cesar = trechoGaveta("cesar-guerra-galica", "VI.14");
+const torque = imagens.get("commons-grande-torque-snettisham");
+const escudo = imagens.get("commons-escudo-battersea");
+
+// Estações da abertura: alimentam o fio lateral (um risco e um rótulo para cada).
+const estacoes = [
+  { id: "inicio", nome: "Início" },
+  { id: "pedra", nome: "O que não se escrevia" },
+  { id: "torque", nome: "Torque de Snettisham" },
+  { id: "escudo", nome: "Escudo de Battersea" },
+  { id: "livro", nome: "A biblioteca" },
+  { id: "culturas", nome: "Aulas" },
+];
+const dois = (n: number) => String(n).padStart(2, "0");
+const letras = [..."OGMA"];
 ---
-<Base titulo="Ogma" descricao="Plataforma pública para estudar culturas, com fonte em cada afirmação.">
-  <div class="tela escolha">
-    <h1 class="t-gigante">OGMA<span class="escolha__fio" aria-hidden="true">{ogam("ogma")}</span></h1>
-    <p class="escolha__frase">Plataforma pública para estudar culturas, com fonte em cada afirmação. Escolha por onde entrar.</p>
-    <ul class="escolha__lista">
-      {cursos.map((c) => {
-        const p = imagens.get(c.data.destaque);
-        return (
-          <li>
-            <a class="opcao" href={`/${c.id}`}>
-              {p && (
-                <span class="lamina">
-                  <img src={p.imagem_url} alt={p.titulo} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  <span class="lamina__varre" aria-hidden="true"></span>
+<Base titulo="Ogma" descricao="Os celtas, estudados pelas fontes. Cada frase diz de onde veio.">
+  <div class="inicio" id="inicio-raiz">
+    {/* grade técnica de fundo, fixa e bem apagada (uma camada só, sem repintar ao rolar) */}
+    <div class="inicio__grade" aria-hidden="true"></div>
+
+    {/* O fio lateral: um risco por estação; a linha enche conforme a rolagem. Também serve de atalho. */}
+    <nav class="fio-lateral" aria-label="Trechos da página">
+      <span class="fio-lateral__trilho" aria-hidden="true"><span class="fio-lateral__cheio" id="fio-cheio"></span></span>
+      <ol>
+        {estacoes.map((e, i) => (
+          <li><a href={`#${e.id}`} data-estacao={e.id}><i aria-hidden="true"></i><span>{dois(i)} · {e.nome}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class="entrada" id="inicio" data-nome="Início">
+      <span class="canto canto--se t-dado" aria-hidden="true">{fontes.length} fontes · {trechos} trechos fichados</span>
+      <span class="canto canto--sd t-dado" aria-hidden="true">{imagens.size} peças · {vivas.length} aulas</span>
+      {/* A haste do ogam atravessa a tela e as quatro letras (O, G, M, A) se gravam uma a uma */}
+      <div class="entrada__pedra" aria-hidden="true">
+        <span class="entrada__haste"></span>
+        <span class="entrada__letras">
+          {letras.map((l) => <span class="entrada__letra"><b class="t-ogam">{ogam(l.toLowerCase())}</b><small class="t-dado">{l}</small></span>)}
+        </span>
+      </div>
+      <h1 class="entrada__nome t-gigante" data-texto="Ogma">Ogma</h1>
+      <p class="entrada__frase">Os celtas, estudados pelas fontes. Cada frase diz de onde veio.</p>
+      <a class="entrada__desce t-rotulo" href="#pedra"><i aria-hidden="true"></i>Role para entrar</a>
+    </section>
+
+    <section class="estacao" id="pedra" data-nome="O que não se escrevia">
+      <div class="estacao__texto">
+        <span class="t-rotulo">Estação 01 de 04 · fonte antiga</span>
+        <h2 class="estacao__titulo t-titulo" data-texto="O que não se escrevia">O que não se escrevia</h2>
+        {/* A citação: sem JavaScript é um link para o trecho na biblioteca; com ele, abre o trecho aqui mesmo */}
+        <p>Segundo César, os druidas decoravam versos por anos e <a class="abre-cita" href="/biblioteca/cesar-guerra-galica#vi-14" data-alvo="t-cesar">não achavam lícito pôr a doutrina por escrito.</a></p>
+        <div class="trecho-inicio" id="t-cesar">
+          <blockquote>
+            <p class="trecho-inicio__la" lang="la">Magnum ibi numerum versuum ediscere dicuntur. Itaque annos nonnulli vicenos in disciplina permanent. Neque fas esse existimant ea litteris mandare…</p>
+            <p>Diz-se que ali aprendem de cor um grande número de versos; por isso alguns permanecem vinte anos na instrução. Não consideram lícito pô-los por escrito…</p>
+            <p class="t-dado">César, <a href="/biblioteca/cesar-guerra-galica#vi-14">Guerra da Gália VI.14</a>. Tradução feita com IA, ainda sem revisão humana.</p>
+          </blockquote>
+        </div>
+        <p class="estacao__fonte">
+          <Certeza nivel={cesar?.certeza ?? null} classe="t-dado" />
+          <span class="t-dado">César · Guerra da Gália VI.14</span>
+        </p>
+      </div>
+      <figure class="estacao__foto">
+        <div class="lamina mira">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Detail_of_ogham_in_Dunloe_Ogham_site.jpg/1280px-Detail_of_ogham_in_Dunloe_Ogham_site.jpg" alt="Pedra alta coberta de líquen, com traços gravados ao longo da aresta" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          <span class="mira__canto" aria-hidden="true"></span>
+          <span class="lamina__varre" aria-hidden="true"></span>
+          <span class="mira__dado mira__dado--cima t-dado" aria-hidden="true">Dunloe · Kerry</span>
+        </div>
+        <figcaption class="t-dado">Pedra de ogam de Dunloe, Kerry, Irlanda. Foto HKath74, domínio público (CC0).</figcaption>
+      </figure>
+    </section>
+
+    <section class="estacao estacao--dir" id="torque" data-nome="Torque de Snettisham">
+      <div class="estacao__texto">
+        <span class="t-rotulo">Estação 02 de 04 · peça</span>
+        <h2 class="estacao__titulo t-titulo" data-texto="O Grande Torque de Snettisham">O Grande Torque de Snettisham</h2>
+        {/* O ano conta até 100 quando a estação aparece; o texto inteiro já está no HTML */}
+        <p class="estacao__quando">Enterrado por volta de <b class="numero-vivo" data-valor="100"><span class="contador">100</span></b> a.C.</p>
+        <p>Ouro misturado com prata. Fios de metal reunidos em cordas e torcidos uns sobre os outros; as pontas foram fundidas em molde e soldadas.</p>
+      </div>
+      {torque && (
+        <figure class="estacao__foto">
+          <div class="lamina mira">
+            <img src={torque.imagem_url} alt="Colar rígido de ouro feito de cordas torcidas, com pontas em anel" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <span class="mira__canto" aria-hidden="true"></span>
+            <span class="lamina__varre" aria-hidden="true"></span>
+            {torque.material && <span class="mira__dado mira__dado--cima t-dado" aria-hidden="true">{torque.material}</span>}
+          </div>
+          <figcaption class="t-dado">Museu Britânico, Londres. Foto Ealdgyth, Wikimedia Commons, CC BY-SA. <a href={`/pecas/${torque.id}`}>Ficha da peça</a></figcaption>
+        </figure>
+      )}
+    </section>
+
+    <section class="estacao" id="escudo" data-nome="Escudo de Battersea">
+      <div class="estacao__texto">
+        <span class="t-rotulo">Estação 03 de 04 · peça</span>
+        <h2 class="estacao__titulo t-titulo" data-texto="O Escudo de Battersea">O Escudo de Battersea</h2>
+        <p class="estacao__quando">Idade do Ferro</p>
+        <p>Bronze. Achado no Tâmisa, em Londres. A página do acervo não traz a data exata, então aqui ela também não aparece.</p>
+      </div>
+      {escudo && (
+        <figure class="estacao__foto">
+          <div class="lamina mira">
+            <img src={escudo.imagem_url} alt="Placa de escudo em bronze, alongada, com três medalhões redondos decorados" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <span class="mira__canto" aria-hidden="true"></span>
+            <span class="lamina__varre" aria-hidden="true"></span>
+            <span class="mira__dado mira__dado--cima t-dado" aria-hidden="true">Bronze · Tâmisa, Londres</span>
+          </div>
+          <figcaption class="t-dado">Museu Britânico, Londres. Foto BabelStone, domínio público (CC0). <a href={`/pecas/${escudo.id}`}>Ficha da peça</a></figcaption>
+        </figure>
+      )}
+    </section>
+
+    <section class="estacao estacao--dir" id="livro" data-nome="A biblioteca">
+      <div class="estacao__texto">
+        <span class="t-rotulo">Estação 04 de 04 · biblioteca</span>
+        <h2 class="estacao__titulo t-titulo" data-texto="A biblioteca">A biblioteca</h2>
+        <p>Obras inteiras em domínio público, com o original de um lado e a tradução do outro. Quando a tradução é nossa, está escrito que foi feita com IA.</p>
+        <p>Livro que ainda tem dono vira ficha: quem escreveu, o que traz e onde comprar.</p>
+        <p><a class="botao botao--fio" href="/biblioteca">Abrir a biblioteca <span class="seta" aria-hidden="true">→</span></a></p>
+      </div>
+      {/* No lugar da foto, o tamanho da biblioteca em números do cérebro (contam ao aparecer) */}
+      <dl class="contagem">
+        <div><dt class="t-rotulo">Fontes</dt><dd class="t-gigante numero-vivo" data-valor={fontes.length}><span class="contador">{fontes.length}</span></dd></div>
+        <div><dt class="t-rotulo">Trechos fichados</dt><dd class="t-gigante numero-vivo" data-valor={trechos}><span class="contador">{trechos}</span></dd></div>
+        <div><dt class="t-rotulo">Obras com o texto inteiro</dt><dd class="t-gigante numero-vivo" data-valor={inteiras}><span class="contador">{inteiras}</span></dd></div>
+        <div><dt class="t-rotulo">Lado a lado em português</dt><dd class="t-gigante numero-vivo" data-valor={ladoALado}><span class="contador">{ladoALado}</span></dd></div>
+        <div><dt class="t-rotulo">Termos no glossário</dt><dd class="t-gigante numero-vivo" data-valor={verbetes}><span class="contador">{verbetes}</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="fim" id="culturas" data-nome="Aulas">
+      <span class="t-rotulo">Fim do fio · escolha</span>
+      <h2 class="estacao__titulo t-titulo" data-texto={`${vivas.length} aulas para começar`}>{vivas.length} aulas para começar</h2>
+      <p class="fim__frase">Cada parágrafo aponta a fonte. Escolha por onde entrar.</p>
+      {/* O fio que "puxa": um risco corre pela linha até o cartão sob o mouse ou o foco */}
+      <div class="fim__fio" aria-hidden="true"><span class="fim__puxa"></span></div>
+      <ul class="fim__culturas">
+        {cursos.map((c) => {
+          const p = imagens.get(c.data.destaque);
+          return (
+            <li>
+              <a class="cartao" href={`/${c.id}`}>
+                {p && (
+                  <span class="lamina mira">
+                    <img src={p.imagem_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                    <span class="mira__canto" aria-hidden="true"></span>
+                    <span class="lamina__varre" aria-hidden="true"></span>
+                  </span>
+                )}
+                <span class="cartao__texto">
+                  <span class="t-rotulo">Cultura {c.data.numero} · {c.data.regiao} · {quantas(c.id)} aulas</span>
+                  <span class="cartao__nome t-titulo">{c.data.cultura}</span>
+                  <span class="cartao__chamada">{c.data.chamada}</span>
+                  {p && <span class="t-dado">Peça em destaque: {p.titulo}</span>}
+                  <span class="botao botao--fio" aria-hidden="true">Entrar <span class="seta">→</span></span>
                 </span>
-              )}
-              <span>
-                <span class="t-rotulo">Cultura {c.data.numero} · {c.data.regiao} · {quantas(c.id)} aulas</span>
-                <h2 class="t-titulo">{c.data.cultura}</h2>
-                <p>{c.data.chamada}</p>
-                <span class="botao botao--fio" aria-hidden="true">Entrar <span class="seta">→</span></span>
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   </div>
 </Base>
+
+<script>
+  import "../scripts/abertura.ts";
+</script>

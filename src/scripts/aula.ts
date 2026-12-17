@@ -3,6 +3,7 @@
 // mudar de forma, e o CSS só empilha cartas, esconde abas etc. quando ela está lá. Se este script não rodar,
 // a aula continua inteira e legível.
 // Nada é buscado na internet: os trechos da gaveta estão em <template> na própria página.
+import { contar, prepararContagem } from "./contar.ts";
 import { decifrar } from "./decifrar.ts";
 
 const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -360,29 +361,17 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ═══ aparece ao entrar na tela; o número conta ═══
-function contar(el: HTMLElement) {
-  if (el.dataset.contou) return;
-  el.dataset.contou = "1";
-  const alvo = Number(el.dataset.valor);
-  const contador = el.querySelector(".contador");
+// A contagem mora em contar.ts (a abertura usa a mesma); aqui os riscos do fio acendem junto com o número.
+function contarNumero(el: HTMLElement) {
   const tracos = todos("i", el);
-  let n = reduzir ? alvo : 0;
-  const passo = () => {
-    if (contador) contador.textContent = n.toLocaleString("pt-BR");
-    for (const t of tracos.slice(0, Math.round((n / (alvo || 1)) * tracos.length))) t.classList.add("on");
-    if (n < alvo) {
-      n = Math.min(alvo, n + Math.max(1, Math.round(alvo / 24)));
-      setTimeout(passo, 55);
-    }
-  };
-  passo();
+  contar(el, (fracao) => {
+    for (const t of tracos.slice(0, Math.round(fracao * tracos.length))) t.classList.add("on");
+  });
 }
 const numeros = todos("[data-numero]");
 for (const el of numeros) {
   el.classList.add("ligado");
-  // Começa do zero só quando vai contar: quem chega pelo link direto não vê "0" parado.
-  const contador = el.querySelector(".contador");
-  if (contador && !reduzir) contador.textContent = "0";
+  prepararContagem(el);
 }
 const olho = new IntersectionObserver(
   (itens) => {
@@ -390,7 +379,7 @@ const olho = new IntersectionObserver(
       if (!it.isIntersecting) continue;
       const el = it.target as HTMLElement;
       if (el.classList.contains("decifra")) decifrar(el);
-      if (el.dataset.numero !== undefined) contar(el);
+      if (el.dataset.numero !== undefined) contarNumero(el);
       el.classList.add("visto");
       olho.unobserve(el);
     }

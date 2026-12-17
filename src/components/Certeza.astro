@@ -1,0 +1,16 @@
+---
+// A marca de certeza da identidade "O fio": três riscos sobre uma linha, acesos conforme o nível
+// (3 = atestado, 2 = hipótese, 1 = tradição), sempre com a palavra ao lado: a cor nunca é a única pista.
+// Usada na gaveta da aula, na ficha da fonte e na abertura. O desenho mora em ogma.css (.certeza).
+import { CERTEZA, type Certeza as Nivel } from "../lib/cerebro.ts";
+
+interface Props {
+  nivel: Nivel | null;
+  // Texto que acompanha os riscos. Sem ele, vai só o nome do nível ("Atestado").
+  texto?: string;
+  classe?: string;
+}
+const { nivel, texto, classe } = Astro.props;
+const n = nivel ? CERTEZA[nivel].riscos : 0;
+---
+<span class:list={["certeza", classe]} data-n={n}><span class="certeza__riscos" aria-hidden="true"><i></i><i></i><i></i></span>{texto ?? (nivel ? CERTEZA[nivel].nome : "Sem nível de certeza")}</span>

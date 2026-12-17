@@ -3,23 +3,22 @@
 // (não aparece nem é lido até o clique). O script da aula copia o template certo para a gaveta e a abre.
 // Sem JavaScript, a citação é um link para o mesmo trecho na biblioteca, e nada disto é usado.
 import type { Contexto } from "../../lib/contexto.ts";
+import { CERTEZA } from "../../lib/cerebro.ts";
 import { idiomaDoRotulo, trechoGaveta } from "../../lib/vivas.ts";
+import Certeza from "../Certeza.astro";
 
 interface Props {
   citacoes: { fonte: string; lugar: string }[];
   ctx: Contexto;
 }
 const { citacoes, ctx } = Astro.props;
-// Certeza em riscos: 3 = atestado, 2 = hipótese, 1 = tradição (as palavras de docs/metodo-de-pesquisa.md).
-const CERTEZA = {
-  atestado: [3, "atestado: está nas fontes antigas ou na arqueologia"],
-  hipotese: [2, "hipótese: interpretação de estudioso, ainda discutida"],
-  tradicao: [1, "tradição: lenda ou tradição escrita séculos depois"],
-} as const;
+// Na gaveta a certeza vem por extenso: "atestado: está nas fontes antigas ou na arqueologia".
+const porExtenso = (nivel: keyof typeof CERTEZA) =>
+  `${CERTEZA[nivel].nome.toLowerCase()}: ${CERTEZA[nivel].explica.charAt(0).toLowerCase()}${CERTEZA[nivel].explica.slice(1, -1)}`;
 const notas = citacoes.map((c) => {
   const t = trechoGaveta(c.fonte, c.lugar);
-  const [n, nome] = t?.certeza ? CERTEZA[t.certeza] : [0, "sem nível de certeza"];
-  return { ...c, f: ctx.fonte(c.fonte), t, n, nome, principal: t?.traducao ?? t?.citacoes[0]?.texto ?? null };
+  const nome = t?.certeza ? porExtenso(t.certeza) : "sem nível de certeza";
+  return { ...c, f: ctx.fonte(c.fonte), t, nome, principal: t?.traducao ?? t?.citacoes[0]?.texto ?? null };
 });
 // "Latim (Perseus, edição Oxford 1914)" → "Ver o latim"
 const verOriginal = (rotulo: string | null) => (rotulo ? `Ver o ${rotulo.split(" (")[0].toLowerCase()}` : "Ver o original");
@@ -31,7 +30,7 @@ const verOriginal = (rotulo: string | null) => (rotulo ? `Ver o ${rotulo.split("
     <span class="t-dado">{x.f?.titulo} · {x.lugar}{x.f?.ano !== undefined && ` · ${x.f.ano}`}</span>
     <p class="traducao">{x.principal ? `“${x.principal}”` : "Trecho não encontrado no fichamento."}</p>
     {x.t?.sustenta && <p class="gaveta__sustenta"><b>O que o trecho sustenta:</b> {x.t.sustenta}</p>}
-    <span class="certeza t-dado" data-n={x.n}><span class="certeza__riscos" aria-hidden="true"><i></i><i></i><i></i></span>{x.nome}</span>
+    <Certeza nivel={x.t?.certeza ?? null} texto={x.nome} classe="t-dado" />
     {x.t?.traducao && x.t.citacoes.map((q) => (
       <details>
         <summary>{verOriginal(q.rotulo)}</summary>

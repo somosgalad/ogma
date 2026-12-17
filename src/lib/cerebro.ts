@@ -43,11 +43,12 @@ export function ancora(local: string): string {
 
 export type Certeza = "atestado" | "hipotese" | "tradicao";
 
-// O que cada nível quer dizer, nas palavras de docs/metodo-de-pesquisa.md.
-export const CERTEZA: Record<Certeza, { nome: string; explica: string }> = {
-  atestado: { nome: "Atestado", explica: "Está nas fontes antigas ou na arqueologia." },
-  hipotese: { nome: "Hipótese", explica: "Interpretação de estudioso, ainda discutida." },
-  tradicao: { nome: "Tradição", explica: "Lenda ou tradição escrita séculos depois." },
+// O que cada nível quer dizer, nas palavras de docs/metodo-de-pesquisa.md, e quantos riscos ele ganha
+// na marca de certeza da identidade (3 = atestado, 2 = hipótese, 1 = tradição: forma + palavra, nunca só cor).
+export const CERTEZA: Record<Certeza, { nome: string; explica: string; riscos: 1 | 2 | 3 }> = {
+  atestado: { nome: "Atestado", explica: "Está nas fontes antigas ou na arqueologia.", riscos: 3 },
+  hipotese: { nome: "Hipótese", explica: "Interpretação de estudioso, ainda discutida.", riscos: 2 },
+  tradicao: { nome: "Tradição", explica: "Lenda ou tradição escrita séculos depois.", riscos: 1 },
 };
 
 export const CATEGORIA = {
