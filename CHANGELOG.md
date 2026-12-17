@@ -4,6 +4,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Cad
 
 ## [Não lançado]
 
+## [1.1.0] — 17/12/2026 · Identidade "O fio" e duas culturas (#44)
+O protótipo aprovado pela dona virou o site inteiro.
+### Conteúdo
+- Aulas vivas: 15 dos celtas (4 novas: o ogam, o Outro Mundo, o estilo La Tène e o tempo sagrado) e 10 dos egípcios, a segunda cultura. Cada frase com a fonte e o nível de certeza; as travas barram frase sem fonte.
+- 74 fontes, 75 termos no glossário e 93 imagens com licença conferida.
+- Vídeos curtos nas aulas (TED-Ed e Museu Britânico), carregados só depois do clique, por youtube-nocookie.
+### Site
+- Identidade "O fio" em todas as páginas e escolha da cultura na abertura e no menu.
+- Abertura sem 3D, com efeitos leves (pedido da dona): parallax, números gigantes, faixas com as fontes, lente na grade, lupa nas fotos e "Ogma" que vira ogam perto do mouse. Medida a 60 quadros por segundo; com "reduzir movimento" fica parada e completa. A cena 3D (decisão 0005) saiu.
+- Política de privacidade: seção "Vídeos das aulas" (miniaturas de i.ytimg.com e vídeo do YouTube só com clique). CSP ajustada.
+- Favicon.
+
 ## [1.0.0] — 08/12/2026 · Fase 5 (Versão 1.0)
 O tamanho combinado para a 1.0 em `docs/objetivo.md`, cumprido: 6 aulas, 30 fontes fichadas, 60 imagens reais, glossário inicial e obras completas (a Viagem de Bran inteira, traduzida; as demais com o texto completo a um clique, decisão da dona em 08/12).
 ### Conteúdo
