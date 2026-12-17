@@ -1,0 +1,13 @@
+id: met-552874-amuleto-ibis
+titulo: "Amuleto de íbis"
+titulo_original: "Ibis Amulet"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "400–30 a.C. (Período Ptolomaico; o museu indica Dinastias 26–30)"
+acervo: "The Metropolitan Museum of Art, Nova York · Gift of Joseph W. Drexel, 1889"
+link: https://www.metmuseum.org/art/collection/search/552874
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/89.2.339_acc.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/552874
+material: "Vidro"
+fontes: [acervo-met-egito]

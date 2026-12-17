@@ -71,6 +71,11 @@
   .modulo .aulas { margin: 0; }
   .modulo .aulas li:last-child .aula { border-bottom: 0; }
   .aula[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  /* seletor de cultura: a atual ganha o fio embaixo */
+  .culturas { display: flex; gap: 22px; margin-bottom: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .culturas a { color: var(--nevoa); text-decoration: none; padding-bottom: 6px; border-bottom: 1px solid transparent; }
+  .culturas a:hover { color: var(--gelo); }
+  .culturas a[aria-current="page"] { color: var(--gelo); border-bottom-color: var(--sinal); }
 
   /* ——— índice das aulas ——— */
   .secao-cabeca { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid var(--risco); }
@@ -121,9 +126,10 @@
   <div class="tela">
     <section class="cultura"><div class="cultura__grade" aria-hidden="true"></div>
       <div>
-        <span class="t-rotulo">Cultura 01 · Europa · 6 aulas · 30 fontes fichadas</span>
-        <h1 class="t-gigante" id="titulo-cultura" data-texto="Os celtas">Os celtas</h1>
-        <p class="chamada">Quem foram, no que acreditavam e como sabemos. Cada frase traz a fonte ao lado.</p>
+        <nav class="culturas" id="culturas" aria-label="Culturas"></nav>
+        <span class="t-rotulo" id="rotulo-cultura"></span>
+        <h1 class="t-gigante" id="titulo-cultura"></h1>
+        <p class="chamada" id="chamada"></p>
         <div class="acoes">
           <button class="botao botao--destaque" data-aula="2">Continuar: Druidas <span class="seta">→</span></button>
           <button class="botao botao--fio" data-aula="1">Começar do início</button>
@@ -131,8 +137,8 @@
       </div>
       <figure class="destaque" style="margin:0">
         <div class="lamina viva mira"><span class="mira__canto" aria-hidden="true"></span><span class="selo">Peça em destaque</span>
-          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Gundestrup_cauldron_-_F.I.4277.jpg/960px-Gundestrup_cauldron_-_F.I.4277.jpg" alt="Caldeirão de Gundestrup"><span class="lamina__varre"></span></div>
-        <figcaption class="destaque__info"><b>Caldeirão de Gundestrup</b><span class="t-dado">Wikimedia Commons</span></figcaption>
+          <img id="destaque-img" src="" alt=""><span class="lamina__varre"></span></div>
+        <figcaption class="destaque__info"><b id="destaque-nome"></b><span class="t-dado" id="destaque-acervo"></span></figcaption>
       </figure>
     </section>
 
@@ -150,16 +156,20 @@
 </main>
 
 <script type="module">
-// Tela inicial da cultura: lê a estrutura do curso (curso.json) e cada aula (aulas/<id>.json).
+// Tela inicial da cultura (?c=celtas, ?c=egipcios): lê cursos/<cultura>.json e cada aula (aulas/<id>.json).
 import { ogam, escreverOgam, decifrar } from './ogam.js';
 escreverOgam();
-decifrar(document.getElementById('titulo-cultura'));
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // tenta de novo uma vez: o servidor simples da prévia às vezes derruba um pedido quando chegam muitos juntos,
 // e a aula aparecia como "Em preparo" sem estar. 404 (aula que não existe) não repete.
 const busca = (u) => fetch(u).then((r) => (r.ok ? r.json() : r.status === 404 ? null : Promise.reject(r.status)));
 const carrega = (u) => busca(u).catch(() => new Promise((ok) => setTimeout(ok, 300)).then(() => busca(u))).catch(() => null);
-const [CURSO, IMAGENS] = await Promise.all([carrega('curso.json'), carrega('dados/imagens.json')]);
+// a cultura vem do endereço (?c=egipcios); cada uma tem o seu arquivo em cursos/
+const CULTURAS = [['celtas', 'Os celtas'], ['egipcios', 'Os egípcios']];
+const pedida = new URLSearchParams(location.search).get('c');
+const cultura = CULTURAS.some(([c]) => c === pedida) ? pedida : 'celtas';
+const comC = (u) => `${u}${u.includes('?') ? '&' : '?'}c=${cultura}`;
+const [CURSO, IMAGENS] = await Promise.all([carrega(`cursos/${cultura}.json`), carrega('dados/imagens.json')]);
 const todas = CURSO.modulos.flatMap((m) => m.aulas.map((a) => ({ ...a, modulo: m })));
 const dados = await Promise.all(todas.map((a) => carrega(`aulas/${a.id}.json`)));
 todas.forEach((a, i) => {
@@ -168,13 +178,21 @@ todas.forEach((a, i) => {
   if (d) { a.titulo = d.titulo; a.resumo = d.resumo; a.min = d.minutos; a.foto = IMAGENS[d.peca_capa]?.url; a.citas = (JSON.stringify(d).match(/\[\[fonte:|"cita":/g) || []).length; }
 });
 // demonstração do progresso: quem segue a trilha leu o módulo I e parou em Druidas (1ª aula do módulo II)
-const ATUAL = '02-druidas';
-const iAtual = todas.findIndex((a) => a.id === ATUAL);
-todas.forEach((a, i) => { a.n = i + 1; a.estado = i < iAtual ? 'lida' : i === iAtual ? 'atual' : ''; });
-const href = (a) => (a.pronta ? `aula.html?a=${a.id}` : '#');
-document.querySelector('.cultura .t-rotulo').textContent = `Cultura 01 · Europa · ${CURSO.modulos.length} módulos · ${todas.length} aulas`;
+const iAtual = Math.max(0, todas.findIndex((a) => a.id === CURSO.atual)); // sem "atual": começa na primeira
+todas.forEach((a, i) => { a.n = i + 1; a.estado = CURSO.atual ? (i < iAtual ? 'lida' : i === iAtual ? 'atual' : '') : ''; });
+const href = (a) => (a.pronta ? comC(`aula.html?a=${a.id}`) : '#');
+// capa da cultura: tudo vem do arquivo dela
+document.title = `Ogma · ${CURSO.cultura}`;
+document.getElementById('culturas').innerHTML = CULTURAS.map(([c, nome]) => `<a href="plataforma.html?c=${c}" ${c === cultura ? 'aria-current="page"' : ''}>${esc(nome)}</a>`).join('');
+document.getElementById('rotulo-cultura').textContent = `Cultura ${CURSO.numero} · ${CURSO.regiao} · ${CURSO.modulos.length} módulos · ${todas.length} aulas`;
+const h1 = document.getElementById('titulo-cultura'); h1.textContent = CURSO.cultura; h1.dataset.texto = CURSO.cultura; decifrar(h1);
+document.getElementById('chamada').textContent = CURSO.chamada;
+// peça de destaque: a escolhida no arquivo da cultura; sem escolha, a capa da primeira aula pronta
+const pecaCapa = IMAGENS[CURSO.destaque] || IMAGENS[dados.find((d) => d?.peca_capa)?.peca_capa];
+if (pecaCapa) { const im = document.getElementById('destaque-img'); im.src = pecaCapa.url; im.alt = pecaCapa.titulo; document.getElementById('destaque-nome').textContent = pecaCapa.titulo; document.getElementById('destaque-acervo').textContent = (pecaCapa.acervo || '').split(/[·,]/)[0]; }
+else document.querySelector('.destaque').hidden = true;
 document.getElementById('resumo-curso').textContent = `${todas.length} aulas · ${todas.filter((a) => a.pronta).reduce((s, a) => s + (a.min || 0), 0)} min no total`;
-document.querySelector('[data-aula="2"]').outerHTML = `<a class="botao botao--destaque" href="${href(todas[iAtual])}">Continuar: ${esc(todas[iAtual].titulo)} <span class="seta">→</span></a>`;
+document.querySelector('[data-aula="2"]').outerHTML = CURSO.atual ? `<a class="botao botao--destaque" href="${href(todas[iAtual])}">Continuar: ${esc(todas[iAtual].titulo)} <span class="seta">→</span></a>` : '';
 document.querySelector('[data-aula="1"]').outerHTML = `<a class="botao botao--fio" href="${href(todas[0])}">Começar do início</a>`;
 
 // ——— o fio: cada módulo é um trecho, cada aula um risco ———
@@ -211,12 +229,14 @@ document.getElementById('modulos').innerHTML = CURSO.modulos.map((m) => `
   </section>`).join('');
 
 // ——— peças: seis do acervo ———
-const PECAS = ['commons-grande-torque-snettisham', 'commons-capacete-agris-lamiot', 'commons-pedra-turoe', 'commons-jarros-basse-yutz', 'commons-escudo-battersea', 'met-464811-moeda-parisii'];
+const PECAS = CURSO.pecas || [];
+const linkPecas = CURSO.aula_pecas ? comC(`aula.html?a=${CURSO.aula_pecas}`) : '#';
 document.getElementById('pecas').innerHTML = PECAS.filter((p) => IMAGENS[p]).map((p) => `
-  <a href="aula.html?a=11-arte-em-objetos" class="lamina"><img src="${IMAGENS[p].url}" alt="${esc(IMAGENS[p].titulo)}" loading="lazy"><span class="lamina__varre"></span>
+  <a href="${linkPecas}" class="lamina"><img src="${IMAGENS[p].url}" alt="${esc(IMAGENS[p].titulo)}" loading="lazy"><span class="lamina__varre"></span>
   <span class="peca__legenda"><b>${esc(IMAGENS[p].titulo)}</b><span class="t-dado">${esc((IMAGENS[p].acervo || '').split(/[·,]/)[0])}</span></span></a>`).join('');
-document.querySelector('.secao-cabeca a[href="#"]').href = 'aula.html?a=11-arte-em-objetos';
-document.querySelector('.secao-cabeca a').textContent = `Ver as ${Object.keys(IMAGENS).length} →`;
+const verPecas = document.querySelector('.secao-cabeca a[href="#"]');
+if (PECAS.length) { verPecas.href = linkPecas; verPecas.textContent = `Ver as ${Object.keys(IMAGENS).length} →`; }
+else verPecas.closest('.secao-cabeca').hidden = true; // cultura sem vitrine ainda
 </script>
 </body>
 </html>

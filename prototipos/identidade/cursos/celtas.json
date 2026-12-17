@@ -1,5 +1,20 @@
 {
+  "slug": "celtas",
   "cultura": "Os celtas",
+  "numero": "01",
+  "regiao": "Europa",
+  "chamada": "Quem foram, no que acreditavam e como sabemos. Cada frase traz a fonte ao lado.",
+  "destaque": "commons-gundestrup-caldeirao",
+  "atual": "02-druidas",
+  "aula_pecas": "11-arte-em-objetos",
+  "pecas": [
+    "commons-grande-torque-snettisham",
+    "commons-capacete-agris-lamiot",
+    "commons-pedra-turoe",
+    "commons-jarros-basse-yutz",
+    "commons-escudo-battersea",
+    "met-464811-moeda-parisii"
+  ],
   "modulos": [
     {
       "n": "I",

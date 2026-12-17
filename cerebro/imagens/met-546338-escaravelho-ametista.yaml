@@ -1,0 +1,13 @@
+id: met-546338-escaravelho-ametista
+titulo: "Escaravelho"
+titulo_original: "Scarab"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1981–1640 a.C. (Médio Império, Dinastias 12–13)"
+acervo: "The Metropolitan Museum of Art, Nova York · Rogers Fund, 1933"
+link: https://www.metmuseum.org/art/collection/search/546338
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/LC-33_1_55_EGDP032990.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/546338
+material: "Ametista"
+fontes: [acervo-met-egito]

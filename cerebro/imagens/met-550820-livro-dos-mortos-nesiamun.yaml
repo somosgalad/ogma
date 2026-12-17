@@ -1,0 +1,13 @@
+id: met-550820-livro-dos-mortos-nesiamun
+titulo: "Livro dos Mortos de Nesiamun"
+titulo_original: "Nesiamun's Book of the Dead"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1080–945 a.C. (Terceiro Período Intermediário, Dinastia 21)"
+acervo: "The Metropolitan Museum of Art, Nova York · Rogers Fund, 1926"
+link: https://www.metmuseum.org/art/collection/search/550820
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/LC-26_2_51_EGDP026757-6761-Stitched.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/550820
+material: "Papiro, tinta"
+fontes: [acervo-met-egito]

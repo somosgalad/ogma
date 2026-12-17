@@ -8,11 +8,14 @@ const $ = (s, r = document) => r.querySelector(s);
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 const idAula = params.get('a') || '02-druidas';
+// a cultura vem do endereço (?c=egipcios); só letras minúsculas, para não virar caminho de arquivo
+const cultura = /^[a-z]+$/.test(params.get('c') || '') ? params.get('c') : 'celtas';
+const comC = (u) => `${u}${u.includes('?') ? '&' : '?'}c=${cultura}`;
 const busca = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
 // tenta de novo uma vez: o servidor simples da prévia às vezes derruba um pedido quando chegam muitos juntos
 const carrega = (u) => busca(u).catch(() => new Promise((ok) => setTimeout(ok, 300)).then(() => busca(u)));
 const [CURSO, AULA, FONTES, IMAGENS, GLOSSARIO] = await Promise.all([
-  carrega('curso.json'), carrega(`aulas/${idAula}.json`), carrega('dados/fontes.json'), carrega('dados/imagens.json'), carrega('dados/glossario.json'),
+  carrega(`cursos/${cultura}.json`), carrega(`aulas/${idAula}.json`), carrega('dados/fontes.json'), carrega('dados/imagens.json'), carrega('dados/glossario.json'),
 ]);
 
 // ═══ texto com citações: "[[fonte:id, lugar]]" vira botão; "**x**" vira negrito ═══
@@ -33,6 +36,7 @@ const aqui = todas[pos];
 const proxima = todas[pos + 1];
 document.title = `${AULA.titulo} · Ogma`;
 $('#barra-rotulo').textContent = `${CURSO.cultura} · Módulo ${aqui.modulo.n} · Aula ${String(pos + 1).padStart(2, '0')}`;
+document.querySelectorAll('a[href="plataforma.html"]').forEach((l) => { l.href = comC('plataforma.html'); }); // a barra volta para a cultura certa
 
 // ═══ cabeça de bloco (rótulo numerado, título que decifra, texto de entrada) ═══
 let nBloco = 0;
@@ -126,8 +130,8 @@ let html = blocos.map((b) => BLOCOS[b.tipo](b)).join('');
 const ap = AULA.aprofundar;
 html += `<section class="fim"><span class="t-rotulo">Aula concluída</span>
   <div class="fim__fio" aria-hidden="true">${todas.map((_, i) => `<i class="${i === pos ? 'agora' : i < pos ? 'lida' : ''}"></i>`).join('')}</div>
-  ${proxima ? `<a class="fim__proxima" href="aula.html?a=${proxima.id}"><span class="t-dado">Próxima · Módulo ${proxima.modulo.n} · ${esc(proxima.modulo.titulo)}</span><b class="t-titulo">${esc(proxima.titulo)}</b><span class="botao botao--destaque">Continuar <span class="seta">→</span></span></a>`
-    : `<a class="fim__proxima" href="plataforma.html"><span class="t-dado">Você chegou ao fim de ${esc(CURSO.cultura)}</span><b class="t-titulo">Voltar ao início</b><span class="botao botao--destaque">Início <span class="seta">→</span></span></a>`}
+  ${proxima ? `<a class="fim__proxima" href="${comC(`aula.html?a=${proxima.id}`)}"><span class="t-dado">Próxima · Módulo ${proxima.modulo.n} · ${esc(proxima.modulo.titulo)}</span><b class="t-titulo">${esc(proxima.titulo)}</b><span class="botao botao--destaque">Continuar <span class="seta">→</span></span></a>`
+    : `<a class="fim__proxima" href="${comC('plataforma.html')}"><span class="t-dado">Você chegou ao fim de ${esc(CURSO.cultura)}</span><b class="t-titulo">Voltar ao início</b><span class="botao botao--destaque">Início <span class="seta">→</span></span></a>`}
   ${ap ? `<details class="fim__aprofundar"><summary>Para aprofundar: ${esc(ap.titulo)} (${esc(ap.duracao)})</summary>
     <div class="video video--pequeno" data-video="${esc(ap.id)}">${capaVideo(ap, `Tocar ${ap.titulo}`)}
     <div class="video__info"><b>${esc(ap.titulo)}</b><span class="t-dado">${esc(ap.canal)} · ${esc(ap.inscritos)} de inscritos · ${esc(ap.duracao)} · ${esc(ap.idioma || 'em inglês')}</span></div></div></details>` : ''}

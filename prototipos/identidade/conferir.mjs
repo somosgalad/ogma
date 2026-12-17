@@ -7,7 +7,9 @@ import { execFileSync } from 'node:child_process';
 const PASTA = import.meta.dirname;
 execFileSync('node', [path.join(PASTA, 'gerar-dados.mjs')], { stdio: 'ignore' }); // dados sempre frescos do cérebro
 const ler = (a) => JSON.parse(fs.readFileSync(path.join(PASTA, a), 'utf8'));
-const FONTES = ler('dados/fontes.json'), IMAGENS = ler('dados/imagens.json'), GLOSS = ler('dados/glossario.json'), CURSO = ler('curso.json');
+const FONTES = ler('dados/fontes.json'), IMAGENS = ler('dados/imagens.json'), GLOSS = ler('dados/glossario.json');
+// uma cultura por arquivo em cursos/ (celtas.json, egipcios.json...): confere as aulas de todas
+const CURSOS = fs.readdirSync(path.join(PASTA, 'cursos')).filter((n) => n.endsWith('.json')).map((n) => ler(`cursos/${n}`));
 const so = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const comVideos = process.argv.includes('--videos');
 
@@ -17,7 +19,7 @@ const OBRIGA = {
   tempo: ['marcos'], termos: ['termos'], cena: ['titulo'], vira: ['antes', 'agora'], texto: ['paragrafos'],
 };
 let total = 0;
-const ids = CURSO.modulos.flatMap((m) => m.aulas.map((a) => a.id)).filter((id) => !so || id === so);
+const ids = CURSOS.flatMap((C) => C.modulos).flatMap((m) => m.aulas.map((a) => a.id)).filter((id) => !so || id === so);
 for (const id of ids) {
   const erros = [];
   const arq = path.join(PASTA, 'aulas', `${id}.json`);
