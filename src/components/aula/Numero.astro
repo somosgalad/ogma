@@ -14,7 +14,8 @@ const riscos = Math.min(Math.max(b.valor, 0), 40);
 ---
 <section class="numero" data-numero data-valor={b.valor}>
   <div class="numero__fio" aria-hidden="true"><span>{Array.from({ length: riscos }, () => <i></i>)}</span></div>
-  <b class="t-gigante">{b.antes}<span class="contador">{b.valor.toLocaleString("pt-BR")}</span>{b.unidade && ` ${b.unidade}`}</b>
-  {/* espaço de propósito: sem ele a busca (Pagefind) junta o número e o texto ("0textos") */}{" "}
+  {/* o número mora num <p> próprio: a busca (Pagefind) só põe espaço entre blocos, e sem isso juntava
+      o número e o texto ("0textos") */}
+  <p class="numero__valor"><b class="t-gigante">{b.antes}<span class="contador">{b.valor.toLocaleString("pt-BR")}</span>{b.unidade && ` ${b.unidade}`}</b></p>
   <p set:html={ctx.txt(b.texto)} />
 </section>

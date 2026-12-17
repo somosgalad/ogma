@@ -1,11 +1,14 @@
 ---
 // Página para endereço que não existe.
 import Base from "../layouts/Base.astro";
-import "../styles/leitura.css"; // páginas de leitura: ainda com o desenho antigo nas cores novas
+import { ogam } from "../lib/ogam.ts";
+import "../styles/leitura.css"; // páginas de leitura na identidade "O fio"
 ---
 <Base titulo="Página não encontrada">
   <div class="pagina">
   <header class="cabeca">
+  {/* o fio interrompido: a linha para e a marca fica solta (só enfeite, o leitor de tela pula) */}
+  <p class="perdido" aria-hidden="true"><i></i><span>{ogam("ogma")}</span><i></i></p>
   <h1>Página não encontrada</h1>
   <p class="resumo">Esse endereço não existe (ou ainda não existe) no Ogma.</p>
   </header>
