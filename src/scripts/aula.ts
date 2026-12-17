@@ -300,6 +300,11 @@ document.addEventListener("click", (e) => {
   f.title = (capa.getAttribute("aria-label") ?? "Vídeo").replace(/^Tocar (o vídeo )?/, "");
   f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   f.referrerPolicy = "strict-origin-when-cross-origin";
+  // Camada extra (Ares, 17/12/2026): o player não consegue trocar a página do Ogma nem abrir nada sem clique
+  f.setAttribute(
+    "sandbox",
+    "allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox",
+  );
   capa.replaceWith(f);
   f.focus();
 });

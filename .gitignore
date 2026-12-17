@@ -1,5 +1,6 @@
 # dependências e saídas geradas (recriadas por npm install e npm run build)
-node_modules/
+# sem barra: aqui node_modules pode ser um atalho para outra pasta, e "node_modules/" só pega pasta (Ares, 17/12)
+node_modules
 dist/
 .astro/
 # arquivos do sistema e de ambiente

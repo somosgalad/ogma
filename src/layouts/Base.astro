@@ -39,7 +39,8 @@ const menu = [
     <meta name="theme-color" content="#313c45" />
     <title>{titulo === "Ogma" ? "Ogma" : `${titulo} · Ogma`}</title>
     <meta name="description" content={descricao} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {/* endereço oficial sem ".html" nem "/index": é o que a Cloudflare serve sem redirecionar (Ares, 17/12) */}
+    <link rel="canonical" href={new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site)} />
     {/* ícone da aba: a haste do ogam com três traços (public/favicon.svg) */}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>

@@ -50,6 +50,12 @@ test("HTML cru e link javascript: do Markdown não viram código na página", ()
   assert.doesNotMatch(html, /" onmouseover="/);
 });
 
+test("link que começa com // (outro site disfarçado de interno) vira #", () => {
+  const html = textoCorridoEmHtml("Veja [aqui](//x.example/y) e [ali](/\\x.example) e [certo](/celtas).", () => "");
+  assert.doesNotMatch(html, /x\.example/);
+  assert.match(html, /href="\/celtas"/);
+});
+
 test("obra lado a lado: cada parágrafo traz o inglês e a nossa tradução, verso a verso", () => {
   const trechos = obraLadoALado("imram-brain-meyer-1895");
   assert.equal(trechos.length, 66);
