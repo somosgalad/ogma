@@ -2,6 +2,7 @@
 // Uma peça: foto grande, ficha (data, material, acervo, licença) e, quando houver, notas de estilo para quem desenha.
 import { getCollection, getEntries } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import "../../styles/leitura.css"; // páginas de leitura: ainda com o desenho antigo nas cores novas
 import { LICENCA } from "../../lib/cerebro.ts";
 
 export async function getStaticPaths() {

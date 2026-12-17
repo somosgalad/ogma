@@ -1,0 +1,162 @@
+/* Páginas de leitura (biblioteca, obras, peças, glossário, busca, como pesquisamos, privacidade, 404).
+   Veio do base.css antigo, com as cores trocadas pelos nomes da identidade "O fio" (ogma.css):
+   o texto é --gelo, o acento frio é --sinal, o fundo é --fundo e as linhas são --risco.
+   Outra etapa vai repaginar estas páginas; por ora elas só vestem as cores e as letras novas.
+   Cada página dessas importa este arquivo (as aulas e a página da cultura não precisam dele). */
+
+/* ---------- Páginas de leitura ---------- */
+.pagina { max-width: 1200px; margin: 0 auto; padding: 9vh 4vw 12vh; }
+.cabeca { max-width: 46rem; margin-bottom: 64px; }
+.cabeca h1, .titulo {
+  font-family: var(--letra); font-stretch: 112%; font-weight: 440;
+  font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 0.98; letter-spacing: -0.025em;
+  margin: 0 0 22px; text-wrap: balance;
+}
+.cabeca .resumo { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.45; color: #cdd2d0; margin: 0; max-width: 38ch; }
+.cabeca .onde { color: var(--sinal); font-size: 15px; margin: 0 0 18px; }
+.onde { color: var(--sinal); font-size: 15px; margin: 0 0 18px; }
+.onde a { text-decoration: none; }
+
+/* Texto corrido: medida de leitura confortável */
+.texto { max-width: 40rem; font-size: 19px; line-height: 1.72; }
+.texto h2 {
+  font-family: var(--letra); font-stretch: 108%; font-weight: 480;
+  font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.01em;
+  margin: 3.2em 0 0.8em; text-wrap: balance;
+}
+.texto h2:first-child { margin-top: 0; }
+.texto p, .texto ul, .texto ol { margin: 0 0 1.15em; }
+.texto blockquote { margin: 1.4em 0 1.4em 1.2em; color: #cdd2d0; }
+
+/* Lista de títulos (aulas, fontes): uma linha por item, sem caixas */
+.indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--risco); }
+.indice li { border-bottom: 1px solid var(--risco); }
+.indice a {
+  display: grid; grid-template-columns: 4.5rem 1fr; gap: 6px 24px; padding: 26px 0;
+  text-decoration: none; transition: background 0.2s;
+}
+.indice a:hover { background: #ffffff06; }
+.indice .num { font-family: var(--letra); font-stretch: 112%; color: var(--sinal); font-size: 1.1rem; padding-top: 0.25em; }
+.indice .nome { font-family: var(--letra); font-stretch: 108%; font-weight: 460; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; }
+.indice .sobre { grid-column: 2; color: var(--nevoa); max-width: 60ch; font-size: 16px; line-height: 1.5; }
+/* Palavra comprida (nome em irlandês, endereço) quebra em vez de vazar a tela no celular */
+.indice .nome, .indice .sobre { min-width: 0; overflow-wrap: anywhere; }
+.indice.sem-num a { grid-template-columns: 1fr; }
+.indice.sem-num .sobre { grid-column: 1; }
+
+.secao-titulo {
+  font-family: var(--letra); font-stretch: 108%; font-weight: 480; font-size: 1.5rem;
+  margin: 72px 0 18px;
+}
+
+/* Ficha técnica (fonte, peça) */
+.ficha { display: grid; grid-template-columns: 11rem 1fr; gap: 10px 24px; margin: 0 0 48px; max-width: 46rem; font-size: 16px; }
+.ficha dt { color: var(--nevoa); }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Trecho fichado: original, tradução e o que ele sustenta */
+.trecho { max-width: 46rem; padding: 36px 0; border-top: 1px solid var(--risco); scroll-margin-top: 90px; }
+.trecho h3 { font-family: var(--letra); font-stretch: 108%; font-weight: 500; font-size: 1.2rem; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.trecho blockquote { margin: 0 0 16px; color: #cdd2d0; font-size: 16px; }
+.trecho blockquote p { margin: 0 0 10px; }
+.trecho ul { padding-left: 1.1em; margin: 0; }
+.trecho li { margin-bottom: 10px; }
+.trecho:target { background: linear-gradient(90deg, #9cc3dc0d, transparent 70%); }
+
+/* Selo de certeza: palavra + forma, nunca só a cor */
+.certeza { display: inline-flex; align-items: center; gap: 8px; font-family: var(--letra); font-size: 14px; font-weight: 500; color: var(--gelo); }
+.certeza::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--sinal); }
+.certeza.atestado::before { background: var(--sinal); }
+.certeza.hipotese::before { background: linear-gradient(90deg, var(--sinal) 50%, transparent 50%); }
+.certeza.tradicao::before { border-style: dashed; }
+
+.nota { color: var(--nevoa); font-size: 15px; max-width: 46rem; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .pagina { padding: 6vh 20px 10vh; }
+  .texto { font-size: 18px; }
+  .indice a { grid-template-columns: 2.6rem 1fr; padding: 20px 0; }
+  .ficha { grid-template-columns: 1fr; gap: 2px; }
+  .ficha dd { margin-bottom: 12px; }
+}
+
+.selo-obra { display: inline-block; margin-left: 14px; color: var(--sinal); font-size: 14px; }
+.indice.sem-num .nome { font-size: clamp(1.2rem, 1.9vw, 1.55rem); }
+.indice.sem-num a { padding: 20px 0; }
+.cabeca .titulo-longo { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.cabeca .resumo-largo { max-width: 52ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
+.lista-simples { padding-left: 1.1em; margin: 0; }
+.lista-simples li { margin-bottom: 8px; }
+
+/* ---------- Peças ---------- */
+.galeria { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 48px 28px; }
+.galeria a { display: block; text-decoration: none; }
+.galeria__foto { display: block; aspect-ratio: 4 / 5; background: var(--fundo-fundo); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+.galeria__foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--mola), filter 0.4s; filter: saturate(0.85); }
+.galeria a:hover img { transform: scale(1.03); filter: none; }
+.galeria__nome { display: block; font-family: var(--letra); font-stretch: 106%; font-weight: 480; font-size: 1.1rem; line-height: 1.25; }
+.galeria__data { display: block; color: var(--nevoa); font-size: 14px; margin-top: 4px; }
+.peca { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
+.peca__foto { margin: 0; position: sticky; top: 90px; }
+.peca__foto img { display: block; width: 100%; max-height: 80vh; object-fit: contain; border-radius: 12px; background: var(--fundo-fundo); }
+.peca__foto figcaption { margin-top: 10px; font-size: 15px; }
+.peca__foto figcaption a { color: var(--sinal); }
+.peca .titulo { font-size: clamp(2rem, 4vw, 3.4rem); }
+.peca .ficha { grid-template-columns: 9rem 1fr; }
+@media (max-width: 860px) {
+  .peca { grid-template-columns: 1fr; }
+  .peca__foto { position: static; }
+  /* Espaço guardado para a foto: a ficha não pula para baixo quando ela carrega */
+  .peca__foto img { min-height: 320px; }
+}
+
+/* ---------- Busca ---------- */
+.busca input {
+  width: 100%; max-width: 40rem; padding: 16px 0; margin-top: 8px;
+  font: inherit; font-size: clamp(1.2rem, 2vw, 1.6rem); color: var(--gelo);
+  background: none; border: 0; border-bottom: 2px solid #5f6b73; border-radius: 0;
+  transition: border-color 0.2s;
+}
+/* Dica do campo em --nevoa: 5,4:1 sobre o fundo ardósia */
+.busca input::placeholder { color: var(--nevoa); }
+.busca input:focus { outline: none; border-bottom-color: var(--sinal); box-shadow: 0 2px 0 var(--sinal); }
+.resultados { margin-top: 24px; }
+.resultados:empty { border-top: 0; }
+.resultados .sobre mark { background: none; color: var(--gelo); font-weight: 700; }
+.resultado-tipo { margin-left: 10px; font-family: var(--letra); font-weight: 400; color: var(--sinal); font-size: 14px; white-space: nowrap; }
+.busca input::-webkit-search-cancel-button { -webkit-appearance: none; } /* Esc já limpa o campo */
+
+/* ---------- Obra lado a lado ---------- */
+.obra-aviso { margin: -32px 0 56px; }
+.lado-a-lado { max-width: 72rem; }
+.lado-a-lado__cabeca, .par { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; }
+.lado-a-lado__cabeca { padding-bottom: 14px; border-bottom: 1px solid var(--risco); color: var(--nevoa); font-size: 14px; }
+.lado-a-lado__cabeca span:first-child { grid-column: 2; }
+.par { padding: 26px 0; border-bottom: 1px solid var(--risco); scroll-margin-top: 90px; }
+.par__num { font-family: var(--letra); font-stretch: 108%; color: var(--sinal); font-size: 15px; padding-top: 0.2em; }
+.par__num small { display: block; font-family: var(--letra); color: var(--nevoa); font-size: 13px; }
+.par p { margin: 0; line-height: 1.65; }
+.par__original { color: var(--nevoa); font-size: 16px; }
+.par__traducao { font-size: 18px; }
+.par:target { background: linear-gradient(90deg, #9cc3dc0d, transparent 70%); }
+@media (max-width: 760px) {
+  .lado-a-lado__cabeca { display: none; }
+  .par { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* Explicação do nível de certeza visível ao lado do selo, não só ao passar o mouse */
+.certeza-explica { display: block; margin-top: 4px; color: var(--nevoa); font-size: 14px; font-weight: 400; line-height: 1.45; }
+
+/* ---------- Glossário ---------- */
+.letras { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: -24px 0 48px; font-family: var(--letra); font-stretch: 112%; }
+.letras a { color: var(--sinal); padding: 4px 2px; }
+.glossario dl { margin: 0 0 56px; max-width: 46rem; }
+.verbete { padding: 18px 0; border-top: 1px solid var(--risco); scroll-margin-top: 96px; }
+.verbete dt { font-family: var(--letra); font-stretch: 108%; font-weight: 500; font-size: 1.3rem; margin-bottom: 6px; }
+.verbete .variantes { margin-left: 12px; font-family: var(--letra); font-stretch: 100%; font-weight: 400; font-size: 15px; color: var(--nevoa); font-style: italic; }
+.verbete dd { margin: 0; line-height: 1.6; }
+/* O sublinhado na cor do texto distingue o link sem depender só da cor (WCAG 1.4.1) */
+.cita-curta { color: var(--nevoa); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 0.2em; }
+.cita-curta:hover { color: var(--gelo); text-decoration-color: var(--sinal); }
+.verbete:target dt { color: var(--sinal); }

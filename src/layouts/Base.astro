@@ -1,59 +1,64 @@
 ---
-// Moldura de todas as páginas: topo com o menu, conteúdo e rodapé com licenças.
-// A abertura (página inicial) passa cena={true}: o topo fica por cima da cena 3D e ganha o botão de som.
+// Moldura de todas as páginas, na identidade "O fio": barra do topo (marca OGMA com o nome em ogam, menu e
+// busca), conteúdo e rodapé com as licenças e a política de privacidade (docs/publicacao.md exige o link
+// em todas as páginas).
+// A aula troca o meio da barra (menu e busca) pelo lugar dela no curso e pela linha de progresso: ela manda
+// esse pedaço no slot "barra". Sem slot, vale o menu de sempre.
 import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource/schibsted-grotesk/400.css";
-import "@fontsource/schibsted-grotesk/500.css";
-import "@fontsource/schibsted-grotesk/700.css";
 import "@fontsource/noto-sans-ogham/400.css";
-import "../styles/base.css";
+import "../styles/ogma.css";
+import { getCollection } from "astro:content";
+import { ogam } from "../lib/ogam.ts";
 
 interface Props {
   titulo: string;
   descricao?: string;
-  cena?: boolean;
 }
-const {
-  titulo,
-  descricao = "Plataforma pública para estudar culturas, com fonte em cada afirmação.",
-  cena = false,
-} = Astro.props;
+const { titulo, descricao = "Plataforma pública para estudar culturas, com fonte em cada afirmação." } = Astro.props;
 
-// Marca no menu a seção em que a pessoa está (aria-current), para leitor de tela e para o destaque visual.
-const caminho = Astro.url.pathname.replace(/\.html$/, ""); // no build as páginas viram arquivos .html
+// Marca no menu a seção em que a pessoa está (aria-current), para leitor de tela e para o risco embaixo.
+// No build as páginas viram arquivos .html, e a inicial vira "/index.html": as duas formas voltam a "/...".
+const caminho = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
+// "Aulas" vale para a escolha de culturas (/) e para tudo dentro de cada cultura (/celtas, /egipcios/...).
+const culturas = (await getCollection("cursos")).map((c) => `/${c.id}`);
+const emAulas = caminho === "/" || culturas.some((c) => caminho === c || caminho.startsWith(`${c}/`));
 const menu = [
-  { href: "/celtas", nome: "Aulas" },
+  { href: "/", nome: "Aulas", atual: emAulas },
   { href: "/biblioteca", nome: "Biblioteca" },
   { href: "/pecas", nome: "Peças" },
   { href: "/glossario", nome: "Glossário" },
-  { href: "/como-pesquisamos", nome: "Como pesquisamos" },
-  { href: "/busca", nome: "Buscar" },
-];
-const atual = (href: string) => caminho === href || caminho.startsWith(`${href}/`);
+].map((m) => ({ ...m, atual: m.atual ?? (caminho === m.href || caminho.startsWith(`${m.href}/`)) }));
 ---
 <!doctype html>
-<html lang="pt-BR" class={cena ? "com-cena" : undefined}>
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#05080c" />
+    <meta name="theme-color" content="#313c45" />
     <title>{titulo === "Ogma" ? "Ogma" : `${titulo} · Ogma`}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
-      <a class="marca" href="/">Ogma</a>
-      <nav aria-label="Principal">
-        {menu.map((m) => (
-          <a href={m.href} aria-current={atual(m.href) ? "page" : undefined}>{m.nome}</a>
-        ))}
-      </nav>
-      <slot name="topo" />
+    <header class="barra">
+      <a class="marca" href="/" aria-label="Ogma, início">
+        <span class="marca__nome" aria-hidden="true">OGMA</span>
+        <span class="marca__fio" aria-hidden="true">{ogam("ogma")}</span>
+      </a>
+      <slot name="barra">
+        <nav class="menu" aria-label="Principal">
+          {menu.map((m) => <a href={m.href} aria-current={m.atual ? "page" : undefined}>{m.nome}</a>)}
+        </nav>
+        {/* Formulário comum: sem JavaScript, Enter abre /busca?q=... e a página de busca já procura */}
+        <form class="barra__busca" role="search" action="/busca" method="get">
+          <label class="so-leitor" for="busca-topo">Buscar nas fontes</label>
+          <input id="busca-topo" name="q" type="search" placeholder="Buscar nas fontes" autocomplete="off" />
+          <kbd aria-hidden="true">/</kbd>
+        </form>
+      </slot>
     </header>
-    <slot name="fora" /><!-- elementos fixos da abertura (cena 3D, trilho), fora do <main> -->
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
@@ -72,8 +77,19 @@ const atual = (href: string) => caminho === href || caminho.startsWith(`${href}/
       <p>Feito pela <a href="https://galad.dev.br">Galad</a>.</p>
     </footer>
     <script>
-      // No celular o menu rola de lado: a página atual (ex.: Buscar) aparece já à vista, não escondida à direita.
-      document.querySelector(".topo nav [aria-current]")?.scrollIntoView({ inline: "nearest", block: "nearest" });
+      // No celular o menu rola de lado: a seção atual aparece já à vista, não escondida à direita.
+      document.querySelector(".menu [aria-current]")?.scrollIntoView({ inline: "nearest", block: "nearest" });
+
+      // Atalho "/" leva à busca do topo (como em muitos sites de documentação). Não atrapalha quem está
+      // digitando num campo, nem quem usa Ctrl/Cmd.
+      const busca = document.getElementById("busca-topo");
+      document.addEventListener("keydown", (e) => {
+        const alvo = e.target as HTMLElement;
+        if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || !busca) return;
+        if (alvo.closest("input, textarea, select, [contenteditable]")) return;
+        e.preventDefault();
+        busca.focus();
+      });
     </script>
   </body>
 </html>

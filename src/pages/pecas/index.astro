@@ -2,6 +2,7 @@
 // Peças: fotos de objetos reais, cada uma com acervo, data e licença. Pensada também para quem desenha.
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import "../../styles/leitura.css"; // páginas de leitura: ainda com o desenho antigo nas cores novas
 
 const pecas = (await getCollection("imagens")).sort((a, b) => a.data.titulo.localeCompare(b.data.titulo, "pt"));
 ---

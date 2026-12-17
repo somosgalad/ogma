@@ -2,6 +2,7 @@
 // Obra lado a lado: a tradução-base (domínio público) à esquerda e a nossa tradução à direita, trecho a trecho.
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import "../../styles/leitura.css"; // páginas de leitura: ainda com o desenho antigo nas cores novas
 import { obraLadoALado, obras } from "../../lib/cerebro.ts";
 
 export async function getStaticPaths() {
