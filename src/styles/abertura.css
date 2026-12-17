@@ -27,7 +27,8 @@
 .fio-lateral a span em { font-style: normal; }
 /* estação atual: só o número, numa etiqueta pequena que cabe no espaço antes do texto */
 .fio-lateral a[aria-current] span, .fio-lateral a:hover span, .fio-lateral a:focus-visible span { opacity: 1; transform: none; color: var(--gelo); }
-.fio-lateral a[aria-current]:not(:hover, :focus-visible) span em { display: none; }
+/* o nome some só da vista (como .so-leitor): o leitor de tela continua ouvindo "01 · O que não se escrevia" */
+.fio-lateral a[aria-current]:not(:hover, :focus-visible) span em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes encher { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 /* Melhoria: onde o navegador liga a animação à rolagem pelo CSS, nem precisa do script */
 @supports (animation-timeline: scroll()) {
@@ -117,6 +118,8 @@
 .ligado .dentro .estacao__foto .lamina__varre { animation: varrer 1.6s var(--mola) 0.9s; }
 .ligado .estacao__foto figcaption { opacity: 0; transition: opacity 0.6s 1.1s; }
 .ligado .dentro .estacao__foto figcaption { opacity: 1; }
+/* quem chega pelo Tab no "Ficha da peça" antes da legenda aparecer vê a legenda na hora */
+.ligado .estacao__foto figcaption:focus-within { opacity: 1; transition: none; }
 /* sem script ou com "reduzir movimento": a foto já vem colorida, sem esperar o hover */
 .inicio:not(.ligado) .estacao__foto .lamina img { filter: none; }
 .inicio:not(.ligado) .estacao__foto .lamina::after { opacity: 0; }
