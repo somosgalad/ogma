@@ -40,6 +40,8 @@ const menu = [
     <title>{titulo === "Ogma" ? "Ogma" : `${titulo} · Ogma`}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {/* ícone da aba: a haste do ogam com três traços (public/favicon.svg) */}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>

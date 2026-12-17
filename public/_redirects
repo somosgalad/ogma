@@ -1,0 +1,2 @@
+# O navegador e alguns robôs pedem /favicon.ico sozinhos; o ícone do Ogma é SVG (public/favicon.svg).
+/favicon.ico /favicon.svg 301
