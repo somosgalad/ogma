@@ -1,27 +1,13 @@
 // As regras do cérebro (docs/metodo-de-pesquisa.md, seção "Travas automáticas").
 // verificarCerebro devolve a lista de problemas encontrados; lista vazia = tudo certo.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
-import { parse } from "yaml";
+import { arquivos, lerYaml } from "./arquivos.ts";
 import { extrairCitacoes, paragrafosSemFonte } from "./citacoes.ts";
 import { fichamentoDa } from "./fichamentos.ts";
 
 const ID_VALIDO = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LICENCAS_DE_IMAGEM = ["dominio-publico", "cc0", "cc-by", "cc-by-sa"];
-
-// Lista todos os arquivos de uma pasta (e subpastas) com a extensão pedida. Pasta inexistente = lista vazia.
-function arquivos(pasta: string, extensao: string): string[] {
-  if (!existsSync(pasta)) return [];
-  return readdirSync(pasta).flatMap((nome) => {
-    const caminho = join(pasta, nome);
-    if (statSync(caminho).isDirectory()) return arquivos(caminho, extensao);
-    return nome.endsWith(extensao) ? [caminho] : [];
-  });
-}
-
-function lerYaml(caminho: string): Record<string, unknown> {
-  return (parse(readFileSync(caminho, "utf8")) ?? {}) as Record<string, unknown>;
-}
 
 export function verificarCerebro(raiz: string): string[] {
   const problemas: string[] = [];

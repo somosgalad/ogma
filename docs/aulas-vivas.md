@@ -1,11 +1,16 @@
 # Formato das aulas vivas do Ogma
 
-Cada aula é um arquivo `aulas/<id>.json`. O motor (`aula.js`) desenha os blocos na ordem da lista.
-Modelo pronto e aprovado pela dona: `aulas/02-druidas.json`. Copie o jeito dele.
+Cada aula é um arquivo `cerebro/culturas/<cultura>/vivas/<NN-nome>.json`, e a ordem das aulas fica em
+`cerebro/culturas/<cultura>/curso.json` (módulos, peça de destaque e vitrine). No build, cada bloco vira um
+componente Astro (`src/components/aula/`) que gera HTML de verdade, legível sem JavaScript; o script
+`src/scripts/aula.ts` só liga a interatividade (cartas, abas, quiz, gaveta da fonte).
+Endereço: `/<cultura>/<nome>` (o número só serve para ordenar: `02-druidas.json` vira `/celtas/druidas`).
+Modelo pronto e aprovado pela dona: `cerebro/culturas/celtas/vivas/02-druidas.json`. Copie o jeito dele.
+O protótipo de onde o formato saiu fica em `prototipos/identidade/` (só como referência de desenho).
 
 ## Regra de ouro: nada inventado
 
-- Todo fato vem do cérebro do Ogma (`cerebro/`): aulas em `cerebro/culturas/celtas/aulas/`, trechos fichados em
+- Todo fato vem do cérebro do Ogma (`cerebro/`): aulas antigas em `cerebro/culturas/<cultura>/aulas/`, trechos fichados em
   `cerebro/fichamentos/<fonte>.md`, fontes em `cerebro/fontes/`, peças em `cerebro/imagens/`, termos em `cerebro/glossario/`.
 - Citação = `[[fonte:<id-da-fonte>, <lugar>]]`, onde `<lugar>` é EXATAMENTE o título `## ...` do trecho no fichamento
   (ex.: `VI.14`, `V.31.2-5`, `p. 43`, `PDF p. 9`, `Cláudio 25.5`). Só cite trecho que existe.
@@ -21,8 +26,8 @@ Modelo pronto e aprovado pela dona: `aulas/02-druidas.json`. Copie o jeito dele.
 ## Campos da aula
 
 ```json
-{ "id": "03-deuses-e-sacrificios", "titulo": "...", "resumo": "uma frase", "minutos": 8,
-  "aula_cerebro": "03-deuses-e-sacrificios",   // id do .md original, ou null se a aula é nova
+{ "id": "03-deuses-e-sacrificios",            // igual ao nome do arquivo "titulo": "...", "resumo": "uma frase", "minutos": 8,
+  "aula_cerebro": "03-deuses-e-sacrificios",   // .md da mesma cultura que vira o "texto corrido" no fim, ou null
   "peca_capa": "<id de cerebro/imagens>",
   "aprofundar": { vídeo longo opcional, mesmos campos do bloco video },
   "blocos": [ ... ] }
@@ -64,5 +69,9 @@ quiz → cena ou galeria → vira → termos. Varie; não repita o mesmo tipo em
 
 ## Conferir
 
-`node prototipos/identidade/conferir.mjs` (da pasta do projeto) aponta citação que não existe, peça ou termo
-inexistente, bloco com campo faltando e vídeo sem conferência. Aula só está pronta com 0 erros.
+As travas rodam sozinhas antes de todo `npm run build` (e à mão com `npm run travas`). O build falha se uma aula
+viva tiver: citação ou `cita` para trecho que não está no fichamento, peça ou termo que não existe, campo
+obrigatório faltando ou com tipo errado (esquema em `src/lib/esquema-vivas.ts`), quiz com a "certa" fora das
+opções, 1º bloco que não é a abertura, ou dois blocos seguidos do mesmo tipo (menos `repare`).
+
+Os vídeos usam a internet e são conferidos à parte: `npm run videos` (canal certo e incorporação liberada).

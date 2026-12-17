@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "astro dev",
     "travas": "node scripts/travas/rodar.ts",
+    "videos": "node scripts/videos.ts",
     "revisar": "node scripts/revisao/pares.ts",
     "build": "npm run travas && astro build && pagefind --site dist",
     "preview": "astro preview",
