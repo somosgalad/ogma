@@ -329,6 +329,31 @@ document.addEventListener("click", (e) => {
 const gaveta = document.getElementById("gaveta");
 const corpo = gaveta?.querySelector<HTMLElement>(".gaveta__corpo");
 let origem: HTMLAnchorElement | null = null;
+// Até 600 px a gaveta cobre a tela: ela vira janela (modal). O resto da página fica inerte, e o Tab não
+// escapa para o texto escondido atrás (WCAG 2.4.11). No computador o texto continua à vista e usável.
+const estreita = matchMedia("(max-width: 600px)");
+let inertes: HTMLElement[] = [];
+
+function prenderFoco(g: HTMLElement) {
+  // Sobe da gaveta até o <body> e deixa inerte cada irmão do caminho (barra, artigo, rodapé...).
+  // Só guarda quem NÓS deixamos inerte, para não soltar depois o que já estava (cartas de trás).
+  for (let el: HTMLElement | null = g; el?.parentElement && el !== document.body; el = el.parentElement) {
+    for (const irmao of el.parentElement.children) {
+      if (irmao === el || !(irmao instanceof HTMLElement) || irmao.inert) continue;
+      irmao.inert = true;
+      inertes.push(irmao);
+    }
+  }
+  g.setAttribute("role", "dialog");
+  g.setAttribute("aria-modal", "true");
+}
+
+function soltarFoco() {
+  for (const el of inertes) el.inert = false;
+  inertes = [];
+  gaveta?.removeAttribute("role");
+  gaveta?.removeAttribute("aria-modal");
+}
 
 function abrirGaveta(cita: HTMLAnchorElement): boolean {
   const modelo = document.querySelector<HTMLTemplateElement>(
@@ -343,16 +368,29 @@ function abrirGaveta(cita: HTMLAnchorElement): boolean {
   requestAnimationFrame(() => gaveta.classList.add("aberta"));
   cita.setAttribute("aria-expanded", "true");
   origem = cita;
+  soltarFoco(); // trocar de citação com a gaveta aberta não empilha inertes
+  if (estreita.matches) prenderFoco(gaveta);
   corpo.focus({ preventScroll: true });
   return true;
 }
 
-function fecharGaveta() {
-  if (!gaveta || gaveta.hidden) return;
-  gaveta.classList.remove("aberta");
-  origem?.setAttribute("aria-expanded", "false");
-  origem?.focus({ preventScroll: true }); // o foco volta à citação que abriu a gaveta
+// devolver: o foco volta à citação que abriu a gaveta (Esc e "Fechar"). Quando o foco já saiu sozinho
+// (Tab para fora, clique em outro lugar), ele fica onde a pessoa pôs.
+function fecharGaveta(devolver = true) {
+  if (!gaveta || gaveta.hidden || !origem) return;
+  // origem é zerada ANTES de mover o foco: o focus() abaixo dispara o "focusout" da gaveta, que chamaria
+  // esta função de novo no meio do caminho (achado na prova: a citação não voltava à tela).
+  const volta = origem;
   origem = null;
+  gaveta.classList.remove("aberta");
+  soltarFoco();
+  volta.setAttribute("aria-expanded", "false");
+  if (devolver) {
+    volta.focus({ preventScroll: true });
+    // A citação pode ter ficado fora da janela (rolou-se com a gaveta aberta): traz ela ao meio da tela.
+    const r = volta.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) volta.scrollIntoView({ block: "center" });
+  }
   const esconder = () => {
     if (!gaveta.classList.contains("aberta")) gaveta.hidden = true;
   };
@@ -364,6 +402,18 @@ for (const cita of todos<HTMLAnchorElement>("a.cita[data-cita]")) {
   cita.setAttribute("aria-expanded", "false");
   cita.setAttribute("aria-controls", "gaveta");
 }
+// No computador, o Tab que sai da gaveta (depois do "Fechar") fecha ela: a gaveta aberta não fica cobrindo
+// o que o foco foi visitar. Exceção: clicar na própria citação, que o clique abaixo trata como "fechar".
+let apontou = 0;
+document.addEventListener("pointerdown", () => {
+  apontou = performance.now();
+});
+gaveta?.addEventListener("focusout", (e) => {
+  const para = e.relatedTarget;
+  if (!origem || estreita.matches || !(para instanceof Node) || gaveta.contains(para)) return;
+  if (para === origem && performance.now() - apontou < 600) return;
+  fecharGaveta(false);
+});
 document.addEventListener("click", (e) => {
   const alvo = e.target as HTMLElement;
   const cita = alvo.closest<HTMLAnchorElement>("a.cita[data-cita]");
@@ -375,7 +425,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (alvo.closest(".gaveta__fechar")) fecharGaveta();
-  else if (gaveta && !gaveta.hidden && !alvo.closest(".gaveta")) fecharGaveta(); // clique fora fecha
+  else if (gaveta && !gaveta.hidden && !alvo.closest(".gaveta")) fecharGaveta(false); // clique fora fecha
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") fecharGaveta();
