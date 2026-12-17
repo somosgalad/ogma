@@ -3,6 +3,7 @@
 // (quem lê sem JavaScript, ou com leitor de tela, recebe o número certo); o script só faz a contagem.
 import type { Contexto } from "../../lib/contexto.ts";
 import type { Bloco } from "../../lib/esquema-vivas.ts";
+import { tamanhoDoTitulo } from "../../lib/vivas.ts";
 
 interface Props {
   b: Extract<Bloco, { tipo: "numero" }>;
@@ -11,11 +12,14 @@ interface Props {
 const { b, ctx } = Astro.props;
 // Até 40 riscos no fio de cima: eles acendem junto com a contagem.
 const riscos = Math.min(Math.max(b.valor, 0), 40);
+// Número com palavra comprida ("3 tamanhos de sinal", "150 fragmentos") fica menor, como os títulos: no
+// tamanho máximo ele passava da borda da tela e era cortado (até no computador).
+const tamanho = tamanhoDoTitulo(`${b.antes ?? ""}${b.valor.toLocaleString("pt-BR")} ${b.unidade ?? ""}`);
 ---
 <section class="numero" data-numero data-valor={b.valor}>
   <div class="numero__fio" aria-hidden="true"><span>{Array.from({ length: riscos }, () => <i></i>)}</span></div>
   {/* o número mora num <p> próprio: a busca (Pagefind) só põe espaço entre blocos, e sem isso juntava
       o número e o texto ("0textos") */}
-  <p class="numero__valor"><b class="t-gigante">{b.antes}<span class="contador">{b.valor.toLocaleString("pt-BR")}</span>{b.unidade && ` ${b.unidade}`}</b></p>
+  <p class="numero__valor"><b class={`t-gigante numero--${tamanho}`}>{b.antes}<span class="contador">{b.valor.toLocaleString("pt-BR")}</span>{b.unidade && ` ${b.unidade}`}</b></p>
   <p set:html={ctx.txt(b.texto)} />
 </section>

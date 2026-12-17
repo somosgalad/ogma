@@ -7,6 +7,7 @@ if (titulo) decifrar(titulo);
 
 const trilha = document.querySelector<HTMLElement>(".trilha");
 const dica = document.getElementById("dica");
+const estreita = matchMedia("(max-width: 960px)");
 
 function mostrarDica(risco: HTMLElement) {
   if (!trilha || !dica) return;
@@ -15,6 +16,10 @@ function mostrarDica(risco: HTMLElement) {
   const base = trilha.getBoundingClientRect();
   // A dica (300 px) fica centrada no risco, sem passar das bordas da trilha. CSSOM: permitido pela CSP.
   dica.style.left = `${Math.min(Math.max(r.left - base.left - 150, 0), Math.max(base.width - 300, 0))}px`;
+  // Na tela estreita a trilha quebra em linhas (cultura.css): a dica vai logo abaixo do risco, porque o
+  // "top" fixo do CSS cairia em outra linha. No computador vale o lugar de sempre.
+  if (estreita.matches) dica.style.top = `${r.bottom - base.top + 12}px`;
+  else dica.style.removeProperty("top");
   const partes = [
     Object.assign(document.createElement("span"), { className: "t-rotulo", textContent: rotulo ?? "" }),
     Object.assign(document.createElement("b"), { textContent: nome ?? "" }),

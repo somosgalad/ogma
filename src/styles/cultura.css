@@ -7,7 +7,7 @@
 /* ——— abertura da cultura ——— */
 .cultura__grade { position: absolute; inset: 0 -40px; z-index: -1; background-image: linear-gradient(rgba(156, 195, 220, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(156, 195, 220, 0.06) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 70% 45%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 45%, #000 10%, transparent 70%); }
 .cultura { position: relative; isolation: isolate; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: end; padding: 72px 0 40px; }
-.cultura h1 { font-size: clamp(56px, 10.5vw, 176px); margin: 18px 0 0; }
+.cultura h1 { font-size: clamp(56px, 10.5vw, 176px); margin: 18px 0 0; overflow-wrap: anywhere; }
 /* palavra comprida ("egípcios") num tamanho menor, para caber na coluna sem quebrar no meio */
 .cultura h1.titulo--medio, .cultura h1.titulo--longo { font-size: clamp(48px, 9vw, 150px); }
 .chamada { font-size: 20px; line-height: 1.45; max-width: 34ch; color: var(--gelo); margin: 28px 0 32px; font-stretch: 92%; }
@@ -81,9 +81,19 @@ a.aula:hover .aula__resumo { opacity: 0; }
 
 @media (max-width: 960px) {
   .tela { padding: 0 20px; }
-  .cultura { grid-template-columns: 1fr; padding-top: 40px; }
-  .modulo { grid-template-columns: 1fr; gap: 16px; } .modulo__cabeca { position: static; }
-  .trilha__linha { overflow-x: auto; } .trecho { min-width: 160px; } .trecho__nome { font-size: 10px; }
-  .aula { grid-template-columns: 40px 1fr; } .aula__resumo, .aula__meta, .aula__foto { display: none; }
+  .cultura { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+  .modulo { grid-template-columns: minmax(0, 1fr); gap: 16px; } .modulo__cabeca { position: static; }
+  /* A trilha quebra em linhas (antes rolava de lado e os módulos III a VI ficavam fora da vista, com a
+     barra de rolagem escondida no Mac). Cada trecho ganha o próprio pedaço de fio, já que o fio comprido
+     de cima não acompanha a quebra. */
+  .trilha__linha { flex-wrap: wrap; row-gap: 28px; padding-top: 10px; }
+  .trilha__linha::before { display: none; }
+  .trecho { flex: 1 1 160px; }
+  .trecho:nth-child(n) { border-left: 0; padding-left: 0; }
+  .trecho__nome { font-size: 10px; white-space: normal; }
+  .trecho__riscos { position: relative; }
+  .trecho__riscos::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--risco); transform-origin: left; animation: crescerX 1.4s var(--mola) 0.2s both; }
+  .risco { position: relative; } /* o risco fica por cima do pedaço de fio */
+  .aula { grid-template-columns: 40px minmax(0, 1fr); } .aula__nome { overflow-wrap: anywhere; } .aula__resumo, .aula__meta, .aula__foto { display: none; }
   .pecas { grid-template-columns: 1fr 1fr; } .pecas .lamina:nth-child(1) { grid-row: auto; } .pecas .lamina:nth-child(4) { grid-column: auto; }
 }

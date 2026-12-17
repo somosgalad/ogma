@@ -38,7 +38,8 @@
 }
 
 /* ——— entrada ——— */
-.entrada { position: relative; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); display: grid; align-content: center; padding: 96px 0 120px; }
+.entrada { position: relative; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 96px 0 120px; }
+/* minmax(0, 1fr): a palavra gigante não alarga a coluna além da tela (320 px ou zoom de 400%, WCAG 1.4.10) */
 .canto { position: absolute; top: 32px; }
 .canto--se { left: 0; }
 .canto--sd { right: 0; }
@@ -51,7 +52,8 @@
 /* a letra latina fica embaixo, fora da conta da altura: assim o glifo é que fica centrado na haste */
 .entrada__letra small { position: absolute; top: 100%; margin-top: 6px; }
 .entrada__letra b { font-weight: 400; font-size: 1em; line-height: 1; color: var(--sinal); }
-.entrada__nome { font-size: clamp(88px, 16vw, 248px); margin: 0 0 0 -0.04em; }
+/* o mínimo de 52 px deixa "Ogma" inteiro numa tela de 320 px; acima de ~550 px o tamanho é o de sempre */
+.entrada__nome { font-size: clamp(52px, 16vw, 248px); margin: 0 0 0 -0.04em; overflow-wrap: anywhere; }
 .entrada__frase { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; max-width: 32ch; margin: 56px 0 0; font-stretch: 92%; }
 .entrada__desce { position: absolute; left: 0; bottom: 40px; display: inline-flex; align-items: center; gap: 12px; color: var(--gelo); }
 .entrada__desce i { display: block; width: 1.5px; height: 40px; background: var(--sinal); transform-origin: top; }
@@ -77,7 +79,7 @@
 .estacao--dir .estacao__texto { order: 2; }
 .estacao__texto { min-width: 0; }
 .estacao__texto > p { font-size: 19px; line-height: 1.6; max-width: 40ch; margin: 0 0 16px; }
-.estacao__titulo { font-size: clamp(40px, 5vw, 80px); margin: 16px 0 24px; text-wrap: balance; }
+.estacao__titulo { font-size: clamp(40px, 5vw, 80px); margin: 16px 0 24px; text-wrap: balance; overflow-wrap: anywhere; }
 .estacao__texto > .estacao__quando { color: var(--sinal); font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em; }
 .estacao__quando b { font-weight: 600; }
 .estacao__foto { margin: 0; display: grid; gap: 12px; min-width: 0; }
