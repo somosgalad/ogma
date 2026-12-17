@@ -16,11 +16,13 @@ const escapar = (texto: string) =>
 // O repositório é público e aceita PR de conteúdo: o Markdown do cérebro é tratado como texto de terceiros.
 // HTML cru aparece como texto (não vira tag) e link só pode ser https, caminho do site (/) ou âncora (#).
 // Achado do Ares em 08/12/2026 (e em 17/12: "//outro-site" parecia link interno e abria outro domínio); a CSP (astro.config.mjs) é a segunda barreira.
+// Lista do que PODE (e não do que não pode): o marked deixa entidades como "&#47;" cruas no href e o navegador
+// as traduz depois, então "/&#47;x.example" driblava a checagem antiga e abria outro site (Ares, 17/12/2026).
+const linkSeguro = (h: string) => /^https:\/\//i.test(h) || /^#[\w-]*$/.test(h) || /^\/(?![/\\])[\w\-./?=%#]*$/.test(h);
 marked.use({
   renderer: { html: ({ text }) => escapar(text) },
   walkTokens(token) {
-    if ((token.type === "link" || token.type === "image") && !/^(https:|\/(?![/\\])|#)/i.test(token.href))
-      token.href = "#";
+    if ((token.type === "link" || token.type === "image") && !linkSeguro(token.href)) token.href = "#";
   },
 });
 

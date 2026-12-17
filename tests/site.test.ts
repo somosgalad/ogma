@@ -51,7 +51,10 @@ test("HTML cru e link javascript: do Markdown não viram código na página", ()
 });
 
 test("link que começa com // (outro site disfarçado de interno) vira #", () => {
-  const html = textoCorridoEmHtml("Veja [aqui](//x.example/y) e [ali](/\\x.example) e [certo](/celtas).", () => "");
+  const html = textoCorridoEmHtml(
+    "Veja [aqui](//x.example/y) e [ali](/\\x.example) e [a](/&#47;x.example) [b](/&#92;x.example) [c](/&#9;/x.example) e [certo](/celtas).",
+    () => "",
+  );
   assert.doesNotMatch(html, /x\.example/);
   assert.match(html, /href="\/celtas"/);
 });
