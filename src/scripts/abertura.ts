@@ -2,9 +2,9 @@
 // acrescenta o movimento, e o CSS só esconde algo para animar quando a raiz ganha a classe .ligado.
 // Regras do M1 fraco: só transform, opacity e clip-path; nada de canvas, WebGL ou desfoque animado.
 // Com "reduzir movimento" ligado no aparelho, nada se mexe: a página fica no estado final, já completa.
+import { ligarEfeitos } from "./abertura-efeitos.ts";
 import { contar, prepararContagem } from "./contar.ts";
 import { decifrar } from "./decifrar.ts";
-import { ligarEfeitos } from "./abertura-efeitos.ts";
 
 const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const raiz = document.getElementById("inicio-raiz");
