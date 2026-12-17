@@ -1,0 +1,106 @@
+{
+  "id": "eg-08-piramides",
+  "titulo": "As pirâmides",
+  "resumo": "Quéops na história que Heródoto ouviu, dois mil anos depois da obra, e o que a arqueologia de Gizé mostra hoje.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "met-543890-relevo-gado-queops",
+  "blocos": [
+    { "tipo": "abertura", "peca": "met-543890-relevo-gado-queops",
+      "frase": "Heródoto ouviu a história de Quéops uns dois mil anos depois da obra. A terra de Gizé conta outra.",
+      "fatos": [ { "n": "20", "rotulo": "anos para erguer a pirâmide, segundo Heródoto" }, { "n": "100 mil", "rotulo": "homens por turno, na mesma conta" }, { "n": "100", "rotulo": "anos de pirâmides gigantes, para o estudo de hoje" } ],
+      "legenda": "Fragmento de relevo em calcário com o gado do rei Quéops, do reinado de Khufu. Segundo o Met, foi achado em Lisht, no complexo da pirâmide de Amenemhat I, longe de Gizé; a ficha não diz como foi parar lá [[fonte:acervo-met-egito, Met 543890]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "A versão grega", "titulo": "A pirâmide que Heródoto ouviu contar",
+      "lead": "Heródoto escreve por volta de 430 a.C. e conta o que os egípcios lhe disseram. Passe as etapas e veja no fim de quem ele dependia.",
+      "cartas": [
+        { "nome": "O rei cruel", "cita": { "fonte": "herodoto-historias", "lugar": "II.124" }, "repare": "É o que Heródoto ouviu. Passe até o fim.",
+          "diz": "Até o rei Rampsinito, o Egito vivia em ordem. Quéops fechou todos os templos, proibiu os sacrifícios e mandou todos os egípcios trabalharem para ele." },
+        { "nome": "As pedras", "cita": { "fonte": "herodoto-historias", "lugar": "II.124" }, "repare": "É o que Heródoto ouviu. Passe até o fim.",
+          "diz": "Uns arrastavam pedras das pedreiras da montanha arábica até o Nilo; outros as recebiam dos barcos e as arrastavam até a montanha líbia." },
+        { "nome": "Os turnos", "cita": { "fonte": "herodoto-historias", "lugar": "II.124" }, "repare": "Números redondos contados de boca em boca.",
+          "diz": "Cem mil homens de cada vez, cada turma por três meses. Dez anos só para a estrada de pedra polida, e vinte para a pirâmide." },
+        { "nome": "Os degraus", "cita": { "fonte": "herodoto-historias", "lugar": "II.125.1-2" }, "repare": "Heródoto não diz ter visto a obra.",
+          "diz": "Primeiro fizeram a pirâmide em degraus. Depois ergueram as outras pedras, de degrau em degrau, com máquinas de madeira curta." },
+        { "nome": "Rábanos e cebolas", "cita": { "fonte": "herodoto-historias", "lugar": "II.125.6" }, "repare": "Passe para ver o limite.",
+          "diz": "Uma inscrição na pirâmide diria quanto se gastou com rábanos, cebolas e alhos para os trabalhadores: mil e seiscentos talentos de prata." },
+        { "nome": "O intérprete", "final": true, "cita": { "fonte": "herodoto-historias", "lugar": "II.125.6" }, "repare": "Ele não lia hieróglifos.",
+          "diz": "Heródoto não leu a inscrição. Um intérprete leu para ele, e ele conta \"se me lembro bem\". Tudo o que está acima chegou assim, de segunda mão." }
+      ] },
+
+    { "tipo": "numero", "valor": 1600, "unidade": "talentos",
+      "texto": "de prata, só em rábanos, cebolas e alhos. A soma aparece em Heródoto [[fonte:herodoto-historias, II.125.6]] e de novo em Diodoro, quatro séculos depois [[fonte:diodoro-biblioteca-historica, I.64.3-6]]. Serve para ver como a história passava de grego para grego, não como conta da obra." },
+
+    { "tipo": "abas", "rotulo": "Dois gregos", "titulo": "Heródoto e Diodoro não batem", "inicial": 0,
+      "lead": "Diodoro escreve uns quatro séculos depois de Heródoto. Toque em cada ponto e compare.",
+      "abas": [
+        { "nome": "O nome", "texto": "Heródoto: Quéops. Diodoro: Quêmis, de Mênfis.", "extra": "Diodoro diz que Quêmis reinou cinquenta anos e construiu a maior das três pirâmides [[fonte:diodoro-biblioteca-historica, I.63.2]]. Heródoto chama o rei de Quéops [[fonte:herodoto-historias, II.124]]." },
+        { "nome": "Os homens", "texto": "Heródoto: 100 mil por turno. Diodoro: 360 mil.", "extra": "Diodoro diz \"dizem\" e põe as pedras subindo por rampas de terra, retiradas depois [[fonte:diodoro-biblioteca-historica, I.63.9]]. Os dois falam em vinte anos de obra [[fonte:herodoto-historias, II.124]]." },
+        { "nome": "O túmulo", "texto": "Diodoro: o rei nem foi enterrado lá.", "extra": "Com medo da raiva do povo, cada rei teria mandado enterrar o corpo às escondidas, num lugar sem marca [[fonte:diodoro-biblioteca-historica, I.64.3-6]]. É lenda contada a gregos." }
+      ],
+      "depois": "Quando duas fontes gregas não concordam nem no nome do rei, nenhuma delas é registro da obra." },
+
+    { "tipo": "repare",
+      "texto": "Heródoto pôs Quéops, Quéfren e Miquerinos depois de Sesóstris, poucas gerações antes de Psamético. Para o historiador Ian Moyer, é um dos erros mais conhecidos dele [[fonte:moyer-historiadores-classicos-2014, PDF p. 6 (o erro das pirâmides)]]. Moyer lembra que os historiadores clássicos não costumam ser fonte confiável e independente para o Egito antes do período saíta [[fonte:moyer-historiadores-classicos-2014, PDF p. 3 (confiabilidade)]]." },
+
+    { "tipo": "baralho", "rotulo": "Em Gizé", "titulo": "O que a terra guardou",
+      "lead": "Arqueólogos escavaram em volta das pirâmides. Passe as cartas: cada uma é um achado e a leitura que Richard Bussmann faz dele.",
+      "cartas": [
+        { "nome": "O cemitério", "cita": { "fonte": "bussmann-era-das-piramides-2015", "lugar": "PDF p. 6 (o cemitério de Khufu)" },
+          "diz": "A pirâmide do rei fica no centro de um cemitério planejado, com as pirâmides menores das rainhas e as mastabas de príncipes e da corte.",
+          "repare": "O traçado em xadrez é achado; o que ele diz da corte é leitura." },
+        { "nome": "Os barcos", "cita": { "fonte": "bussmann-era-das-piramides-2015", "lugar": "PDF p. 5 (Khufu em Gizé)" },
+          "diz": "Khufu levou o cemitério da corte para Gizé e enterrou barcos enormes junto à sua pirâmide." },
+        { "nome": "O Muro do Corvo", "cita": { "fonte": "bussmann-era-das-piramides-2015", "lugar": "PDF p. 7 (o Muro do Corvo)" },
+          "diz": "Uma muralha enorme ao sul do planalto segurava o material que a água arrastava e controlava a entrada no campo das pirâmides.",
+          "repare": "A função é interpretação dos arqueólogos." },
+        { "nome": "Os dormitórios", "cita": { "fonte": "bussmann-era-das-piramides-2015", "lugar": "PDF p. 7 (os trabalhadores de Gizé)" },
+          "diz": "Depois do muro, galerias compridas de tijolo, provavelmente dormitórios temporários. Padarias e gado, talvez trazido do Delta, alimentavam os trabalhadores.",
+          "repare": "\"Provavelmente\" e \"talvez\" são do próprio estudo." },
+        { "nome": "Os selos", "cita": { "fonte": "bussmann-era-das-piramides-2015", "lugar": "PDF p. 7 (selos e administração)" },
+          "diz": "Centenas de impressões de selo, com os nomes de Quéfren e Miquerinos, sugerem um centro que controlava gente e mercadorias." },
+        { "nome": "A rampa", "cita": { "fonte": "bussmann-era-das-piramides-2015", "lugar": "PDF p. 8 (a rampa)" },
+          "diz": "Ao sul da pirâmide de Miquerinos, oficinas e um prédio administrativo ficavam em volta do que parece ser uma rampa em forma de S.",
+          "repare": "Bussmann diz \"parece ser\". Ninguém aqui afirma como as pedras subiam." },
+        { "nome": "Os papiros", "cita": { "fonte": "bussmann-era-das-piramides-2015", "lugar": "PDF p. 5 (papiros de Wadi el-Jarf)" },
+          "diz": "Num porto do mar Vermelho, Wadi el-Jarf, acharam papiros administrativos de um funcionário de Khufu.",
+          "repare": "São documentos da própria época de Quéops, não de dois mil anos depois." },
+        { "nome": "A paisagem", "final": true, "cita": { "fonte": "bussmann-era-das-piramides-2015", "lugar": "PDF p. 9 (paisagem viva)" },
+          "diz": "Para Bussmann, a pirâmide não estava sozinha: fazia parte de uma paisagem que mudava o tempo todo, com vilas e oficinas que duravam pouco.",
+          "repare": "É a leitura de um estudioso. Os achados são o chão; a conclusão é hipótese." }
+      ] },
+
+    { "tipo": "curiosidade",
+      "texto": "Na versão que Heródoto ouviu, os egípcios odiavam tanto Quéops e Quéfren que nem diziam o nome deles. Chamavam as pirâmides pelo nome de um pastor, Filítis, que levava os rebanhos ali naquele tempo [[fonte:herodoto-historias, II.128.1]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Como a pirâmide pode ter sido feita",
+      "id": "fJBlEPOj4Fk", "canal": "TED-Ed", "inscritos": "23,1 mi", "duracao": "6 min", "idioma": "em inglês",
+      "nota": "Canal educativo do TED; a lição é da historiadora Soraya Field Fiorio. É animação com cenas imaginadas: os números que ela der não estão no cérebro do Ogma e não foram conferidos aqui." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O tirano de Heródoto, o canteiro de Gizé", "botao": "Ver o que se discute hoje", "voltar": "Voltar para Heródoto",
+      "antes": { "rotulo": "Heródoto, c. 430 a.C.", "texto": "Um rei cruel força todo o povo a trabalhar e fecha os templos [[fonte:herodoto-historias, II.124]]. Foram 106 anos de miséria, contam a ele [[fonte:herodoto-historias, II.128.1]]." },
+      "agora": { "rotulo": "Bussmann, 2015", "texto": "As pirâmides mostram uma organização em grande escala e um Estado centralizado [[fonte:bussmann-era-das-piramides-2015, PDF p. 3 (organização)]]. Em Gizé, os trabalhadores tinham dormitórios, padarias e gado [[fonte:bussmann-era-das-piramides-2015, PDF p. 7 (os trabalhadores de Gizé)]]. Mesmo um registro egípcio, a Pedra de Palermo, traz números que não se leem ao pé da letra [[fonte:bussmann-era-das-piramides-2015, PDF p. 5 (a Pedra de Palermo)]]." } },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "Nenhuma pedra tem menos de trinta pés.", "opcoes": ["Heródoto", "Diodoro", "Bussmann"], "certa": "Heródoto",
+          "porque": "Heródoto, descrevendo a pirâmide de Quéops: pedra polida, encaixada com cuidado [[fonte:herodoto-historias, II.124]]." },
+        { "frase": "Nenhum dos dois foi sepultado nas pirâmides.", "opcoes": ["Heródoto", "Diodoro", "Bussmann"], "certa": "Diodoro",
+          "porque": "Diodoro conta que os reis temiam a revolta do povo e mandaram enterrar o corpo em lugar sem marca [[fonte:diodoro-biblioteca-historica, I.64.3-6]]." },
+        { "frase": "Os números criam uma realidade fictícia.", "opcoes": ["Heródoto", "Diodoro", "Bussmann"], "certa": "Bussmann",
+          "porque": "É Bussmann, falando dos números de prisioneiros da Pedra de Palermo, um registro egípcio feito muito depois da 4ª dinastia [[fonte:bussmann-era-das-piramides-2015, PDF p. 5 (a Pedra de Palermo)]]." }
+      ] },
+
+    { "tipo": "tempo", "rotulo": "Linha do tempo", "titulo": "Da obra a quem escreveu sobre ela",
+      "marcos": [
+        { "quando": "c. 2600-2500 a.C.", "titulo": "A era das pirâmides", "texto": "Em cem anos, Snefru, Khufu e Radjedef erguem pirâmides numa escala nunca vista [[fonte:bussmann-era-das-piramides-2015, PDF p. 3 (resumo)]]. As datas exatas mudam conforme a cronologia usada [[fonte:bussmann-era-das-piramides-2015, PDF p. 5 (cronologia)]]." },
+        { "quando": "Reinado de Khufu", "titulo": "O relevo do gado", "texto": "O Met data o relevo com o gado de Quéops de c. 2551-2528 a.C. [[fonte:acervo-met-egito, Met 543890]]." },
+        { "quando": "c. 430 a.C.", "titulo": "Heródoto", "texto": "Uns dois mil anos depois, Heródoto ouve a história do rei cruel [[fonte:herodoto-historias, II.124]]." },
+        { "quando": "c. 30 a.C.", "titulo": "Diodoro", "texto": "Diodoro termina a sua história universal, com outra versão das pirâmides [[fonte:moyer-historiadores-classicos-2014, PDF p. 6 (a fonte de Diodoro)]] [[fonte:diodoro-biblioteca-historica, I.63.2]]." },
+        { "quando": "2015", "titulo": "Bussmann", "texto": "O estudo atual junta pirâmide, vila, oficinas e paisagem [[fonte:bussmann-era-das-piramides-2015, PDF p. 9 (paisagem viva)]]." }
+      ] },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["queops", "gize", "mastaba"] }
+  ]
+}

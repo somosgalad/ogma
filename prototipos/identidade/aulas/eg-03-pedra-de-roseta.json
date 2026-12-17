@@ -1,0 +1,108 @@
+{
+  "id": "eg-03-pedra-de-roseta",
+  "titulo": "A Pedra de Roseta e Champollion",
+  "resumo": "Como uma pedra com três escritas e um obelisco levaram Champollion a ler os primeiros hieróglifos em 1822, e por que levou anos até todos aceitarem.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "commons-pedra-de-roseta",
+  "aprofundar": { "id": "klJBwnBHET8", "titulo": "The Rosetta Stone and what it actually says with Ilona Regulski", "canal": "The British Museum", "inscritos": "804 mil", "duracao": "17 min", "idioma": "em inglês",
+    "nota": "Canal oficial do Museu Britânico, onde a pedra está. Série Curator's Corner." },
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-pedra-de-roseta",
+      "frase": "Uma pedra com três escritas. Só uma delas, o grego, ainda se lia. Foi por ela que se chegou às outras duas.",
+      "fatos": [ { "n": "3", "rotulo": "escritas na mesma pedra" }, { "n": "1799", "rotulo": "ano em que foi achada" }, { "n": "1822", "rotulo": "carta de Champollion" } ],
+      "legenda": "Pedra de Roseta, no Museu Britânico (EA 24): granodiorito, 112,3 cm de altura, data de 196 a.C. [[fonte:pedra-de-roseta-ea24, Wikidata Q48584]]. Foto de Hans Hillewaert, CC BY-SA 4.0 [[fonte:pedra-de-roseta-ea24, Commons Rosetta_Stone.JPG]]." },
+
+    { "tipo": "tempo", "rotulo": "Linha do tempo", "titulo": "Da pedra ao consenso",
+      "marcos": [
+        { "quando": "196 a.C.", "titulo": "A pedra", "texto": "Data da estela, com inscrições em três sistemas de escrita [[fonte:pedra-de-roseta-ea24, Wikidata Q48584]]." },
+        { "quando": "1799", "titulo": "O achado", "texto": "Encontrada em 15 de julho, no Forte Julien [[fonte:pedra-de-roseta-ea24, Wikidata Q48584]]." },
+        { "quando": "1822", "titulo": "A carta a Dacier", "texto": "Champollion apresenta à Academia o alfabeto dos hieróglifos fonéticos, a partir dos nomes de reis gregos [[fonte:champollion-carta-dacier-1822, p. 4 (nomes de reis em Roseta)]]." },
+        { "quando": "1825", "titulo": "Primeira confirmação", "texto": "Ippolito Rosellini confirma o sistema e nota que as vogais quase não aparecem na escrita [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 7 (primeira confirmação)]]." },
+        { "quando": "1832", "titulo": "Champollion morre", "texto": "Aos 42 anos, dez anos depois da descoberta [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 6 (sons e determinativos)]]." },
+        { "quando": "1837", "titulo": "Lepsius encerra o debate", "texto": "Mostra que os sinais de som marcam consoantes. Para Uljas, a época da decifração acaba aí [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 7 (Lepsius, 1837)]]." },
+        { "quando": "1848", "titulo": "O demótico a fundo", "texto": "Heinrich Brugsch, ainda no colégio, apresenta os princípios do demótico [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 9 (Brugsch e o demótico)]]." }
+      ] },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "Passo a passo", "titulo": "Como Champollion leu um nome",
+      "lead": "Na carta de 1822, Champollion conta o caminho. Passe as etapas como ele descreve.",
+      "cartas": [
+        { "nome": "O grego como chave", "cita": { "fonte": "champollion-carta-dacier-1822", "lugar": "pp. 3-4 (o grego como chave)" }, "repare": "É assim que Champollion conta. Passe até o fim.",
+          "diz": "Com o texto grego ao lado, ele lê o demótico da pedra e descobre sinais que valiam por sons, usados para nomes estrangeiros." },
+        { "nome": "Nomes de reis", "cita": { "fonte": "champollion-carta-dacier-1822", "lugar": "p. 4 (nomes de reis em Roseta)" }, "repare": "É assim que Champollion conta. Passe até o fim.",
+          "diz": "Os nomes gregos de Alexandre, Ptolomeu, Arsínoe e Berenice aparecem na pedra escritos com esses sinais de som." },
+        { "nome": "Uma pedra quebrada", "cita": { "fonte": "champollion-carta-dacier-1822", "lugar": "p. 6 (só o nome de Ptolomeu)" }, "repare": "É assim que Champollion conta. Passe até o fim.",
+          "diz": "A parte em hieróglifos está quebrada. Dos nomes, só sobra o de Ptolomeu." },
+        { "nome": "O obelisco de Filas", "cita": { "fonte": "champollion-carta-dacier-1822", "lugar": "pp. 6-7 (o obelisco de Filas)" }, "repare": "É assim que Champollion conta. Passe até o fim.",
+          "diz": "Um obelisco levado de Filas para Londres tem Ptolomeu num cartucho e, no outro, um nome de rainha. A inscrição grega da base aponta para Cleópatra." },
+        { "nome": "O leão", "cita": { "fonte": "champollion-carta-dacier-1822", "lugar": "p. 8 (o leão e o L)" }, "repare": "É assim que Champollion conta. Passe até o fim.",
+          "diz": "Ele compara os dois nomes letra a letra. O leão deitado aparece nos dois, no lugar do L de PtoLomeu e de CLeópatra." },
+        { "nome": "Doze sinais", "cita": { "fonte": "champollion-carta-dacier-1822", "lugar": "p. 9 (doze sinais)" }, "repare": "É assim que Champollion conta. Passe até o fim.",
+          "diz": "Dos dois cartuchos saem doze sinais com valor de som. O teste seguinte é ler outros nomes de reis sem esforço." },
+        { "nome": "O que ele ainda achava", "final": true, "cita": { "fonte": "champollion-carta-dacier-1822", "lugar": "p. 11 (não é um alfabeto fixo)" }, "repare": "Ler nomes estrangeiros ainda não é ler a língua.",
+          "diz": "Em 1822, Champollion ainda chama a escrita egípcia de escrita de ideias, em que o som era só um meio auxiliar. A mistura de sons e determinativos ele só mostra no Précis, em 1824 [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 6 (sons e determinativos)]]." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "Champollion não começou do zero. Na própria carta, ele diz que Silvestre de Sacy, Akerblad e Thomas Young tiraram antes dele as primeiras noções certas da pedra [[fonte:champollion-carta-dacier-1822, p. 2 (Sacy, Akerblad e Young)]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Por que a pedra importa",
+      "id": "Z8dZSySRX_g", "canal": "TED-Ed", "inscritos": "23,1 mi", "duracao": "5 min", "idioma": "em inglês",
+      "nota": "Canal educativo do TED. Pelo título, a lição é de Franziska Naether." },
+
+    { "tipo": "curiosidade",
+      "texto": "Por que a boca vale R? Champollion propõe que cada desenho valia pelo primeiro som da palavra egípcia do objeto: boca se dizia \"ro\", e a mão aberta, \"tôt\", deu o T [[fonte:champollion-carta-dacier-1822, p. 12 (a boca e a mão)]]. As palavras egípcias que ele usa vêm do copta." },
+
+    { "tipo": "baralho", "rotulo": "A disputa", "titulo": "Quem duvidou, quem confirmou",
+      "lead": "A decifração foi atacada quase logo depois de publicada [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 4 (a disputa com Young)]]. Passe as cartas.",
+      "cartas": [
+        { "nome": "Thomas Young", "ano": "1823", "de": 1823, "cita": { "fonte": "uljas-pioneiros-lingua-egipcia-2025", "lugar": "PDF p. 4 (a disputa com Young)" },
+          "diz": "Achava que a contribuição decisiva tinha sido dele. Mas nunca contestou o sistema de Champollion em si.",
+          "quem": "Polímata britânico (1773-1829).", "repare": "Disputou o mérito, não o método." },
+        { "nome": "Champollion sobre Young", "ano": "1822", "de": 1822, "cita": { "fonte": "champollion-carta-dacier-1822", "lugar": "pp. 15-16 (nota sobre Young)" },
+          "diz": "Young lia os sinais dos nomes como sílabas inteiras, uma espécie de rébus. Assim acertou o som de quatro sinais, mas o sistema não servia para outros nomes.",
+          "quem": "Nota de rodapé da carta a Dacier.", "repare": "É a visão de um dos lados da disputa. Na mesma nota, ele chama os resultados de Young de \"muito importantes\"." },
+        { "nome": "Rosellini", "ano": "1825", "de": 1825, "cita": { "fonte": "uljas-pioneiros-lingua-egipcia-2025", "lugar": "PDF p. 7 (primeira confirmação)" },
+          "diz": "Primeira confirmação de fora: explica de novo os fundamentos e nota que as vogais quase não aparecem.",
+          "quem": "Ippolito Rosellini (1800-1843), colega de Champollion.", "repare": "\"Como no semítico\", escreveu ele." },
+        { "nome": "Henry Salt", "ano": "1825", "de": 1825, "cita": { "fonte": "uljas-pioneiros-lingua-egipcia-2025", "lugar": "PDF p. 7 (Sacy e Salt mudam de ideia)" },
+          "diz": "Depois de estudar o trabalho de Champollion, escreve que chegou \"à completa convicção do meu erro\".",
+          "quem": "Inglês (1780-1827).", "repare": "Um cético que mudou de lado lendo o método." },
+        { "nome": "Silvestre de Sacy", "cita": { "fonte": "uljas-pioneiros-lingua-egipcia-2025", "lugar": "PDF p. 7 (Sacy e Salt mudam de ideia)" },
+          "diz": "Tinha chamado Champollion de fraude. Mudou completamente de posição ao ver que os métodos eram sólidos.",
+          "quem": "Antoine Silvestre de Sacy (1758-1838).", "repare": "É o mesmo Sacy a quem Champollion agradece na carta [[fonte:champollion-carta-dacier-1822, p. 2 (Sacy, Akerblad e Young)]]." },
+        { "nome": "Gustav Seyffarth", "cita": { "fonte": "uljas-pioneiros-lingua-egipcia-2025", "lugar": "PDF p. 5 (Seyffarth)" },
+          "diz": "Para ele, cada um dos \"630\" hieróglifos era sílaba, e o demótico era a escrita mais antiga.",
+          "quem": "Gustav Seyffarth (1796-1885), o adversário mais tenaz de Champollion.", "repare": "Uljas marca com \"(!)\" o erro da ordem das escritas." },
+        { "nome": "Lepsius", "ano": "1837", "de": 1837, "cita": { "fonte": "uljas-pioneiros-lingua-egipcia-2025", "lugar": "PDF p. 7 (Lepsius, 1837)" },
+          "diz": "Mostra que os sinais de som são de consoantes, de uma ou de várias. Para Uljas, é o ano decisivo para dar razão a Champollion.",
+          "quem": "Richard Lepsius (1810-1884).", "repare": "A partir daí, a briga sai da leitura dos sinais e vai para a tradução dos textos." }
+      ] },
+
+    { "tipo": "numero", "valor": 450, "unidade": "leituras",
+      "texto": "de palavras e nomes no Précis, livro que Champollion publicou em 1824. Ali ele já mostra que a escrita mistura sinais de som e sinais de sentido, os determinativos [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 6 (sons e determinativos)]]." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "À completa convicção do meu erro.", "opcoes": ["Henry Salt", "Thomas Young", "Gustav Seyffarth"], "certa": "Henry Salt",
+          "porque": "Foi Henry Salt, depois de estudar o trabalho de Champollion [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 7 (Sacy e Salt mudam de ideia)]]." },
+        { "frase": "Quem lia os sinais dos nomes como sílabas inteiras, uma espécie de rébus?", "aspas": false, "opcoes": ["Thomas Young", "Richard Lepsius", "Ippolito Rosellini"], "certa": "Thomas Young",
+          "porque": "É como Champollion descreve o método de Young [[fonte:champollion-carta-dacier-1822, pp. 15-16 (nota sobre Young)]]." },
+        { "frase": "A expressão dos sons não era mais que um meio auxiliar.", "opcoes": ["Champollion", "Lepsius", "Heródoto"], "certa": "Champollion",
+          "porque": "É Champollion em 1822, antes de mostrar a mistura de sons e determinativos [[fonte:champollion-carta-dacier-1822, p. 11 (não é um alfabeto fixo)]]." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "O fim da carta", "titulo": "Uma aposta",
+      "citacao": "Tenho a certeza de que os mesmos sinais hieroglífico-fonéticos usados para representar os sons dos nomes próprios gregos e romanos são usados também em textos ideográficos gravados muito antes da chegada dos gregos ao Egito.",
+      "paragrafos": [ "Champollion termina a carta com uma aposta: os sinais de som não eram invenção da época grega. Mas avisa que a prova fica para outro trabalho [[fonte:champollion-carta-dacier-1822, p. 41 (antes dos gregos)]].",
+                      "Ele teve dez anos para isso. Morreu em Paris em 1832, aos 42 anos [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 6 (sons e determinativos)]]." ],
+      "nota": "Carta a Dacier, Paris, 1822, p. 41. Tradução do francês feita com IA." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que Champollion achava, o que se firmou depois", "botao": "Ver o que se firmou", "voltar": "Voltar para 1822",
+      "antes": { "rotulo": "Champollion, 1822", "texto": "Os egípcios representavam diretamente as ideias; o som era só um meio auxiliar, e não um alfabeto fixo [[fonte:champollion-carta-dacier-1822, p. 11 (não é um alfabeto fixo)]]." },
+      "agora": { "rotulo": "Lepsius (1837) e de Rougé (1867)", "texto": "Os sinais de som marcam consoantes [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 7 (Lepsius, 1837)]], em sinais de uma, duas ou três consoantes [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 8 (de Rougé e o hierático)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["hieroglifo", "demotico", "hieratico"] }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "eg-04-isis-e-osiris",
+  "titulo": "Ísis e Osíris",
+  "resumo": "O mito de Osíris como Plutarco, um grego do século II d.C., o conta, comparado com Diodoro e com o que os estudiosos tiram das fontes egípcias.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "commons-papiro-de-ani",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-papiro-de-ani",
+      "frase": "A versão inteira do mito de Osíris que lemos hoje foi escrita por um grego. Dos egípcios, ficaram pedaços.",
+      "fatos": [ { "n": "14", "rotulo": "partes do corpo de Osíris, na conta de Plutarco" }, { "n": "26", "rotulo": "partes, na conta de Diodoro" }, { "n": "28", "rotulo": "anos de Osíris quando foi morto" } ],
+      "legenda": "Papiro de Ani, um Livro dos Mortos de c. 1200 a.C. [[fonte:papiro-de-ani-ea10470, Commons Bookdead.jpg]]. No texto desse papiro, o morto julgado é chamado de \"Osíris\" [[fonte:budge-livro-dos-mortos-1895, p. 258 (o coração e o ka; o veredito de Thoth)]]." },
+
+    { "tipo": "repare",
+      "texto": "Antes da história, o aviso. Quem conta é Plutarco, filósofo grego do início do século II d.C. O próprio tradutor dele diz que seu conhecimento do Egito não era profundo e vinha de livros e de sacerdotes [[fonte:plutarco-isis-osiris, Introdução de Babbitt (p. 3)]]. E Plutarco avisa a leitora, Cleia, para não pensar que nada disso aconteceu do jeito que é contado [[fonte:plutarco-isis-osiris, 11]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "O mito", "titulo": "Osíris, do nascimento ao julgamento",
+      "lead": "Plutarco conta a história nos capítulos 12 a 20 do seu tratado, usando nomes gregos: o inimigo de Osíris se chama Tífon [[fonte:plutarco-isis-osiris, 12]]. Passe as etapas como ele conta.",
+      "cartas": [
+        { "nome": "Os cinco dias", "cita": { "fonte": "plutarco-isis-osiris", "lugar": "12" }, "repare": "É assim que Plutarco conta. Passe até o fim.",
+          "diz": "Hermes ganha da Lua, num jogo, cinco dias e os soma aos 360 do ano. No primeiro deles nasce Osíris, e uma voz anuncia: \"O Senhor de Tudo avança para a luz\". Ísis nasce no quarto dia." },
+        { "nome": "O rei", "cita": { "fonte": "plutarco-isis-osiris", "lugar": "13" }, "repare": "É assim que Plutarco conta. Passe até o fim.",
+          "diz": "Rei, Osíris tira os egípcios de uma vida pobre e selvagem: mostra o cultivo, dá leis e ensina a honrar os deuses. Depois percorre a terra sem armas. Por isso os gregos o igualam a Dioniso." },
+        { "nome": "O cofre", "cita": { "fonte": "plutarco-isis-osiris", "lugar": "13" }, "repare": "É assim que Plutarco conta. Passe até o fim.",
+          "diz": "Tífon e 72 cúmplices mandam fazer um cofre do tamanho exato de Osíris e prometem dá-lo, numa festa, a quem coubesse nele. Osíris deita, a tampa é pregada e selada com chumbo, e o cofre vai pelo rio até o mar." },
+        { "nome": "A busca", "cita": { "fonte": "plutarco-isis-osiris", "lugar": "14" }, "repare": "É assim que Plutarco conta. Passe até o fim.",
+          "diz": "Ísis corta uma trança, veste luto e pergunta a todos pelo cofre. Umas crianças que o viram passar dizem por qual boca do rio ele foi lançado ao mar." },
+        { "nome": "Biblos", "cita": { "fonte": "plutarco-isis-osiris", "lugar": "15" }, "repare": "É assim que Plutarco conta. Passe até o fim.",
+          "diz": "O mar leva o cofre até Biblos. Uma moita de urze cresce em volta dele e vira um tronco enorme, que o rei do lugar corta e usa como coluna do palácio." },
+        { "nome": "A andorinha", "cita": { "fonte": "plutarco-isis-osiris", "lugar": "16" }, "repare": "É assim que Plutarco conta. Passe até o fim.",
+          "diz": "Ísis vira ama do filho da rainha, vira andorinha e voa em volta da coluna, lamentando. Depois se revela, pede a coluna, tira o cofre e parte de barco com ele." },
+        { "nome": "Catorze partes", "cita": { "fonte": "plutarco-isis-osiris", "lugar": "18" }, "repare": "É assim que Plutarco conta. Passe até o fim.",
+          "diz": "Caçando à luz da lua, Tífon acha o cofre, corta o corpo em 14 partes e as espalha. Ísis as procura num barco de papiro pelos pântanos. Por isso haveria tantos \"túmulos de Osíris\" no Egito." },
+        { "nome": "O julgamento", "cita": { "fonte": "plutarco-isis-osiris", "lugar": "19" }, "repare": "É assim que Plutarco conta. Passe até o fim.",
+          "diz": "Osíris volta do outro mundo para treinar Hórus. Hórus vence Tífon, mas Ísis o solta. Tífon acusa Hórus de ser filho ilegítimo, e os deuses decidem que ele é legítimo." },
+        { "nome": "O que Plutarco avisa", "final": true, "cita": { "fonte": "plutarco-isis-osiris", "lugar": "11" }, "repare": "Uma história bem contada não quer dizer que é a dos egípcios.",
+          "diz": "Antes de contar, Plutarco pede que ninguém tome a história ao pé da letra. Ele lê os deuses egípcios como filósofo grego, e é por esse filtro que o mito chegou até nós." }
+      ] },
+
+    { "tipo": "numero", "valor": 14, "unidade": "partes",
+      "texto": "do corpo de Osíris, espalhadas por Tífon, na conta de Plutarco [[fonte:plutarco-isis-osiris, 18]]. Diodoro, que escreveu mais de um século antes, fala em 26 partes, uma para cada cúmplice do crime [[fonte:diodoro-biblioteca-historica, I.21.2-3]]. As versões gregas não concordam nem no número." },
+
+    { "tipo": "abas", "rotulo": "Três gregos", "titulo": "Quem conta o quê", "inicial": 0,
+      "lead": "Três autores gregos falam de Osíris, em épocas diferentes. Toque em cada um.",
+      "abas": [
+        { "nome": "Heródoto", "texto": "Século V a.C. Ouve dos sacerdotes que deuses reinaram no Egito antes dos homens, e que o último foi Hórus, filho de Osíris, depois de depor Tifão [[fonte:herodoto-historias, II.144.2]].",
+          "extra": "Ele não conta o mito inteiro. E traduz os deuses para os gregos: \"Osíris, em língua grega, é Dioniso\" [[fonte:herodoto-historias, II.144.2]]." },
+        { "nome": "Diodoro", "texto": "Século I a.C. Ísis e Osíris são reis benfeitores: ela descobre o trigo e a cevada, ele inventa o cultivo [[fonte:diodoro-biblioteca-historica, I.14.1]].",
+          "extra": "Tifão corta o corpo em 26 partes; Ísis e Hórus o matam, e Ísis passa a reinar [[fonte:diodoro-biblioteca-historica, I.21.2-3]]. Para cada parte, ela faz uma figura de cera e aromas do tamanho de Osíris [[fonte:diodoro-biblioteca-historica, I.21.5]]." },
+        { "nome": "Plutarco", "texto": "Início do século II d.C. É quem conta a versão mais longa: o cofre, Biblos, as 14 partes e o julgamento de Hórus [[fonte:plutarco-isis-osiris, 13]] [[fonte:plutarco-isis-osiris, 19]].",
+          "extra": "Em Plutarco, Ísis solta Tífon depois da batalha [[fonte:plutarco-isis-osiris, 19]]. Em Diodoro, ela o mata [[fonte:diodoro-biblioteca-historica, I.21.2-3]]." }
+      ],
+      "depois": "O tradutor de Plutarco lembra que, entre os autores gregos, só Heródoto talvez seja mais citado pelos egiptólogos, e que Plutarco acerta muito e erra algumas coisas [[fonte:plutarco-isis-osiris, Introdução de Babbitt (pp. 4-5)]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "O mito em quatro minutos",
+      "id": "O5dXz1Tq_Yg", "canal": "TED-Ed", "inscritos": "23,1 mi", "duracao": "4 min", "idioma": "em inglês",
+      "nota": "Canal educativo do TED. Pela descrição, o vídeo conta a festa e o cofre de Set como \"mito egípcio\". Entre as fontes desta aula, o cofre aparece só em Plutarco [[fonte:plutarco-isis-osiris, 13]]. Assista sabendo de quem é a versão." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "Vinte e seis partes.", "opcoes": ["Heródoto", "Diodoro", "Plutarco"], "certa": "Diodoro",
+          "porque": "É Diodoro: Tifão dá uma parte a cada cúmplice, para todos dividirem a culpa [[fonte:diodoro-biblioteca-historica, I.21.2-3]]. Plutarco diz 14." },
+        { "frase": "Osíris, em língua grega, é Dioniso.", "opcoes": ["Heródoto", "Diodoro", "Plutarco"], "certa": "Heródoto",
+          "porque": "É Heródoto, que igualava deuses egípcios e gregos: Hórus seria Apolo [[fonte:herodoto-historias, II.144.2]]." },
+        { "frase": "Não deves pensar que alguma dessas histórias aconteceu do modo como é contada.", "opcoes": ["Heródoto", "Diodoro", "Plutarco"], "certa": "Plutarco",
+          "porque": "É Plutarco, falando com Cleia antes de contar o mito [[fonte:plutarco-isis-osiris, 11]]." }
+      ] },
+
+    { "tipo": "curiosidade", "peca": "commons-papiro-de-ani",
+      "texto": "No papiro de Ani, o deus Thoth declara: \"O coração de Osíris foi de fato pesado\". O \"Osíris\" ali é o próprio morto [[fonte:budge-livro-dos-mortos-1895, p. 258 (o coração e o ka; o veredito de Thoth)]]. Para o estudioso Mark Smith, os ritos davam ao morto um \"aspecto de Osíris\": ele entrava no séquito do deus, como devoto [[fonte:smith-osiris-falecido-2008, PDF p. 5 (o Osíris do morto)]]." },
+
+    { "tipo": "cena", "rotulo": "O túmulo", "titulo": "A ilha de Filas",
+      "citacao": "Todos os que moram na Tebaida, a parte mais antiga do Egito, consideram o juramento mais forte jurar \"pelo Osíris que jaz em Filas\".",
+      "paragrafos": [ "Diodoro ouviu que o túmulo de Osíris ficava numa ilha do Nilo junto a Filas, proibida a quem passava, com 360 taças de libação em volta [[fonte:diodoro-biblioteca-historica, I.22.3-6]].",
+                      "Plutarco fala da mesma ilha: intocada o ano todo, só os sacerdotes iam lá, num tempo certo, pôr coroas no túmulo. E diz que os ricos queriam ser enterrados em Ábidos, no mesmo chão que o corpo de Osíris [[fonte:plutarco-isis-osiris, 20]]." ],
+      "nota": "Os dois gregos repetem o que ouviram (\"dizem\"). Nenhum deles diz ter ido à ilha." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que Plutarco conta, o que se diz das fontes egípcias", "botao": "Ver as fontes egípcias", "voltar": "Voltar para Plutarco",
+      "antes": { "rotulo": "Plutarco, séc. II d.C.", "texto": "Tífon prende Osíris num cofre e o joga no rio [[fonte:plutarco-isis-osiris, 13]]. O cofre para numa coluna em Biblos [[fonte:plutarco-isis-osiris, 15]]. O corpo é cortado em 14 partes [[fonte:plutarco-isis-osiris, 18]]." },
+      "agora": { "rotulo": "Fontes egípcias, segundo Smith (2008)", "texto": "O assassino se chama Seth, e Osíris morre aos 28 anos [[fonte:smith-osiris-falecido-2008, PDF p. 4 (Seth)]]. Ísis procura e acha o corpo, que é refeito pela mumificação, e Hórus é criado em segredo nos pântanos de Quêmis [[fonte:smith-osiris-falecido-2008, PDF p. 4 (Ísis e Hórus)]]. Mas é um mosaico montado de fontes de datas e lugares diferentes [[fonte:smith-osiris-falecido-2008, PDF p. 4 (um mosaico)]]. O Ogma ainda não tem um texto egípcio do mito fichado: este lado vem do resumo do estudioso." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["osiris", "isis", "seth", "horus"] }
+  ]
+}

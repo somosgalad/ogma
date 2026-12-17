@@ -1,0 +1,96 @@
+{
+  "id": "eg-02-hieroglifos",
+  "titulo": "Hieróglifos",
+  "resumo": "As três escritas do Egito (hieróglifos, hierático e demótico), o que os gregos entenderam delas e como se aprendia a escrever.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "met-555442-ostraco-hieratico",
+  "blocos": [
+    { "tipo": "abertura", "peca": "met-555442-ostraco-hieratico",
+      "frase": "Na pedra, sinais desenhados. No papiro e no caco de calcário, a mesma escrita corrida à mão. O Egito escreveu de três jeitos. Os gregos falaram em dois.",
+      "fatos": [ { "n": "3", "rotulo": "escritas egípcias" }, { "n": "+3 mil", "rotulo": "anos de uso do hierático" }, { "n": "394", "rotulo": "d.C., o último hieróglifo" } ],
+      "legenda": "Óstraco de calcário com escrita hierática, do Novo Império (c. 1550–1080 a.C.), achado junto às cabanas dos trabalhadores do Vale dos Reis. Metropolitan Museum of Art [[fonte:acervo-met-egito, Met 555442]]." },
+
+    { "tipo": "abas", "rotulo": "As escritas", "titulo": "Uma língua, três escritas", "inicial": 0,
+      "lead": "Champollion, em 1822, já fala de três espécies de escrita: a hieroglífica, a hierática e a demótica [[fonte:champollion-carta-dacier-1822, p. 5 (hieróglifos fonéticos)]]. Toque em cada uma.",
+      "abas": [
+        { "nome": "Hieróglifos", "texto": "Os primeiros sinais aparecem por volta de 3200 a.C. [[fonte:verhoeven-hieratico-2023, PDF p. 4 (desde a 2ª dinastia)]]. Podiam ser pintados em cores, o que o hierático não tinha [[fonte:verhoeven-hieratico-2023, PDF p. 6 (cor e tinta)]].",
+          "extra": "Os egípcios chamavam cada sinal de tj.t, \"imagem\" [[fonte:verhoeven-hieratico-2023, PDF p. 5 (sinal por sinal)]]." },
+        { "nome": "Hierático", "texto": "A forma cursiva dos hieróglifos, feita à mão, a tinta, em papiro, óstracos, madeira e linho. Sempre da direita para a esquerda [[fonte:verhoeven-hieratico-2023, PDF p. 3 (resumo)]]. Tinta preta e, às vezes, vermelha [[fonte:verhoeven-hieratico-2023, PDF p. 6 (cor e tinta)]].",
+          "extra": "Aparece pelo menos desde a 2ª dinastia, c. 2800 a.C. A palavra egípcia para \"escrever\" e \"escriba\" se escreve com o material do escriba: pincel, tinta e paleta [[fonte:verhoeven-hieratico-2023, PDF p. 4 (desde a 2ª dinastia)]]." },
+        { "nome": "Demótico", "texto": "A partir de 750 a.C., foi tomando o lugar do hierático, que ficou sobretudo para textos rituais, funerários e científicos [[fonte:verhoeven-hieratico-2023, PDF p. 3 (resumo)]].",
+          "extra": "O nome é grego: Heródoto chama essas letras de \"demóticas\", do povo [[fonte:herodoto-historias, II.36.4]]. O último grafito demótico datado é de 452 d.C. [[fonte:verhoeven-hieratico-2023, PDF p. 7 (as últimas inscrições)]]." }
+      ] },
+
+    { "tipo": "numero", "valor": 394, "unidade": "d.C.",
+      "texto": "é o último ano do sistema hieroglífico, que no fim já só aparecia em inscrições na pedra. Ele durou mais que o hierático; o demótico ainda resistiu num grafito de 452 d.C. [[fonte:verhoeven-hieratico-2023, PDF p. 7 (as últimas inscrições)]]." },
+
+    { "tipo": "baralho", "rotulo": "Quem fala", "titulo": "Duas escritas, vistas de fora",
+      "lead": "Os gregos que foram ao Egito não liam a escrita de lá. Heródoto conta que, diante de uma inscrição, dependeu de um intérprete [[fonte:herodoto-historias, II.125.6]]. Passe as cartas e veja o que eles registraram.",
+      "cartas": [
+        { "nome": "Heródoto", "ano": "séc. V a.C.", "de": -490, "ate": -415, "cita": { "fonte": "herodoto-historias", "lugar": "II.36.4" },
+          "diz": "Os egípcios escrevem da direita para a esquerda e usam dois tipos de letras: umas se chamam sagradas, as outras, demóticas.",
+          "quem": "Grego, autor do primeiro relato grego conservado sobre o Egito, o livro II das Histórias [[fonte:moyer-historiadores-classicos-2014, PDF p. 4 (o livro II)]].",
+          "repare": "E acrescenta: os egípcios diziam que eles é que escreviam \"para a direita\", e os gregos \"para a esquerda\"." },
+        { "nome": "Diodoro", "ano": "séc. I a.C.", "de": -60, "ate": -56, "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "I.81.1" },
+          "diz": "Os sacerdotes ensinam aos filhos dois tipos de letras: as chamadas sagradas e as de aprendizado mais comum. E se dedicam mais à geometria e à aritmética.",
+          "quem": "Grego da Sicília. Visitou o Egito por volta de 60-56 a.C. e tirou boa parte do livro I de Hecateu de Abdera [[fonte:moyer-historiadores-classicos-2014, PDF p. 6 (a fonte de Diodoro)]].",
+          "repare": "Também fala de duas escritas, não de três." },
+        { "nome": "Clemente", "ano": "séc. II d.C.", "de": 100, "ate": 199, "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 5 (o nome hierático)" },
+          "diz": "Cria o nome hieratiká grammata, \"letras sacerdotais\". É dele que vem a palavra \"hierático\".",
+          "quem": "Clemente de Alexandria, escritor do século II d.C.",
+          "repare": "O nome pegou: é o que se usa até hoje." },
+        { "nome": "Verhoeven", "ano": "2023", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 5 (o nome hierático)" },
+          "diz": "As letras \"sagradas\" de Heródoto seriam o hierático, usado no tempo dele em livros funerários e religiosos. As \"demóticas\", a escrita da administração e do dia a dia.",
+          "quem": "Ursula Verhoeven, egiptóloga, no verbete sobre o hierático da UCLA Encyclopedia of Egyptology.",
+          "repare": "Heródoto só deu os nomes. Ligar cada nome a uma escrita é leitura de hoje." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "Nem todo estudioso aceitou essa ordem. Gustav Seyffarth, o adversário mais teimoso de Champollion, achava que o demótico era a escrita mais antiga, e os hieróglifos a mais nova [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 5 (Seyffarth)]]. As datas de hoje dizem o contrário: hieróglifos por volta de 3200 a.C., hierático desde c. 2800 a.C. [[fonte:verhoeven-hieratico-2023, PDF p. 4 (desde a 2ª dinastia)]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Lendo hieróglifos com uma curadora",
+      "id": "LwZB0MsXCjQ", "canal": "The British Museum", "inscritos": "804 mil", "duracao": "27 min", "idioma": "em inglês",
+      "nota": "Canal oficial do Museu Britânico, série Curator's Corner, com Ilona Regulski. O título promete ensinar a ler hieróglifos egípcios." },
+
+    { "tipo": "numero", "valor": 3, "unidade": "tamanhos de sinal",
+      "texto": "Os hieróglifos de som marcam consoantes, uma, duas ou três de uma vez. Emmanuel de Rougé fixou isso em 1867 [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 8 (de Rougé e o hierático)]]. Trinta anos antes, Lepsius já tinha mostrado que esses sinais são só de consoantes [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 7 (Lepsius, 1837)]]. Por isso as vogais quase não aparecem, como notou Rosellini em 1825 [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 7 (primeira confirmação)]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "Uma cena", "titulo": "Aprendendo a escrever",
+      "lead": "Em Deir el-Medina, a aldeia dos que trabalhavam nos túmulos do Vale dos Reis [[fonte:vymazalova-racoes-2016, PDF p. 9 (as rações de Deir el-Medina)]], sobraram muitos exercícios escolares [[fonte:verhoeven-hieratico-2023, PDF p. 12 (Deir el-Medina)]]. Passe as etapas na ordem em que se ensinava.",
+      "cartas": [
+        { "nome": "O material", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 11 (escola e óstracos)" }, "repare": "Siga até o fim.",
+          "diz": "Na montanha de Tebas, lascas de calcário estavam à mão, de graça. Escrever nelas, os óstracos, ficou muito comum. Também havia tábuas de madeira com exercícios." },
+        { "nome": "Sinais soltos", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 12 (Deir el-Medina)" }, "repare": "Siga até o fim.",
+          "diz": "O ensino começava com a repetição de sinais, um a um, e de formas gramaticais." },
+        { "nome": "Palavras e nomes", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 12 (Deir el-Medina)" }, "repare": "Siga até o fim.",
+          "diz": "Depois vinham palavras e nomes." },
+        { "nome": "Textos inteiros", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 12 (Deir el-Medina)" }, "repare": "Siga até o fim.",
+          "diz": "Por fim, o aluno copiava parágrafos de hinos, ensinamentos, cartas e fórmulas do Livro dos Mortos." },
+        { "nome": "Conferir", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 5 (sinal por sinal)" }, "repare": "Siga até o fim.",
+          "diz": "Um escriba formado anota no fim de um Livro dos Mortos que a cópia foi \"copiada, comparada, conferida e corrigida, sinal por sinal\"." },
+        { "nome": "Quem aprendia", "final": true, "cita": { "fonte": "malleson-cereais-2026", "lugar": "PDF p. 3 (resumo)" }, "repare": "Escrever era ofício de poucos.",
+          "diz": "Essa escola era para escribas. A grande maioria do povo era gente do campo, que não era escriba e vivia de plantar e processar cereais." }
+      ] },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe quem escreveu",
+      "perguntas": [
+        { "frase": "Usam dois tipos de letras: umas se chamam sagradas, as outras, demóticas.", "opcoes": ["Heródoto", "Champollion", "Clemente"], "certa": "Heródoto",
+          "porque": "É Heródoto, no século V a.C. O nome \"demótico\" que usamos hoje vem daí [[fonte:herodoto-historias, II.36.4]]." },
+        { "frase": "Copiado, comparado, conferido e corrigido, sinal por sinal.", "opcoes": ["Um escriba egípcio", "Diodoro", "Champollion"], "certa": "Um escriba egípcio",
+          "porque": "É o escriba do Livro dos Mortos de Yuya, numa nota no fim do manuscrito [[fonte:verhoeven-hieratico-2023, PDF p. 5 (sinal por sinal)]]." },
+        { "frase": "Quem achava que o demótico era a escrita egípcia mais antiga?", "aspas": false, "opcoes": ["Gustav Seyffarth", "Ursula Verhoeven", "Heródoto"], "certa": "Gustav Seyffarth",
+          "porque": "Seyffarth punha o demótico primeiro e os hieróglifos por último. Estava errado [[fonte:uljas-pioneiros-lingua-egipcia-2025, PDF p. 5 (Seyffarth)]]." }
+      ] },
+
+    { "tipo": "curiosidade", "peca": "met-545453-papiro-meketre",
+      "texto": "Este papiro saiu do túmulo de Meketre, em Tebas, e é de c. 1981-1975 a.C. [[fonte:acervo-met-egito-cotidiano, Met 545453]]. Para Verhoeven, é uma carta de exercício: hierático escrito para treinar [[fonte:verhoeven-hieratico-2023, PDF p. 8 (carta de exercício de Meketra)]]." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que Heródoto disse, o que se sabe hoje", "botao": "Ver o que se sabe hoje", "voltar": "Voltar para Heródoto",
+      "antes": { "rotulo": "Heródoto, séc. V a.C.", "texto": "Os egípcios usam dois tipos de letras, as sagradas e as demóticas, e escrevem da direita para a esquerda [[fonte:herodoto-historias, II.36.4]]." },
+      "agora": { "rotulo": "Estudiosos hoje", "texto": "Eram três escritas. Ao contrário dos hieróglifos, o hierático ia sempre da direita para a esquerda, e durou mais de três mil anos [[fonte:verhoeven-hieratico-2023, PDF p. 3 (resumo)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["hieroglifo", "hieratico", "demotico", "ostraco", "deir-el-medina"] }
+  ]
+}

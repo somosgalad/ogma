@@ -1,0 +1,84 @@
+{
+  "id": "eg-01-dadiva-do-nilo",
+  "titulo": "A dádiva do Nilo",
+  "resumo": "O rio que enchia no verão, o que Heródoto e Diodoro viram e perguntaram, e o que o estudo de hoje acrescenta sobre a cheia.",
+  "minutos": 8,
+  "aula_cerebro": null,
+  "peca_capa": "met-544260-modelo-de-barco",
+  "blocos": [
+    { "tipo": "abertura", "peca": "met-544260-modelo-de-barco",
+      "frase": "Para Heródoto, o Egito a que os gregos chegavam de barco era terra feita pelo rio.",
+      "fatos": [ { "n": "100", "rotulo": "dias de cheia, segundo Heródoto" }, { "n": "16", "rotulo": "côvados de subida para regar a terra, no tempo dele" }, { "n": "3", "rotulo": "explicações gregas para a cheia" } ],
+      "legenda": "Modelo de barco de madeira pintada e linho, do Médio Império, achado em Meir, segundo o Met [[fonte:acervo-met-nilo, Met 544260]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "O ano do rio", "titulo": "Um ano de cheia, contado por dois gregos",
+      "lead": "Heródoto escreve no século V a.C.; Diodoro, quatro séculos depois. Os dois viram o Egito de fora. Passe as etapas como eles contam.",
+      "cartas": [
+        { "nome": "O solstício", "cita": { "fonte": "herodoto-historias", "lugar": "II.19.2-3" }, "repare": "É o que Heródoto conta. Passe até o fim.",
+          "diz": "No solstício de verão o Nilo começa a encher. Sobe por cem dias e depois recua, e fica baixo o inverno inteiro." },
+        { "nome": "O lodo novo", "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "I.36.2" }, "repare": "Diodoro concorda no começo, mas mede o fim pelo equinócio.",
+          "diz": "O rio cresce até o equinócio de outono e traz sempre lodo novo. Molha a terra de pousio, a de semeadura e a de plantio." },
+        { "nome": "As ilhas", "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "I.36.7-8" }, "repare": "Diodoro diz que quem só ouve falar acha inacreditável.",
+          "diz": "A água cobre quase todo o país. Cidades, aldeias e casas ficam sobre aterros feitos à mão, e a paisagem parece as ilhas Cíclades." },
+        { "nome": "A semeadura", "cita": { "fonte": "herodoto-historias", "lugar": "II.14.2" }, "repare": "Heródoto fala da terra baixa, ao norte de Mênfis.",
+          "diz": "Quando a água se retira, cada um semeia o seu campo e solta nele os porcos, que pisam a semente." },
+        { "nome": "A colheita", "cita": { "fonte": "herodoto-historias", "lugar": "II.14.2" }, "repare": "Passe para ver o limite.",
+          "diz": "Depois é só esperar a colheita e usar os porcos de novo para debulhar o grão." },
+        { "nome": "O exagero", "final": true, "cita": { "fonte": "herodoto-historias", "lugar": "II.14.2" }, "repare": "Quem olha de fora vê o que é diferente e esquece o resto.",
+          "diz": "Heródoto diz que ali ninguém precisava de arado nem de enxada. É exagero de quem olha de fora: Diodoro fala de arados leves." }
+      ] },
+
+    { "tipo": "numero", "valor": 100, "unidade": "dias",
+      "texto": "de rio subindo, a partir do solstício de verão. É a conta de Heródoto [[fonte:herodoto-historias, II.19.2-3]]. Um estudo de 2026 põe a cheia de julho a setembro, baixando até novembro [[fonte:driaux-agua-comunidades-2026, PDF p. 5 (a cheia e Hapi)]]." },
+
+    { "tipo": "abas", "rotulo": "O enigma", "titulo": "Por que o rio enche no verão?", "inicial": 0,
+      "lead": "Todo rio baixa no verão. O Nilo sobe. Heródoto quis saber o porquê [[fonte:herodoto-historias, II.19.2-3]]. Toque em cada resposta.",
+      "abas": [
+        { "nome": "Os egípcios", "texto": "Não responderam.", "extra": "Heródoto diz que perguntou a eles que força tinha o Nilo para ser o contrário dos outros rios, e não conseguiu saber nada [[fonte:herodoto-historias, II.19.2-3]]." },
+        { "nome": "Os gregos", "texto": "Deram três explicações.", "extra": "Segundo Heródoto, eram gregos que queriam ficar famosos pela sabedoria. Duas delas, ele diz, nem valem ser lembradas [[fonte:herodoto-historias, II.20.1]]." },
+        { "nome": "A neve", "texto": "A cheia viria da neve derretida.", "extra": "Heródoto acha essa a mais razoável e, mesmo assim, a mais enganada: para ele, o rio vem da Líbia, pelo meio dos etíopes, terras quentes [[fonte:herodoto-historias, II.22.1]]." }
+      ],
+      "depois": "Repare: as três respostas são gregas. O que os egípcios pensavam da cheia, Heródoto não conseguiu ouvir." },
+
+    { "tipo": "repare",
+      "texto": "A frase \"dádiva do rio\" é de Heródoto, não dos egípcios. E ele a usa para a terra baixa do norte, onde os gregos desembarcavam, não para o país inteiro [[fonte:herodoto-historias, II.5.1]]." },
+
+    { "tipo": "curiosidade",
+      "texto": "O rio mudava de cor. Autores árabes, muito depois dos faraós, contaram que a água ficava verde semanas antes da cheia e vermelha quando ela chegava, da cor do lodo. Os textos egípcios não falam disso [[fonte:driaux-agua-comunidades-2026, PDF p. 7 (água verde, água vermelha)]]. Por uns cinco meses do ano, a água do Nilo não era boa para beber [[fonte:driaux-agua-comunidades-2026, PDF p. 7 (cinco meses de água ruim)]]." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe a voz",
+      "perguntas": [
+        { "frase": "Dádiva do rio.", "opcoes": ["Heródoto", "Diodoro", "Conto de Sinuhe"], "certa": "Heródoto",
+          "porque": "É Heródoto, falando da terra baixa a que os gregos chegavam por mar [[fonte:herodoto-historias, II.5.1]]." },
+        { "frase": "A paisagem fica parecida com as ilhas Cíclades.", "opcoes": ["Heródoto", "Diodoro", "Conto de Sinuhe"], "certa": "Diodoro",
+          "porque": "Diodoro descreve as cidades sobre aterros, cercadas de água na cheia [[fonte:diodoro-biblioteca-historica, I.36.7-8]]." },
+        { "frase": "A água do rio é bebida quando tu queres.", "opcoes": ["Heródoto", "Diodoro", "Conto de Sinuhe"], "certa": "Conto de Sinuhe",
+          "porque": "É a única voz egípcia do quiz: Sinuhe falando ao rei. Para Driaux, a frase mostra a autoridade do rei sobre a água [[fonte:driaux-agua-comunidades-2026, PDF p. 6 (Sinuhe)]]." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "Medir de novo", "titulo": "O lote que o rio levou",
+      "citacao": "Se o rio levava alguma parte do lote de alguém, este ia até o rei e mostrava o que tinha acontecido.",
+      "paragrafos": [ "Heródoto conta que o rei mandava gente examinar e medir de novo quanto o terreno tinha diminuído, para cobrar o imposto em proporção [[fonte:herodoto-historias, II.109.2-3]].",
+                      "E arrisca: \"parece-me\" que a geometria nasceu daí e passou para a Grécia. Diodoro também diz que os sacerdotes ensinavam geometria e aritmética aos filhos [[fonte:diodoro-biblioteca-historica, I.81.1]]." ],
+      "nota": "A ligação entre a cheia e a geometria é opinião de Heródoto, não um registro egípcio." },
+
+    { "tipo": "tempo", "rotulo": "A régua do rio", "titulo": "Quanto o rio precisava subir",
+      "marcos": [
+        { "quando": "Rei Méris", "titulo": "8 côvados", "texto": "No tempo do rei Méris, segundo os sacerdotes, bastava o rio subir oito côvados para regar a terra abaixo de Mênfis [[fonte:herodoto-historias, II.13.1]]." },
+        { "quando": "c. 430 a.C.", "titulo": "16 côvados", "texto": "No tempo de Heródoto, eram precisos quinze ou dezesseis. Para ele, prova de que o solo subia com o lodo [[fonte:herodoto-historias, II.13.1]]." },
+        { "quando": "c. 60-56 a.C.", "titulo": "Diodoro vê a cheia", "texto": "Segundo Moyer, Diodoro visitou o Egito por volta de 60-56 a.C. [[fonte:moyer-historiadores-classicos-2014, PDF p. 6 (a fonte de Diodoro)]]. Ele diz que a cheia espanta quem vê e parece inacreditável a quem só ouve [[fonte:diodoro-biblioteca-historica, I.36.7-8]]." },
+        { "quando": "Hoje", "titulo": "Aldeias nos diques", "texto": "O estudo atual explica as \"ilhas\" de Diodoro: as aldeias ficavam sobre diques naturais e às vezes em ilhas do rio [[fonte:driaux-agua-comunidades-2026, PDF p. 7 (aldeias nos diques)]]." }
+      ],
+      "depois": "Os números de Méris vêm dos sacerdotes, por meio de Heródoto. Não são medida conferida." },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "Do Médio Império",
+      "pecas": ["met-544260-modelo-de-barco", "met-544227-hipopotamo-william"] },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que Heródoto perguntou, o que se sabe hoje", "botao": "Ver o estudo de hoje", "voltar": "Voltar para Heródoto",
+      "antes": { "rotulo": "Heródoto, c. 430 a.C.", "texto": "O rio sobe cem dias a partir do solstício. Ele perguntou a causa aos egípcios e ninguém soube dizer [[fonte:herodoto-historias, II.19.2-3]]." },
+      "agora": { "rotulo": "Driaux, 2026", "texto": "A cheia ia de julho a setembro e marcava o calendário agrícola. Os egípcios a viam como uma entidade divina, com os traços do deus Hapi [[fonte:driaux-agua-comunidades-2026, PDF p. 5 (a cheia e Hapi)]], e o rei era tido como o responsável pela abundância da terra [[fonte:driaux-agua-comunidades-2026, PDF p. 5 (o rei e a água)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["dadiva-do-rio", "cheia-do-nilo", "hapi"] }
+  ]
+}

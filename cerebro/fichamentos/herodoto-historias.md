@@ -145,3 +145,93 @@ fonte: herodoto-historias
 - **Tradução (IA):** Antes desses homens, os que governavam o Egito eram deuses, que não viviam junto com os homens, e a cada vez um deles era o mais poderoso; o último a reinar foi Hórus, filho de Osíris, a quem os gregos chamam Apolo; ele depôs Tifão e foi o último a reinar no Egito. Osíris, em língua grega, é Dioniso.
 - **Sustenta:** Heródoto registra que, segundo os sacerdotes, deuses reinaram no Egito antes dos homens, e o último foi Hórus, filho de Osíris, depois de vencer Tifão (nome grego do inimigo de Osíris, o mesmo que Plutarco usa). Mostra também o costume grego de igualar deuses egípcios aos seus: Osíris = Dioniso, Hórus = Apolo.
 - **Certeza:** tradicao
+
+## II.2.4-5
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** τὰ μὲν δὴ πρῶτα ἀκούσας ἥσυχος ἦν ὁ ποιμήν· ὡς δὲ πολλάκις φοιτέοντι καὶ ἐπιμελομένῳ πολλὸν ἦν τοῦτο τὸ ἔπος, οὕτω δὴ σημήνας τῷ δεσπότῃ ἤγαγε τὰ παιδία κελεύσαντος ἐς ὄψιν τὴν ἐκείνου. ἀκούσας δὲ καὶ αὐτὸς ὁ Ψαμμήτιχος ἐπυνθάνετο οἵτινες ἀνθρώπων βεκός τι καλέουσι, πυνθανόμενος δὲ εὕρισκε Φρύγας καλέοντας τὸν ἄρτον. οὕτω συνεχώρησαν Αἰγύπτιοι καὶ τοιούτῳ σταθμησάμενοι πρήγματι τοὺς Φρύγας πρεσβυτέρους εἶναι ἑωυτῶν. ὧδε μὲν γενέσθαι τῶν ἱρέων τοῦ Ἡφαίστου τοῦ ἐν Μέμφι ἤκουον· Ἕλληνες δὲ λέγουσι ἄλλα τε μάταια πολλὰ καὶ ὡς γυναικῶν τὰς γλώσσας ὁ Ψαμμήτιχος ἐκταμὼν τὴν δίαιταν οὕτω ἐποιήσατο τῶν παίδων παρὰ ταύτῃσι τῇσι γυναιξί.
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** When he first heard this, he kept quiet about it; but when, coming often and paying careful attention, he kept hearing this same word, he told his master at last and brought the children into the king's presence as required. Psammetichus then heard them himself, and asked to what language the word “Bekos” belonged; he found it to be a Phrygian word, signifying bread. Reasoning from this, the Egyptians acknowledged that the Phrygians were older than they. This is the story which I heard from the priests of Hephaestus' temple at Memphis; the Greeks say among many foolish things that Psammetichus had the children reared by women whose tongues he had cut out.
+
+- **Tradução (IA):** O pastor, quando ouviu isso pela primeira vez, ficou quieto; mas, como a palavra se repetia muitas vezes quando ele ia lá cuidar das crianças, avisou o senhor e, por ordem dele, levou as crianças à sua presença. Psamético ouviu também e procurou saber quais homens chamam alguma coisa de "bekos"; e, procurando, descobriu que os frígios chamam assim o pão. Assim os egípcios, pesando a questão por essa prova, admitiram que os frígios eram mais antigos que eles. Foi assim que aconteceu, segundo ouvi dos sacerdotes de Hefesto em Mênfis; os gregos contam, entre muitas outras tolices, que Psamético cortou a língua de algumas mulheres e deu a elas as crianças para criar.
+- **Sustenta:** O experimento de Psamético para saber qual povo era o mais antigo: duas crianças criadas sem ouvir fala dizem "bekos", palavra frígia para pão. Heródoto separa a versão dos sacerdotes de Mênfis da versão dos gregos, que ele chama de tolice. Mostra o método dele: ouvir, comparar versões e escolher. A história é relato que Heródoto ouviu, não registro egípcio do experimento.
+- **Certeza:** tradicao
+
+## II.3.1-2
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** κατὰ μὲν δὴ τὴν τροφὴν τῶν παίδων τοσαῦτα ἔλεγον, ἤκουσα δὲ καὶ ἄλλα ἐν Μέμφι ἐλθὼν ἐς λόγους τοῖσι ἱρεῦσι τοῦ Ἡφαίστου. καὶ δὴ καὶ ἐς Θήβας τε καὶ ἐς Ἡλίου πόλιν αὐτῶν τούτων εἵνεκεν ἐτραπόμην, ἐθέλων εἰδέναι εἰ συμβήσονται τοῖσι λόγοισι τοῖσι ἐν Μέμφι· οἱ γὰρ Ἡλιοπολῖται λέγονται Αἰγυπτίων εἶναι λογιώτατοι. τὰ μέν νυν θεῖα τῶν ἀπηγημάτων οἷα ἤκουον οὐκ εἰμὶ πρόθυμος ἐξηγέεσθαι, ἔξω ἢ τὰ οὐνόματα αὐτῶν μοῦνον, νομίζων πάντας ἀνθρώπους ἴσον περὶ αὐτῶν ἐπίστασθαι· τὰ δʼ ἂν ἐπιμνησθέω αὐτῶν, ὑπὸ τοῦ λόγου ἐξαναγκαζόμενος ἐπιμνησθήσομαι.
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** Besides this story of the rearing of the children, I also heard other things at Memphis in conversation with the priests of Hephaestus; and I visited Thebes and Heliopolis, too, for this very purpose, because I wished to know if the people of those places would tell me the same story as the priests at Memphis; for the people of Heliopolis are said to be the most learned of the Egyptians. Now, such stories as I heard about the gods I am not ready to relate, except their names, for I believe that all men are equally knowledgeable about them; and I shall say about them what I am constrained to say by the course of my history.
+
+- **Tradução (IA):** Sobre a criação das crianças, foi isso que disseram; mas ouvi também outras coisas em Mênfis, conversando com os sacerdotes de Hefesto. E fui também a Tebas e a Heliópolis por causa disso mesmo, querendo saber se diriam o mesmo que em Mênfis; pois os de Heliópolis têm fama de ser os mais sábios dos egípcios. As histórias sobre os deuses que ouvi, não estou disposto a contar, a não ser só os nomes, porque acho que todos os homens sabem o mesmo sobre elas; o que eu mencionar delas, mencionarei forçado pelo rumo da narrativa.
+- **Sustenta:** Heródoto diz como trabalhou: conversou com sacerdotes em Mênfis e foi a Tebas e a Heliópolis conferir se as versões batiam. Também avisa que vai calar o que ouviu sobre os deuses. É o próprio autor descrevendo o método e o limite dele.
+- **Certeza:** atestado
+
+## II.13.1
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** ἔλεγον δὲ καὶ τόδε μοι μέγα τεκμήριον περὶ τῆς χώρης ταύτης οἱ ἱρέες, ὡς ἐπὶ Μοίριος βασιλέος, ὅκως ἔλθοι ὁ ποταμὸς ἐπὶ ὀκτὼ πήχεας τὸ ἐλάχιστον, ἄρδεσκε Αἴγυπτον τὴν ἔνερθε Μέμφιος· καὶ Μοίρι οὔκω ἦν ἔτεα εἰνακόσια τετελευτηκότι ὅτε τῶν ἱρέων ταῦτα ἐγὼ ἤκουον. νῦν δὲ εἰ μὴ ἐπʼ ἑκκαίδεκα ἢ πεντεκαίδεκα πήχεας ἀναβῇ τὸ ἐλάχιστον ὁ ποταμός, οὐκ ὑπερβαίνει ἐς τὴν χώρην.
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** This, too, that the priests told me about Egypt, is a strong proof: when Moeris was king, if the river rose as much as thirteen feet, it watered all of Egypt below Memphis. Moeris had not been dead nine hundred years when I heard this from the priests. But now, if the river does not rise at least twenty-six or twenty-five feet, the land is not flooded.
+
+- **Tradução (IA):** Os sacerdotes me disseram também isto, uma grande prova sobre esta terra: no tempo do rei Méris, quando o rio subia pelo menos oito côvados, regava o Egito abaixo de Mênfis; e Méris ainda não tinha novecentos anos de morto quando ouvi isso dos sacerdotes. Mas agora, se o rio não sobe pelo menos dezesseis ou quinze côvados, não transborda sobre a terra.
+- **Sustenta:** Segundo os sacerdotes ouvidos por Heródoto, a cheia que bastava para regar a terra abaixo de Mênfis era de 8 côvados no tempo do rei Méris e de 15 ou 16 no tempo de Heródoto. Para ele, é prova de que o solo vai subindo com o lodo. Atenção: o grego dá côvados (πήχεις); o inglês de Godley converte para pés. Os números vêm dos sacerdotes, por meio de Heródoto, e não são medida conferida.
+- **Certeza:** atestado
+
+## II.19.2-3
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** πρόθυμος δὲ ἔα τάδε παρʼ αὐτῶν πυθέσθαι, ὅ τι κατέρχεται μὲν ὁ Νεῖλος πληθύων ἀπὸ τροπέων τῶν θερινέων ἀρξάμενος ἐπὶ ἑκατὸν ἡμέρας, πελάσας δὲ ἐς τὸν ἀριθμὸν τουτέων τῶν ἡμερέων ὀπίσω ἀπέρχεται ἀπολείπων τὸ ῥέεθρον, ὥστε βραχὺς τὸν χειμῶνα ἅπαντα διατελέει ἐὼν μέχρι οὗ αὖτις τροπέων τῶν θερινέων. τούτων ὦν πέρι οὐδενὸς οὐδὲν οἷός τε ἐγενόμην παραλαβεῖν παρὰ τῶν Αἰγυπτίων, ἱστορέων αὐτοὺς ἥντινα δύναμιν ἔχει ὁ Νεῖλος τὰ ἔμπαλιν πεφυκέναι τῶν ἄλλων ποταμῶν· ταῦτά τε δὴ τὰ λελεγμένα βουλόμενος εἰδέναι ἱστόρεον καὶ ὅ τι αὔρας ἀποπνεούσας μοῦνος ποταμῶν πάντων οὐ παρέχεται.
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** Yet I was anxious to learn from them why the Nile comes down with a rising flood for a hundred days from the summer solstice; and when this number of days is passed, sinks again with a diminishing stream, so that the river is low for the whole winter until the summer solstice again. I was not able to get any information from any of the Egyptians regarding this, when I asked them what power the Nile has to be contrary in nature to all other rivers. I wished to know this, and asked; also, why no breezes blew from it as from every other river.
+
+- **Tradução (IA):** Eu queria muito saber deles por que o Nilo desce cheio a partir do solstício de verão, por cem dias, e, chegando perto desse número de dias, recua e deixa o leito, de modo que fica baixo o inverno inteiro, até o solstício de verão de novo. Sobre nada disso consegui saber coisa alguma dos egípcios, quando lhes perguntava que força tem o Nilo para ser, por natureza, o contrário dos outros rios. Queria saber isso que eu disse e perguntava também por que é o único de todos os rios que não sopra brisas.
+- **Sustenta:** A cheia segundo Heródoto: começa no solstício de verão, sobe por cem dias e depois baixa, e o rio fica baixo todo o inverno. Ele diz que perguntou a causa aos egípcios e não conseguiu resposta nenhuma. Diodoro (I.36.2) dá um calendário parecido: do solstício de verão ao equinócio de outono.
+- **Certeza:** atestado
+
+## II.20.1
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** ἀλλὰ Ἑλλῄνων μὲν τινὲς ἐπίσημοι βουλόμενοι γενέσθαι σοφίην ἔλεξαν περὶ τοῦ ὕδατος τούτου τριφασίας ὁδούς· τῶν τὰς μὲν δύο τῶν ὁδῶν οὐδʼ ἀξιῶ μνησθῆναι εἰ μὴ ὅσον σημῆναι βουλόμενος μοῦνον·
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** But some of the Greeks, wishing to be notable for cleverness, put forward three opinions about this river, two of which I would not even mention except just to show what they are.
+
+- **Tradução (IA):** Mas alguns gregos, querendo ficar famosos pela sabedoria, deram três explicações para essa água; duas delas nem acho que valha lembrar, a não ser só para indicá-las.
+- **Sustenta:** Heródoto diz que gregos que queriam fama de sábios propuseram três explicações para a cheia do Nilo, e despreza duas delas. Mostra que a cheia era um enigma discutido entre os gregos.
+- **Certeza:** atestado
+
+## II.22.1
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** ἡ δὲ τρίτη τῶν ὁδῶν πολλὸν ἐπιεικεστάτη ἐοῦσα μάλιστα ἔψευσται· λέγει γὰρ δὴ οὐδʼ αὕτη οὐδέν, φαμένη τὸν Νεῖλον ῥέειν ἀπὸ τηκομένης χιόνος· ὃς ῥέει μὲν ἐκ Λιβύης διὰ μέσων Αἰθιόπων, ἐκδιδοῖ δὲ ἐς Αἴγυπτον.
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** The third opinion is by far the most plausible, yet the most erroneous of all. It has no more truth in it than the others. According to this, the Nile flows from where snows melt; but it flows from Libya through the midst of Ethiopia, and comes out into Egypt.
+
+- **Tradução (IA):** A terceira explicação, de longe a mais razoável, é a mais enganada: ela também não diz nada, ao afirmar que o Nilo corre da neve que derrete; ele corre da Líbia pelo meio dos etíopes e desemboca no Egito.
+- **Sustenta:** Uma das explicações gregas dizia que a cheia vinha da neve derretida; Heródoto a acha a mais razoável e, ainda assim, a rejeita, porque o rio vem de terras quentes. É o debate grego sobre o Nilo, não uma explicação egípcia.
+- **Certeza:** atestado
+
+## II.109.2-3
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** εἰ δὲ τινὸς τοῦ κλήρου ὁ ποταμός τι παρέλοιτο, ἐλθὼν ἂν πρὸς αὐτὸν ἐσήμαινε τὸ γεγενημένον· ὁ δὲ ἔπεμπε τοὺς ἐπισκεψομένους καὶ ἀναμετρήσοντας ὅσῳ ἐλάσσων ὁ χῶρος γέγονε, ὅκως τοῦ λοιποῦ κατὰ λόγον τῆς τεταγμένης ἀποφορῆς τελέοι. δοκέει δέ μοι ἐνθεῦτεν γεωμετρίη εὑρεθεῖσα ἐς τὴν Ἑλλάδα ἐπανελθεῖν· πόλον μὲν γὰρ καὶ γνώμονα καὶ τὰ δυώδεκα μέρεα τῆς ἡμέρης παρὰ Βαβυλωνίων ἔμαθον οἱ Ἕλληνες.
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** And any man who was robbed by the river of part of his land could come to Sesostris and declare what had happened; then the king would send men to look into it and calculate the part by which the land was diminished, so that thereafter it should pay in proportion to the tax originally imposed. From this, in my opinion, the Greeks learned the art of measuring land; the sunclock and the sundial, and the twelve divisions of the day, came to Hellas from Babylonia and not from Egypt.
+
+- **Tradução (IA):** Se o rio levava alguma parte do lote de alguém, este ia até o rei e mostrava o que tinha acontecido; e o rei mandava gente para examinar e medir de novo quanto o terreno tinha diminuído, para que dali em diante pagasse o imposto em proporção. Parece-me que daí a geometria foi inventada e passou para a Grécia; pois o polo, o gnômon e as doze partes do dia os gregos aprenderam com os babilônios.
+- **Sustenta:** Heródoto conta que, quando a cheia comia parte de um lote, o rei mandava medir de novo para acertar o imposto, e acha ("parece-me") que a geometria nasceu disso e foi para a Grécia. É opinião dele; o rei da história é Sesóstris, que os sacerdotes lhe apresentaram.
+- **Certeza:** atestado
+
+## II.125.1-2
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** ἐποιήθη δὲ ὧδε αὕτη ἡ πυραμίς· ἀναβαθμῶν τρόπον, τὰς μετεξέτεροι κρόσσας οἳ δὲ βωμίδας ὀνομάζουσι, τοιαύτην τὸ πρῶτον ἐπείτε ἐποίησαν αὐτήν, ἤειρον τοὺς ἐπιλοίπους λίθους μηχανῇσι ξύλων βραχέων πεποιημένῃσι, χαμᾶθεν μὲν ἐπὶ τὸν πρῶτον στοῖχον τῶν ἀναβαθμῶν ἀείροντες·
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** This pyramid was made like stairs, which some call steps and others, tiers. When this, its first form, was completed, the workmen used short wooden logs as levers to raise the rest of the stones; they heaved up the blocks from the ground onto the first tier of steps;
+
+- **Tradução (IA):** Esta pirâmide foi feita assim: em forma de degraus, que uns chamam de ameias e outros de altares. Depois de a fazerem primeiro assim, erguiam as pedras restantes com máquinas feitas de madeiras curtas, levantando-as do chão até a primeira fileira de degraus.
+- **Sustenta:** Como Heródoto diz que a pirâmide de Quéops foi feita: primeiro em degraus, depois com as pedras erguidas de degrau em degrau por máquinas de madeira curta. É explicação que ele ouviu ou deduziu, cerca de dois mil anos depois da obra; não diz ter visto nada disso.
+- **Certeza:** tradicao
+
+## II.128.1
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** ταῦτα ἕξ τε καὶ ἑκατὸν λογίζονται ἔτεα, ἐν τοῖσι Αἰγυπτίοισί τε πᾶσαν εἶναι κακότητα καὶ τὰ ἱρὰ χρόνου τοσούτου κατακληισθέντα οὐκ ἀνοιχθῆναι. τούτους ὑπὸ μίσεος οὐ κάρτα θέλουσι Αἰγύπτιοι ὀνομάζειν, ἀλλὰ καὶ τὰς πυραμίδας καλέουσι ποιμένος Φιλίτιος, ὃς τοῦτον τὸν χρόνον ἔνεμε κτήνεα κατὰ ταῦτα τὰ χωρία.
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** Thus, they reckon that for a hundred and six years Egypt was in great misery and the temples so long shut were never opened. The people hate the memory of these two kings so much that they do not much wish to name them, and call the pyramids after the shepherd Philitis, who then pastured his flocks in this place.
+
+- **Tradução (IA):** Contam cento e seis anos, nos quais os egípcios viveram toda miséria e os templos, fechados por tanto tempo, não foram abertos. Por ódio, os egípcios não querem muito dizer o nome desses reis, e chamam as pirâmides do pastor Filítis, que naquele tempo apascentava rebanhos nesses lugares.
+- **Sustenta:** Na versão que Heródoto ouviu, Quéops e Quéfren governaram 106 anos de miséria, com os templos fechados, e o povo os odiava a ponto de chamar as pirâmides pelo nome de um pastor, Filítis. É tradição contada a um grego, cerca de dois mil anos depois.
+- **Certeza:** tradicao
+
+## II.154.2
+> **Grego (Perseus, edição de A. D. Godley, Loeb, 1920):** καὶ δὴ καὶ παῖδας παρέβαλε αὐτοῖσι Αἰγυπτίους τὴν Ἑλλάδα γλῶσσαν ἐκδιδάσκεσθαι. ἀπὸ δὲ τούτων ἐκμαθόντων τὴν γλῶσσαν οἱ νῦν ἑρμηνέες ἐν Αἰγύπτῳ γεγόνασι.
+>
+> **Inglês (Godley, 1920, texto modernizado pelo Perseus):** Moreover, he put Egyptian boys in their hands to be taught Greek, and from these, who learned the language, are descended the present-day Egyptian interpreters.
+
+- **Tradução (IA):** E também entregou a eles meninos egípcios para aprenderem a língua grega; e destes, que aprenderam a língua, descendem os intérpretes que há hoje no Egito.
+- **Sustenta:** Segundo Heródoto, Psamético mandou meninos egípcios aprender grego com mercenários gregos, e deles descendem os intérpretes do tempo de Heródoto. Ajuda a entender de quem ele dependia para ouvir os egípcios (ver II.125.6, em que um intérprete lê para ele uma inscrição).
+- **Certeza:** atestado

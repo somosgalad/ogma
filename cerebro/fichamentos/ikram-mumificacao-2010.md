@@ -43,3 +43,38 @@ fonte: ikram-mumificacao-2010
 - **Tradução (IA):** Além dos humanos, os egípcios também mumificavam animais. Há pelo menos quatro tipos de múmias de animais: animais de estimação, animais sagrados, oferendas votivas e oferendas de alimento.
 - **Sustenta:** Mumificação de animais, com quatro tipos. Liga-se à máscara de múmia de crocodilo do Met e ao luto pelos gatos em Heródoto (II.66.4).
 - **Certeza:** hipotese
+
+## PDF p. 3 (vários métodos ao mesmo tempo)
+> **Inglês:** it became usual to have several different methods of mummification practiced concurrently, depending on the embalming house used, costs, and the preference of the deceased.
+
+- **Tradução (IA):** tornou-se comum haver vários métodos de mumificação praticados ao mesmo tempo, conforme a casa de embalsamamento, os custos e a preferência do morto.
+- **Sustenta:** Havia mais de um método ao mesmo tempo, e o preço pesava. Paráfrase da frase seguinte (texto protegido): quem podia pagar era mumificado, e o tipo de mumificação dependia em parte da riqueza. Combina com os três preços de Heródoto (II.86-88).
+- **Certeza:** hipotese
+
+## PDF p. 4 (a palavra múmia)
+> **Inglês:** This mistake led to powdered mummies being used as a source of medicine (bitumen/asphalt) starting in the 12th century CE if not before
+
+- **Tradução (IA):** Esse engano levou ao uso de múmias em pó como fonte de remédio (betume/asfalto) a partir do século XII d.C., se não antes.
+- **Sustenta:** Paráfrase do contexto (protegido): "múmia" vem da palavra persa e árabe mum, betume; os árabes acharam, por engano, que a cor escura das múmias vinha do betume, quando na maior parte vinha de óleos, resinas, sujeira e idade. Daí o pó de múmia vendido como remédio, também na Europa, e até múmias falsas feitas para exportar.
+- **Certeza:** hipotese
+
+## PDF p. 4 (cérebro)
+> **Inglês:** In the 18th Dynasty, it was common to remove the brain, first via the foramen magnum and then from the left nostril by breaking through the ethmoid bone
+
+- **Tradução (IA):** Na 18ª dinastia, era comum retirar o cérebro, primeiro pelo forame magno e depois pela narina esquerda, rompendo o osso etmoide.
+- **Sustenta:** O estudo das múmias confirma a retirada do cérebro pelo nariz que Heródoto (II.86) descreve, com data (18ª dinastia) e detalhe (a narina esquerda). Paráfrase do resto (protegido): depois a cavidade do crânio era preenchida com resina líquida.
+- **Certeza:** hipotese
+
+## PDF p. 4 (ouro nas máscaras)
+> **Inglês:** The yellow paint and/or gold leaf used on masks were symbolic of the physical manifestation of this transformation as the flesh of the gods was made of gold
+
+- **Tradução (IA):** A tinta amarela e/ou a folha de ouro usadas nas máscaras simbolizavam a manifestação física dessa transformação, pois a carne dos deuses era feita de ouro.
+- **Sustenta:** Por que as máscaras de múmia são amarelas ou douradas. A "transformação" é a do morto num ser divino, que Ikram descreve logo antes: o enfaixamento era a etapa final que transformava o morto, e desde o Médio Império o morto ressuscitado era chamado "Osíris".
+- **Certeza:** hipotese
+
+## PDF p. 5 (o que as múmias contam)
+> **Inglês:** Since that time, mummies have been used to shed light on the Egyptian's diet, diseases, medical practices, family relationships, health, technology, ethnicity, and trade goods
+
+- **Tradução (IA):** Desde então, as múmias têm sido usadas para esclarecer a dieta dos egípcios, as doenças, as práticas médicas, as relações de família, a saúde, a tecnologia, a origem e os produtos de comércio.
+- **Sustenta:** "Desde então" = desde os anos 1960, quando os estudos ficaram sistemáticos. Paráfrase do resto (protegido): os métodos vão do exame a olho à radiografia, tomografia (CT) e testes de DNA.
+- **Certeza:** hipotese

@@ -1,0 +1,91 @@
+{
+  "id": "eg-10-egito-dos-gregos",
+  "titulo": "O Egito dos gregos",
+  "resumo": "O Egito \"ao contrário\" de Heródoto, Hecateu diante das estátuas dos sacerdotes e o que o estudo de hoje diz desses relatos de fora.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "commons-pedra-de-roseta",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-pedra-de-roseta",
+      "frase": "Quase tudo o que os gregos contaram do Egito saiu de conversas com sacerdotes, por meio de intérpretes.",
+      "fatos": [ { "n": "1", "rotulo": "livro inteiro de Heródoto só sobre o Egito" }, { "n": "345", "rotulo": "estátuas de sacerdotes mostradas a ele" }, { "n": "16", "rotulo": "gerações da família de Hecateu até um deus" } ],
+      "legenda": "Pedra de Roseta, de 196 a.C., com inscrições em três sistemas de escrita, segundo o Wikidata [[fonte:pedra-de-roseta-ea24, Wikidata Q48584]]." },
+
+    { "tipo": "abas", "rotulo": "Ao contrário", "titulo": "O Egito como avesso da Grécia", "inicial": 0,
+      "lead": "Heródoto diz que os egípcios têm um céu só deles, um rio diferente de todos e costumes, na maior parte, ao contrário dos outros homens [[fonte:herodoto-historias, II.35.2-4]]. Toque em cada lista.",
+      "abas": [
+        { "nome": "A casa", "texto": "As mulheres vão ao mercado e fazem comércio; os homens ficam em casa e tecem.", "extra": "E tecem empurrando a trama para baixo, quando os outros a empurram para cima [[fonte:herodoto-historias, II.35.2-4]]." },
+        { "nome": "O corpo", "texto": "Os homens carregam fardos na cabeça; as mulheres, nos ombros.", "extra": "Comem na rua e fazem as necessidades em casa: o vergonhoso mas necessário, dizem, se faz escondido [[fonte:herodoto-historias, II.35.2-4]]." },
+        { "nome": "Os deuses", "texto": "Nenhuma mulher é sacerdotisa; os homens servem a todos os deuses e deusas.", "extra": "E os filhos não são obrigados a sustentar os pais; as filhas são, mesmo sem querer [[fonte:herodoto-historias, II.35.2-4]]." },
+        { "nome": "A escrita", "texto": "Os gregos escrevem da esquerda para a direita; os egípcios, da direita para a esquerda.", "extra": "E usam duas escritas, a sagrada e a demótica, palavra grega que quer dizer \"popular\" [[fonte:herodoto-historias, II.36.4]]." }
+      ],
+      "depois": "Cada item é medido pela régua grega: \"ao contrário\" quer dizer \"ao contrário de nós\"." },
+
+    { "tipo": "repare",
+      "texto": "Heródoto monta o Egito como o avesso dos gregos. Isso mostra o método dele, comparar e generalizar. Antes de virar fato sobre a vida egípcia, cada item precisa ser conferido com fonte egípcia [[fonte:herodoto-historias, II.35.2-4]]." },
+
+    { "tipo": "cena", "rotulo": "Em Tebas", "titulo": "As estátuas de madeira",
+      "citacao": "Diziam que cada colosso era um \"píromis\" filho de um \"píromis\", até mostrarem os trezentos e quarenta e cinco colossos.",
+      "paragrafos": [ "Hecateu de Mileto chegou a Tebas e contou sua genealogia: na décima sexta geração, a família dele chegava a um deus. Os sacerdotes o levaram ao grande salão do templo, onde cada sumo sacerdote erguia em vida uma estátua de si [[fonte:herodoto-historias, II.143]].",
+                      "Contaram as estátuas, uma por uma, cada um filho do anterior. Nenhuma ligada a deus ou herói. \"Píromis\", explica Heródoto, quer dizer homem de bem. Fizeram o mesmo com ele [[fonte:herodoto-historias, II.143]]." ],
+      "nota": "É o relato de Heródoto, por volta de 430 a.C. Não há registro egípcio dessa conversa no cérebro do Ogma." },
+
+    { "tipo": "numero", "valor": 11340, "unidade": "anos",
+      "texto": "do primeiro rei ao último sacerdote, na conta de Heródoto. Os sacerdotes lhe deram 341 gerações; a conversão em anos, três gerações por século, é dele [[fonte:herodoto-historias, II.142.1-3]]. Os números mostram o espanto grego com o passado egípcio, não servem como cronologia." },
+
+    { "tipo": "baralho", "rotulo": "Como ele sabia", "titulo": "O caderno de campo de Heródoto",
+      "lead": "Heródoto conta como apurou o que escreve. Passe as cartas e veja de onde vem cada informação.",
+      "cartas": [
+        { "nome": "Três cidades", "cita": { "fonte": "herodoto-historias", "lugar": "II.3.1-2" },
+          "diz": "Conversou com os sacerdotes de Hefesto em Mênfis e foi a Tebas e a Heliópolis conferir se diziam o mesmo.",
+          "repare": "Ele compara versões: é método, não só viagem." },
+        { "nome": "Os intérpretes", "cita": { "fonte": "herodoto-historias", "lugar": "II.154.2" },
+          "diz": "Psamético mandou meninos egípcios aprender grego; deles descendiam os intérpretes do tempo de Heródoto.",
+          "repare": "Toda conversa passava por um tradutor." },
+        { "nome": "A inscrição", "cita": { "fonte": "herodoto-historias", "lugar": "II.125.6" },
+          "diz": "Na pirâmide, um intérprete leu para ele uma inscrição sobre os gastos da obra, e ele escreve \"se me lembro bem\".",
+          "repare": "Ele não lia a escrita egípcia." },
+        { "nome": "O silêncio", "cita": { "fonte": "herodoto-historias", "lugar": "II.3.1-2" },
+          "diz": "Avisa que não vai contar as histórias que ouviu sobre os deuses, só os nomes.",
+          "repare": "Há coisas que ele ouviu e decidiu calar." },
+        { "nome": "Os nomes gregos", "cita": { "fonte": "herodoto-historias", "lugar": "II.144.2" },
+          "diz": "Osíris, em língua grega, é Dioniso; Hórus é Apolo.",
+          "repare": "Ele traduz os deuses do Egito para os da Grécia." },
+        { "nome": "A regra de hoje", "final": true, "cita": { "fonte": "moyer-historiadores-classicos-2014", "lugar": "PDF p. 3 (confiabilidade)" },
+          "diz": "Para Ian Moyer, os historiadores clássicos não costumam ser fonte confiável e independente para o Egito antes do período saíta.",
+          "repare": "Servem para a época deles e para saber como o passado era lembrado." }
+      ] },
+
+    { "tipo": "curiosidade",
+      "texto": "Heródoto conta que o rei Psamético mandou criar duas crianças sem ouvir ninguém falar, para saber qual povo era o mais antigo. A primeira palavra delas foi \"bekos\", pão em frígio. Ele diz que ouviu isso dos sacerdotes de Mênfis, e chama de tolice a versão dos gregos, em que o rei cortava a língua das amas [[fonte:herodoto-historias, II.2.4-5]]." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe a voz",
+      "perguntas": [
+        { "frase": "Osíris, em língua grega, é Dioniso.", "opcoes": ["Heródoto", "Diodoro", "Moyer"], "certa": "Heródoto",
+          "porque": "Heródoto, ao contar que deuses reinaram no Egito antes dos homens [[fonte:herodoto-historias, II.144.2]]." },
+        { "frase": "Tudo era regulado por prescrições das leis.", "opcoes": ["Heródoto", "Diodoro", "Moyer"], "certa": "Diodoro",
+          "porque": "Diodoro, sobre a vida dos reis egípcios. Sua fonte principal seria Hecateu de Abdera, da corte dos Ptolomeus: uma imagem grega, talvez idealizada [[fonte:diodoro-biblioteca-historica, I.70.1]]." },
+        { "frase": "Uma mistura de compreensão, mal-entendido e distorção.", "opcoes": ["Heródoto", "Diodoro", "Moyer"], "certa": "Moyer",
+          "porque": "É o historiador Ian Moyer, em 2014, sobre a história grega do Egito [[fonte:moyer-historiadores-classicos-2014, PDF p. 4 (compreensão e distorção)]]." }
+      ] },
+
+    { "tipo": "tempo", "rotulo": "Quem olhou", "titulo": "Gregos diante do Egito",
+      "marcos": [
+        { "quando": "Antes de Heródoto", "titulo": "Hecateu de Mileto", "texto": "Em Tebas, mostra sua genealogia aos sacerdotes [[fonte:herodoto-historias, II.143]]." },
+        { "quando": "c. 490-415 a.C.", "titulo": "Heródoto", "texto": "Dedica o livro II inteiro das Histórias ao Egito: é o primeiro relato grego da história egípcia que sobreviveu [[fonte:moyer-historiadores-classicos-2014, PDF p. 4 (o livro II)]]." },
+        { "quando": "Primeiros Ptolomeus", "titulo": "Hecateu de Abdera", "texto": "Escreve na corte dos primeiros Ptolomeus e vira a fonte principal de Diodoro [[fonte:moyer-historiadores-classicos-2014, PDF p. 6 (a fonte de Diodoro)]] [[fonte:diodoro-biblioteca-historica, I.70.1]]." },
+        { "quando": "c. 60-56 a.C.", "titulo": "Diodoro no Egito", "texto": "Visita o país e termina sua história universal por volta de 30 a.C. [[fonte:moyer-historiadores-classicos-2014, PDF p. 6 (a fonte de Diodoro)]]." },
+        { "quando": "2014", "titulo": "Ian Moyer", "texto": "Revê o que esses autores acertaram e erraram, como pôr os construtores das pirâmides fora de ordem [[fonte:moyer-historiadores-classicos-2014, PDF p. 6 (o erro das pirâmides)]]." }
+      ] },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que Heródoto viu, o que se diz dele hoje", "botao": "Ver o estudo de hoje", "voltar": "Voltar para Heródoto",
+      "antes": { "rotulo": "Heródoto, c. 430 a.C.", "texto": "Os egípcios são \"religiosos ao extremo, mais que todos os homens\" [[fonte:herodoto-historias, II.37.1-3]] e vivem, na maior parte, ao contrário dos outros [[fonte:herodoto-historias, II.35.2-4]]." },
+      "agora": { "rotulo": "Moyer, 2014", "texto": "O livro II é o primeiro relato grego do Egito que sobreviveu [[fonte:moyer-historiadores-classicos-2014, PDF p. 4 (o livro II)]], e a história grega do Egito mistura compreensão, mal-entendido e distorção [[fonte:moyer-historiadores-classicos-2014, PDF p. 4 (compreensão e distorção)]]." } },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "Peças de depois de Heródoto",
+      "pecas": ["commons-pedra-de-roseta", "met-552874-amuleto-ibis", "met-547257-mascara-mulher-romana"] },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["hecateu", "piromis", "psametico", "demotico", "osiris"] }
+  ]
+}
