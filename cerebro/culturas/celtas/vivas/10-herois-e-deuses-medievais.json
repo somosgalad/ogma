@@ -1,0 +1,97 @@
+{
+  "id": "10-herois-e-deuses-medievais",
+  "titulo": "Heróis e deuses das histórias medievais",
+  "resumo": "Cú Chulainn, Ogma, Manannán e Blodeuwedd como as histórias da Irlanda e de Gales os contam, séculos depois dos celtas antigos.",
+  "minutos": 8,
+  "aula_cerebro": null,
+  "peca_capa": "commons-barco-broighter",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-barco-broighter",
+      "frase": "Um menino que vira \"cão de Culann\". Um deus que vem de carro sobre o mar. Uma mulher feita de flores. Tudo escrito na Idade Média.",
+      "fatos": [ { "n": "6", "rotulo": "textos medievais nesta aula" }, { "n": "XIV", "rotulo": "século do Livro Vermelho de Hergest" }, { "n": "~1.500", "rotulo": "anos depois dos celtas antigos" } ],
+      "legenda": "Barco de ouro de Broighter, achado na Irlanda em 1896 (ilustração de 1902). A ficha não liga o barco a nenhuma destas histórias." },
+
+    { "tipo": "baralho", "rotulo": "Personagens", "titulo": "Quem é quem nas histórias",
+      "lead": "Passe as cartas. Cada personagem vem de um texto medieval da Irlanda ou de Gales.",
+      "cartas": [
+        { "nome": "Cú Chulainn", "cita": { "fonte": "tain-bo-cuailnge-dunn-1914", "lugar": "Segundo feito do menino (Dunn, p. 54)" },
+          "diz": "Herói de Ulster na Táin Bó Cúailnge. Ainda menino, chamado Sétanta, mata o cão do ferreiro Culann e passa a se chamar Cú Chulainn, \"cão de Culann\".",
+          "quem": "Táin Bó Cúailnge, épico irlandês.", "repare": "É o relato medieval da origem do nome do herói." },
+        { "nome": "Medb", "cita": { "fonte": "tain-bo-cuailnge-dunn-1914", "lugar": "A Predição (Dunn, pp. 12-13)" },
+          "diz": "Rainha que consulta seu druida antes da marcha. Ele responde: \"Quem não vier, tu mesma virás.\"",
+          "quem": "Táin Bó Cúailnge.", "repare": "O druida adivinho é personagem de história medieval." },
+        { "nome": "Ogma", "cita": { "fonte": "cath-maige-tuired-stokes-1891", "lugar": "§ 59 (Revue Celtique 12, p. 77)" },
+          "diz": "Campeão dos Túatha Dé. Quando Lug pede para entrar na corte de Nuada, o porteiro diz que já têm um campeão, Ogma, filho de Ethliu.",
+          "quem": "Segunda Batalha de Mag Tuired.", "repare": "Em outro texto, o tratado do ogam, ele é o inventor das letras." },
+        { "nome": "O Dagda", "cita": { "fonte": "cath-maige-tuired-stokes-1891", "lugar": "§ 25 (Revue Celtique 12, p. 65)" },
+          "diz": "Sob o rei Bres, é posto para construir um forte: foi ele quem escavou o Rath Brese.",
+          "quem": "Segunda Batalha de Mag Tuired.", "repare": "Figura dos Túatha Dé humilhada na narrativa. Não mostra culto antigo." },
+        { "nome": "Lug", "cita": { "fonte": "cath-maige-tuired-stokes-1891", "lugar": "§ 105 (Revue Celtique 12, p. 87)" },
+          "diz": "O recém-chegado à corte. Antes da batalha, pergunta a Ogma que poder ele vai usar.",
+          "quem": "Segunda Batalha de Mag Tuired.", "repare": "O texto fichado só mostra Lug chegando e perguntando." },
+        { "nome": "Manannán", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§§ 32-33 (Meyer, pp. 16-17)" },
+          "diz": "Vem num carro sobre o mar ao encontro de Bran. O texto diz: \"ele era Manannán, filho de Ler\".",
+          "quem": "Viagem de Bran, poema irlandês.", "repare": "É deus do mar nos relatos irlandeses medievais, não em fontes antigas." },
+        { "nome": "Blodeuwedd", "cita": { "fonte": "mabinogion-guest-1849", "lugar": "Math, filho de Mathonwy (edição de 1906, p. 74)" },
+          "diz": "Feita de flores do carvalho, da giesta e da ulmária, \"a mais bela e graciosa que alguém já viu\". Depois a batizam.",
+          "quem": "Mabinogion, contos galeses.", "repare": "O batismo mostra o verniz cristão do conto." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "Nenhum destes personagens aparece nos autores gregos e romanos fichados pelo Ogma. Eles vêm de textos medievais, e Tacla e Johnston lembram que estudiosos não acreditam mais que a Irlanda antiga fosse uma \"janela para a Idade do Ferro\" [[fonte:tacla-johnston-estudos-celticos, p. 615 (Irlanda)]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "Uma viagem", "titulo": "A Viagem de Bran",
+      "lead": "O poema irlandês conta como Bran foi chamado para o Outromundo. Passe as etapas, e veja no fim quando ele foi escrito.",
+      "cartas": [
+        { "nome": "O ramo", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§ 3 (Meyer, p. 4)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "Uma mulher do Outromundo leva a Bran um ramo de macieira de Emain, com ramos de prata branca e flores de cristal, e o convida a viajar." },
+        { "nome": "O mar", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§§ 32-33 (Meyer, pp. 16-17)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "No caminho, Bran vê um homem num carro vindo ao seu encontro sobre o mar." },
+        { "nome": "Quem era", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§§ 32-33 (Meyer, pp. 16-17)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "Era Manannán, filho de Ler. No texto, ele anuncia o nascimento de seu filho Mongán." },
+        { "nome": "Quando foi escrito", "final": true, "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "Introdução (Meyer, p. xvi)" }, "repare": "A data do original é opinião do editor.",
+          "diz": "Kuno Meyer acha que o original foi escrito no século VII e copiado no século X. É palpite dele, não fato comprovado por manuscrito." }
+      ] },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Um mito da Táin em animação",
+      "id": "lawx8YoLEIY", "canal": "TED-Ed", "inscritos": "23,1 mi", "duracao": "5 min", "idioma": "em inglês",
+      "nota": "Canal educativo do TED. Pelo título, o vídeo reconta o mito de dois grandes guerreiros irlandeses. É reconto moderno, não tradução do texto medieval." },
+
+    { "tipo": "abas", "rotulo": "Os Túatha Dé", "titulo": "Um povo, três textos", "inicial": 0,
+      "lead": "Os Túatha Dé Danann aparecem em textos diferentes, cada um com um papel. Toque em cada um.",
+      "abas": [
+        { "nome": "Livro das Invasões", "texto": "O Lebor Gabála Érenn põe os Túatha Dé Danann na descendência de Nemed, ao lado dos Gaileoin, dos Fir Domnann e dos Fir Bolg [[fonte:lebor-gabala-erenn-macalister-1938, Primeira Redação, § 10 (Macalister, vol. I, c. p. 22; trecho curto, obra protegida)]].",
+          "extra": "É uma genealogia bíblica da Irlanda, feita por um compilador medieval [[fonte:lebor-gabala-erenn-macalister-1938, Primeira Redação, § 10 (Macalister, vol. I, c. p. 22; trecho curto, obra protegida)]]." },
+        { "nome": "Mag Tuired", "texto": "Na Segunda Batalha de Mag Tuired, Ogma e o Dagda, figuras dos Túatha Dé, são humilhados sob o rei Bres: um carrega lenha, o outro constrói um forte [[fonte:cath-maige-tuired-stokes-1891, § 25 (Revue Celtique 12, p. 65)]].",
+          "extra": "Depois, Ogma promete repelir o rei e três eneadas de seus amigos na batalha [[fonte:cath-maige-tuired-stokes-1891, § 105 (Revue Celtique 12, p. 87)]]." },
+        { "nome": "Tratado do ogam", "texto": "Aqui Ogma, figura dos Túatha Dé, é quem inventa o ogam no tempo de Bres [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, Livro de Ballymote fol. 308b (Calder, p. 273)]].",
+          "extra": "É lenda de origem, copiada num manuscrito do século XIV [[fonte:auraicept-na-neces-calder-1917, Lista de manuscritos (Calder, introdução)]]." }
+      ] },
+
+    { "tipo": "quiz", "rotulo": "Quem é quem?", "titulo": "Teste a memória",
+      "perguntas": [
+        { "frase": "Quem vem num carro sobre o mar ao encontro de Bran?", "aspas": false, "opcoes": ["Ogma", "Manannán", "Lug"], "certa": "Manannán",
+          "porque": "É Manannán, filho de Ler, na Viagem de Bran [[fonte:imram-brain-meyer-1895, §§ 32-33 (Meyer, pp. 16-17)]]." },
+        { "frase": "De quem era o cão que deu nome a Cú Chulainn?", "aspas": false, "opcoes": ["Do rei Conchobar", "Do ferreiro Culann", "Da rainha Medb"], "certa": "Do ferreiro Culann",
+          "porque": "Cú Chulainn quer dizer \"cão de Culann\", o ferreiro de Ulster [[fonte:tain-bo-cuailnge-dunn-1914, Segundo feito do menino (Dunn, p. 54)]]." },
+        { "frase": "De que é feita Blodeuwedd?", "aspas": false, "opcoes": ["De barro", "De flores", "De madeira de carvalho"], "certa": "De flores",
+          "porque": "De flores do carvalho, da giesta e da ulmária, no Mabinogion [[fonte:mabinogion-guest-1849, Math, filho de Mathonwy (edição de 1906, p. 74)]]." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "Táin Bó Cúailnge", "titulo": "O banquete do ferreiro",
+      "citacao": "Havia em Ulster um bom ferreiro, chamado Culann, o Ferreiro. Preparou um banquete para Conchobar e foi a Emain convidá-lo.",
+      "paragrafos": [ "É assim que abre o episódio em que o menino Sétanta mata o cão do ferreiro e passa a se chamar Cú Chulainn, \"cão de Culann\" [[fonte:tain-bo-cuailnge-dunn-1914, Segundo feito do menino (Dunn, p. 54)]].",
+                      "Já adulto, na mesma história, o herói grava ogam num galho e o arremessa da traseira do carro [[fonte:tain-bo-cuailnge-dunn-1914, Cú Chulainn no vau (Dunn, pp. 36-37)]]." ],
+      "nota": "Relato medieval da origem do nome do herói, na tradução de Joseph Dunn (1914)." },
+
+    { "tipo": "curiosidade",
+      "texto": "O glossário de Cormac explica Belltaine, o 1º de maio, como \"fogo de sorte\": dois fogos que os druidas faziam e entre os quais levavam o gado contra as doenças do ano. Quem conta é um glossarista cristão, séculos depois, e isso não prova o rito na Antiguidade [[fonte:sanas-chormaic-stokes-1868, Belltaine (Stokes, p. 19)]]." },
+
+    { "tipo": "vira", "rotulo": "Mito e história", "titulo": "História da Irlanda ou tradição?", "botao": "Ver a leitura de hoje", "voltar": "Voltar para o Livro das Invasões",
+      "antes": { "rotulo": "Livro das Invasões, Idade Média", "texto": "Os Túatha Dé Danann entram na genealogia da Irlanda como descendentes de Nemed, ao lado dos Gaileoin, dos Fir Domnann e dos Fir Bolg [[fonte:lebor-gabala-erenn-macalister-1938, Primeira Redação, § 10 (Macalister, vol. I, c. p. 22; trecho curto, obra protegida)]]." },
+      "agora": { "rotulo": "Leitura de hoje", "texto": "É uma genealogia montada por um compilador medieval, tradição e não história antiga [[fonte:lebor-gabala-erenn-macalister-1938, Primeira Redação, § 10 (Macalister, vol. I, c. p. 22; trecho curto, obra protegida)]]. E os textos irlandeses medievais não são retrato direto dos celtas da Idade do Ferro [[fonte:tacla-johnston-estudos-celticos, p. 615 (Irlanda)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["tuatha-de-danann", "manannan", "ogma", "ogam", "beltaine", "druida"] }
+  ]
+}

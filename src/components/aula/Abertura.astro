@@ -1,0 +1,43 @@
+---
+// Abertura da aula (sempre o 1º bloco): título gigante, a frase, os fatos e a peça de capa com moldura de scanner.
+import type { Contexto } from "../../lib/contexto.ts";
+import { tamanhoDoTitulo } from "../../lib/vivas.ts";
+import type { AulaViva, Bloco } from "../../lib/esquema-vivas.ts";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "abertura" }>;
+  aula: AulaViva;
+  modulo: { n: string; titulo: string };
+  ctx: Contexto;
+}
+const { b, aula, modulo, ctx } = Astro.props;
+const p = ctx.peca(b.peca);
+// Datação e material aparecem como "dados" sobre a foto; cortados em 52 letras para não cobrir a peça.
+const curto = (t?: string) => (t ? t.slice(0, 52) : "");
+---
+<section class="abre">
+  <div class="abre__grade" aria-hidden="true"></div>
+  <div class="abre__texto">
+    <span class="t-rotulo">Módulo {modulo.n} · {modulo.titulo} · {aula.minutos} min</span>
+    <h1 class={`t-gigante decifra titulo--${tamanhoDoTitulo(aula.titulo)}`} data-texto={aula.titulo}>{aula.titulo}</h1>
+    <p class="abre__frase" set:html={ctx.txt(b.frase)} />
+    {b.fatos && (
+      <div class="abre__fatos">
+        {b.fatos.map((f) => <div><b class="t-titulo">{f.n}</b><span class="t-dado">{f.rotulo}</span></div>)}
+      </div>
+    )}
+  </div>
+  {p && (
+    <figure class="abre__peca">
+      <div class="mira lamina viva">
+        <img src={p.imagem_url} alt={p.titulo} decoding="async" referrerpolicy="no-referrer" />
+        <span class="mira__canto" aria-hidden="true"></span>
+        <span class="lamina__varre" aria-hidden="true"></span>
+        {p.datacao && <span class="mira__dado mira__dado--cima t-dado" aria-hidden="true">{curto(p.datacao)}</span>}
+        {p.material && <span class="mira__dado mira__dado--baixo t-dado" aria-hidden="true">{curto(p.material)}</span>}
+      </div>
+      <figcaption class="t-dado" set:html={ctx.txt(b.legenda ?? p.titulo)} />
+    </figure>
+  )}
+  <a href="#inicio" class="abre__descer t-rotulo">Começar <span aria-hidden="true">↓</span></a>
+</section>

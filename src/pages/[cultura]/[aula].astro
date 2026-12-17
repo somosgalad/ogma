@@ -1,100 +1,88 @@
 ---
-// Leitura de uma aula. Cada número no texto é uma citação: abre ao lado o trecho original da fonte,
-// a tradução e o nível de certeza. Sem JavaScript, o número leva ao trecho na biblioteca.
+// A aula viva: cada bloco do JSON (cerebro/culturas/<cultura>/vivas/<id>.json) vira HTML de verdade no build,
+// legível sem JavaScript. O script da aula (src/scripts/aula.ts) só liga a interatividade: cartas que passam,
+// abas, quiz, vídeo no toque e a gaveta com o trecho de cada citação.
+// Endereço: /celtas/druidas (o número do arquivo só ordena). As 6 aulas antigas em Markdown tinham o mesmo
+// endereço: agora elas aparecem no fim da aula viva, como "texto corrido", e nenhum link antigo quebra.
 import { getCollection, getEntry } from "astro:content";
+import Abertura from "../../components/aula/Abertura.astro";
+import Bloco from "../../components/aula/Bloco.astro";
+import Fim from "../../components/aula/Fim.astro";
+import Gaveta from "../../components/aula/Gaveta.astro";
+import PausarMovimento from "../../components/PausarMovimento.astro";
 import Base from "../../layouts/Base.astro";
-import { CERTEZA, UMA_CATEGORIA, aulaEmHtml, slugAula, trechosDa } from "../../lib/cerebro.ts";
+import { slugAula, textoCorridoEmHtml } from "../../lib/cerebro.ts";
+import { criarContexto } from "../../lib/contexto.ts";
+import { citaHtml, citacoesDaAula, filaDoCurso, rotuloCita, autorDoRotulo } from "../../lib/vivas.ts";
+import "../../styles/aula.css";
 
 export async function getStaticPaths() {
-  const aulas = await getCollection("aulas");
-  return aulas.map((a) => ({ params: { cultura: a.data.cultura, aula: slugAula(a.id) }, props: { id: a.id } }));
+  const vivas = await getCollection("vivas");
+  return vivas.map((v) => {
+    const [cultura] = v.id.split("/");
+    return { params: { cultura, aula: slugAula(v.id) }, props: { id: v.id, cultura } };
+  });
 }
 
-const aula = await getEntry("aulas", Astro.props.id);
-if (!aula) throw new Error(`Aula não encontrada: ${Astro.props.id}`);
-const [cultura] = await getCollection("culturas", (c) => c.data.id === aula.data.cultura);
-const irmas = (await getCollection("aulas", (a) => a.data.cultura === aula.data.cultura)).sort(
-  (a, b) => a.data.ordem - b.data.ordem,
-);
-const pos = irmas.findIndex((a) => a.id === aula.id);
-const anterior = irmas[pos - 1];
-const proxima = irmas[pos + 1];
+const { id, cultura } = Astro.props;
+const viva = await getEntry("vivas", id);
+const curso = await getEntry("cursos", cultura);
+if (!viva || !curso) throw new Error(`Aula ou curso não encontrado: ${id}`);
+const aula = viva.data;
+const ctx = await criarContexto();
 
-const { html, citacoes } = aulaEmHtml(aula.body ?? "");
-// Para cada citação: a ficha da fonte e o trecho fichado daquele local.
-const notas = await Promise.all(
-  citacoes.map(async (c) => {
-    const fonte = await getEntry("fontes", c.fonte);
-    if (!fonte) throw new Error(`Fonte citada sem ficha: ${c.fonte}`);
-    const trecho = trechosDa(c.fonte).find((t) => t.local === c.local) ?? null;
-    return { ...c, fonte: fonte.data, trecho };
-  }),
-);
-const base = `/${aula.data.cultura}`;
+// Onde a aula está no curso (módulo e número). As travas garantem que ela está no curso.json.
+const fila = filaDoCurso(curso.data);
+const pos = fila.findIndex((a) => a.id === aula.id);
+const aqui = fila[pos];
+const prontas = new Set((await getCollection("vivas", (v) => v.id.startsWith(`${cultura}/`))).map((v) => v.data.id));
+
+// Texto corrido: a aula antiga em Markdown, com o mesmo link de citação dos blocos.
+const md = aula.aula_cerebro ? await getEntry("aulas", `${cultura}/aulas/${aula.aula_cerebro}`) : undefined;
+const corrido = md?.body
+  ? textoCorridoEmHtml(md.body, (c) =>
+      c.local ? citaHtml(c.fonte, c.local, rotuloCita(autorDoRotulo(ctx.autor(c.fonte)), c.local)) : "",
+    )
+  : null;
+
+// A abertura vem primeiro e sozinha; os outros blocos vão no corpo. O número do rótulo ("03 · ...") conta só
+// os blocos que têm rótulo, como no protótipo.
+const [abertura, ...resto] = aula.blocos;
+let contagem = 0;
+const blocos = resto.map((b, i) => ({
+  b,
+  id: `b${i + 1}`,
+  numero: "rotulo" in b && b.rotulo && b.tipo !== "repare" ? ++contagem : contagem,
+}));
+
+// Textos que aparecem na página sem estar no JSON da aula: o texto corrido e as definições dos termos.
+const definicoes = aula.blocos.flatMap((b) => (b.tipo === "termos" ? b.termos : [])).map((t) => ctx.termo(t)?.definicao ?? "");
+const citacoes = citacoesDaAula(aula, md?.body ?? "", ...definicoes);
+
+const rotuloBarra = `${curso.data.cultura} · Módulo ${aqui.modulo.n} · Aula ${String(aqui.n).padStart(2, "0")}`;
 ---
-<Base titulo={aula.data.titulo} descricao={aula.data.resumo}>
-  <article class="pagina" data-pagefind-body data-pagefind-meta="tipo:Aula">
-    <header class="cabeca">
-      <p class="onde" data-pagefind-ignore><a href={base}>{cultura?.data.nome}</a>, aula {aula.data.ordem} de {irmas.length}</p>
-      <h1>{aula.data.titulo}</h1>
-      <p class="resumo">{aula.data.resumo}</p>
-    </header>
+<Base titulo={aula.titulo} descricao={aula.resumo}>
+  <Fragment slot="barra">
+    <div class="barra__aula">
+      <span class="t-rotulo">{rotuloBarra}</span>
+      <div class="barra__progresso" aria-hidden="true"><span id="progresso"></span></div>
+    </div>
+    <a class="t-rotulo barra__sair" href={`/${cultura}`}>Todas as aulas</a>
+  </Fragment>
 
-    <div class="texto" set:html={html} />
-
-    <section class="fontes-da-aula" aria-labelledby="fontes-titulo" data-pagefind-ignore>
-      <h2 id="fontes-titulo" class="secao-titulo">Fontes desta aula</h2>
-      <ol>
-        {notas.map((n) => (
-          <li value={n.n}>
-            <a href={`/biblioteca/${n.fonte.id}`}>{n.fonte.titulo}</a>
-            {n.local && <span>, {n.local}</span>}
-            {n.trecho?.certeza && <span class={`certeza ${n.trecho.certeza}`}>{CERTEZA[n.trecho.certeza].nome}</span>}
-          </li>
-        ))}
-      </ol>
-      <p class="nota">
-        Os números no texto abrem o trecho original de cada fonte. O que quer dizer cada nível de certeza está em
-        <a href="/como-pesquisamos">Como pesquisamos</a>.
-      </p>
-    </section>
-
-    <nav class="vizinhas" aria-label="Outras aulas" data-pagefind-ignore>
-      {anterior && (
-        <a href={`${base}/${slugAula(anterior.id)}`}><small>Aula anterior</small><span>{anterior.data.titulo}</span></a>
-      )}
-      {proxima && (
-        <a class="prox" href={`${base}/${slugAula(proxima.id)}`}><small>Próxima aula</small><span>{proxima.data.titulo}</span></a>
-      )}
-    </nav>
+  {/* A luz da tocha e o "Descer" correm sem fim: o botão para os dois (WCAG 2.2.2) */}
+  <PausarMovimento />
+  <article class="aula-viva" data-pagefind-body data-pagefind-meta={`tipo:Aula`}>
+    {abertura.tipo === "abertura" && <Abertura b={abertura} aula={aula} modulo={aqui.modulo} ctx={ctx} />}
+    <div class="corpo" id="inicio">
+      {blocos.map(({ b, id, numero }) => <Bloco b={b} numero={numero} id={id} ctx={ctx} />)}
+      <Fim cultura={{ id: cultura, nome: curso.data.cultura }} fila={fila} pos={pos} prontas={prontas} aprofundar={aula.aprofundar} corrido={corrido} />
+    </div>
   </article>
 
-  {/* Conteúdo de cada citação, pronto para o painel. Fica guardado em <template> e não aparece até o clique. */}
-  {notas.map((n) => (
-    <template data-cita={`${n.fonte.id}|${n.local ?? ""}`}>
-      <h2 class="painel-fonte__titulo">{n.fonte.titulo}</h2>
-      <p class="painel-fonte__meta">{n.fonte.autores.join(", ")}, {n.fonte.ano}<br />{UMA_CATEGORIA[n.fonte.categoria]}</p>
-      <div class="painel-fonte__local">
-        {n.local && <span>{n.local}</span>}
-        {n.trecho?.certeza && (
-          <span class={`certeza ${n.trecho.certeza}`}>{CERTEZA[n.trecho.certeza].nome}</span>
-        )}
-      </div>
-      {n.trecho?.certeza && <p class="certeza-explica">{CERTEZA[n.trecho.certeza].explica}</p>}
-      {n.trecho ? <div class="painel-fonte__trecho" set:html={n.trecho.html} /> : <p class="nota">Trecho ainda não fichado.</p>}
-      <a class="painel-fonte__mais" href={`/biblioteca/${n.fonte.id}`}>Ficha completa da fonte</a>
-    </template>
-  ))}
-
-  <aside id="painel-fonte" class="painel-fonte" aria-label="Fonte citada" hidden>
-    {/* O corpo vem antes do botão Fechar: quem usa o teclado lê o trecho primeiro e o Tab leva ao Fechar */}
-    <div class="painel-fonte__corpo" tabindex="-1"></div>
-    <button class="painel-fonte__fechar" type="button" aria-label="Fechar">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
-    </button>
-  </aside>
+  <Gaveta citacoes={citacoes} ctx={ctx} />
 </Base>
 
 <script>
-  import "../../scripts/citacoes.ts";
+  import "../../scripts/aula.ts";
 </script>

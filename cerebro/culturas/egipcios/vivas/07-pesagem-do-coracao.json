@@ -1,0 +1,83 @@
+{
+  "id": "07-pesagem-do-coracao",
+  "titulo": "A pesagem do coração",
+  "resumo": "O julgamento do morto no Livro dos Mortos: o coração na balança, as 42 declarações de inocência, o ba, o ka e a maat.",
+  "minutos": 10,
+  "aula_cerebro": null,
+  "peca_capa": "commons-papiro-de-ani",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-papiro-de-ani",
+      "frase": "O coração de Ani vai à balança, contra uma pena. Atrás do escriba que anota o resultado, a Devoradora espera.",
+      "fatos": [ { "n": "42", "rotulo": "deuses no salão do julgamento" }, { "n": "42", "rotulo": "declarações de inocência" }, { "n": "1895", "rotulo": "ano da tradução de Budge que lemos aqui" } ],
+      "legenda": "Papiro de Ani, Livro dos Mortos do escriba Ani, hoje no Museu Britânico (EA 10470), de c. 1250 a.C. segundo o Wikidata [[fonte:papiro-de-ani-ea10470, Wikidata Q2018575]] [[fonte:budge-livro-dos-mortos-1895, p. 258 (fala de Ani ao coração)]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "Uma cena", "titulo": "O julgamento de Ani",
+      "lead": "Esta é a cena como E. A. Wallis Budge a leu e traduziu em 1895. A tradução é antiga e discutida [[fonte:budge-livro-dos-mortos-1895, p. 255 (pesagem do coração, prancha III)]]. Passe as etapas.",
+      "cartas": [
+        { "nome": "A entrada", "cita": { "fonte": "budge-livro-dos-mortos-1895", "lugar": "p. 255 (pesagem do coração, prancha III)" }, "repare": "\"Consciência\" e \"lei\" são as palavras de Budge para o coração e a pena.",
+          "diz": "Ani e sua esposa entram no Salão da Dupla Lei ou Verdade. Ali o coração vai ser pesado na balança contra a pena." },
+        { "nome": "A fala ao coração", "cita": { "fonte": "budge-livro-dos-mortos-1895", "lugar": "p. 258 (fala de Ani ao coração)" }, "repare": "O morto pede ao próprio coração que não fale contra ele.",
+          "diz": "\"Meu coração, minha mãe! Que nada se oponha a mim no julgamento; que não te separes de mim diante daquele que guarda a balança!\"" },
+        { "nome": "Anúbis na balança", "cita": { "fonte": "budge-livro-dos-mortos-1895", "lugar": "p. 256 (Anúbis na balança)" }, "repare": "O \"(?)\" da tradução é do próprio Budge: ele não tinha certeza da leitura.",
+          "diz": "Anúbis, com cabeça de chacal, confere o fiel da balança. O suporte da balança tem a forma da pena." },
+        { "nome": "Thoth e o ba", "cita": { "fonte": "budge-livro-dos-mortos-1895", "lugar": "p. 257 (o ba de Ani e a Devoradora)" }, "repare": "A \"alma\" em forma de pássaro é o ba, que você vê mais abaixo.",
+          "diz": "Thoth, o escriba dos deuses, segura o cálamo e a paleta de tinta preta e vermelha para registrar o resultado. A alma de Ani, um pássaro com cabeça humana, assiste de cima de um pilone." },
+        { "nome": "Como ler esta cena", "final": true, "cita": { "fonte": "budge-livro-dos-mortos-1895", "lugar": "p. 255 (pesagem do coração, prancha III)" }, "repare": "Texto antigo, tradução antiga: duas camadas de distância.",
+          "diz": "A cena está no papiro. As palavras são de Budge, de 1895, e a passagem para o português foi feita com IA a partir do inglês dele." }
+      ] },
+
+    { "tipo": "curiosidade",
+      "texto": "Como era a Devoradora? Budge cita, numa nota, outro papiro do Museu Britânico, o 9901: frente de crocodilo, meio de leão e traseiro de hipopótamo. É a descrição desse outro papiro, não a do papiro de Ani [[fonte:budge-livro-dos-mortos-1895, p. 257, nota 4 (a Devoradora)]]." },
+
+    { "tipo": "numero", "valor": 42, "unidade": "deuses",
+      "texto": "sentados em fila no salão. No capítulo 125, Ani se dirige a cada um deles, um por vez [[fonte:budge-livro-dos-mortos-1895, p. 346 (salão das Duas Verdades, pranchas XXXI-XXXII)]]. A cada deus, uma frase que começa com \"não\": a lista chega à declaração 42 [[fonte:budge-livro-dos-mortos-1895, p. 349 (Confissão Negativa, 30-42)]]." },
+
+    { "tipo": "repare",
+      "texto": "O grego Diodoro também fala de 42 juízes, mas humanos, reunidos à beira de um lago antes do enterro, onde qualquer um podia acusar o morto [[fonte:diodoro-biblioteca-historica, I.92.2-5]]. Ligar esses 42 juízes aos 42 deuses do Livro dos Mortos é leitura nossa. Diodoro não faz essa ligação." },
+
+    { "tipo": "quiz", "rotulo": "A Confissão Negativa", "titulo": "Complete a declaração",
+      "lead": "Os primeiros egiptólogos chamaram a lista de \"Confissão Negativa\". Hoje também se diz \"Declaração de Inocência\": frases curtas que o morto diz diante de Osíris para provar que é puro [[fonte:lazaridis-etica-2024, PDF p. 5 (Confissão Negativa)]]. Como Ani terminou estas?",
+      "perguntas": [
+        { "frase": "\"Nunca sujei...\"", "aspas": false, "opcoes": ["a água", "o templo", "o nome do rei"], "certa": "a água",
+          "porque": "Declaração 35, ao deus que vem de Tebu: \"nunca sujei a água\" [[fonte:budge-livro-dos-mortos-1895, p. 349 (Confissão Negativa, 30-42)]]." },
+        { "frase": "\"Não me irei nem me enfureci...\"", "aspas": false, "opcoes": ["diante do faraó", "a não ser por causa justa", "nos dias de festa"], "certa": "a não ser por causa justa",
+          "porque": "Declaração 19: a raiva só valia por causa justa [[fonte:budge-livro-dos-mortos-1895, p. 348 (Confissão Negativa, 11-29)]]." },
+        { "frase": "\"Não tapei os ouvidos às palavras...\"", "aspas": false, "opcoes": ["dos sacerdotes", "do Direito e da Verdade", "do meu pai"], "certa": "do Direito e da Verdade",
+          "porque": "Declaração 26. \"Direito e Verdade\" é como Budge traduz maat [[fonte:budge-livro-dos-mortos-1895, p. 348 (Confissão Negativa, 11-29)]]." },
+        { "frase": "\"Não abati com má intenção...\"", "aspas": false, "opcoes": ["o gado do deus", "os peixes do Nilo", "o inimigo do rei"], "certa": "o gado do deus",
+          "porque": "É a declaração 42, a última da lista [[fonte:budge-livro-dos-mortos-1895, p. 349 (Confissão Negativa, 30-42)]]." }
+      ] },
+
+    { "tipo": "abas", "rotulo": "A pessoa", "titulo": "Ba, ka e coração", "inicial": 0,
+      "lead": "Para o egiptólogo Jiří Janák, a pessoa egípcia tinha vários componentes, como o ba, o ka, o corpo, a sombra, o coração e o nome. Traduzir tudo por \"alma\" simplifica [[fonte:janak-ba-2016, PDF p. 3 (ba e a pessoa)]]. Toque em cada um.",
+      "abas": [
+        { "nome": "Ba", "texto": "Quase sempre traduzido como \"alma\", o que é uma simplificação [[fonte:janak-ba-2016, PDF p. 3 (ba e a pessoa)]].",
+          "extra": "Aparece como ave com cabeça humana. Para Janák, a cabeça mostra a natureza do ser, e o corpo de ave, a liberdade de se mover e de entrar em outras regiões do cosmo [[fonte:janak-ba-2016, PDF p. 6 (pássaro com cabeça humana)]]. É a forma da alma de Ani na cena da balança [[fonte:budge-livro-dos-mortos-1895, p. 257 (o ba de Ani e a Devoradora)]]." },
+        { "nome": "Ka", "texto": "A \"essência espiritual\". Segundo Ikram, os egípcios acreditavam que o ka podia reanimar o corpo do morto [[fonte:ikram-mumificacao-2010, PDF p. 3 (ka)]].",
+          "extra": "Na fala de Ani ao coração aparece o ka: \"Tu és o meu ka dentro do meu corpo, que une e fortalece os meus membros\" [[fonte:budge-livro-dos-mortos-1895, p. 258 (o coração e o ka; o veredito de Thoth)]]." },
+        { "nome": "Coração", "texto": "É ele que vai à balança. Ani o chama de \"minha mãe\" e pede que não se separe dele no julgamento [[fonte:budge-livro-dos-mortos-1895, p. 258 (fala de Ani ao coração)]].",
+          "extra": "Na mumificação, segundo Diodoro, os embalsamadores tiravam tudo do tronco, menos os rins e o coração [[fonte:diodoro-biblioteca-historica, I.91.4-6]]." }
+      ] },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Um guia para o mundo de baixo",
+      "id": "1yv_MXNYbAo", "canal": "TED-Ed", "inscritos": "23,1 mi", "duracao": "5 min", "idioma": "em inglês",
+      "nota": "Animação do TED-Ed, o canal educativo do TED, sobre o Livro dos Mortos. Não conferimos cada frase do vídeo: use as fontes desta aula como régua." },
+
+    { "tipo": "cena", "rotulo": "O veredito", "titulo": "A Grande Balança",
+      "citacao": "O coração de Osíris foi de fato pesado, e a sua alma testemunhou por ele; foi achado verdadeiro na prova da Grande Balança.",
+      "paragrafos": [ "Quem fala é Thoth, o juiz dos deuses. O morto aqui é chamado \"Osíris\": não se achou nele maldade, não desperdiçou oferendas nos templos, não fez mal [[fonte:budge-livro-dos-mortos-1895, p. 258 (o coração e o ka; o veredito de Thoth)]]. Desde o Médio Império, segundo Ikram, o morto ressuscitado era chamado \"Osíris\" [[fonte:ikram-mumificacao-2010, PDF p. 4 (órgãos, cérebro, 70 dias)]].",
+                      "Os deuses respondem que a Devoradora não terá poder sobre ele. Na cena seguinte, Hórus toma Ani pela mão e o leva até Osíris, \"o senhor da eternidade\" [[fonte:budge-livro-dos-mortos-1895, p. 259 (a sentença e Ani diante de Osíris)]]." ],
+      "nota": "Tradução de Budge, 1895, antiga e discutida, passada ao português com IA." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "De \"consciência\" a maat", "botao": "Ver o que se diz hoje", "voltar": "Voltar para Budge",
+      "antes": { "rotulo": "Budge, 1895", "texto": "O coração é o \"símbolo da consciência\" e a pena, o \"símbolo da lei\", pesados no Salão da Dupla Lei ou Verdade [[fonte:budge-livro-dos-mortos-1895, p. 255 (pesagem do coração, prancha III)]]." },
+      "agora": { "rotulo": "Lazaridis, 2024", "texto": "A ética egípcia girava em torno da maat, deusa e palavra para justiça, verdade e equilíbrio, contra isfet, o mal feito [[fonte:lazaridis-etica-2024, PDF p. 4 (maat)]]. Não sobrou nenhum código moral padrão: os princípios aparecem espalhados em textos de sabedoria, livros funerários e biografias de túmulos [[fonte:lazaridis-etica-2024, PDF p. 3 (resumo)]]." } },
+
+    { "tipo": "galeria", "rotulo": "As peças", "titulo": "Três Livros dos Mortos",
+      "lead": "Lazaridis situa a Confissão Negativa no capítulo 125 da versão padrão do Livro dos Mortos no Novo Império [[fonte:lazaridis-etica-2024, PDF p. 5 (Confissão Negativa)]]. Veja três cópias de épocas diferentes: a de Ani, de c. 1250 a.C. [[fonte:papiro-de-ani-ea10470, Wikidata Q2018575]], a de Nesiamun, de c. 1080–945 a.C. [[fonte:acervo-met-egito, Met 550820]], e a de Khamhor, de 664–525 a.C. [[fonte:acervo-met-egito, Met 590941]].",
+      "pecas": [ "commons-papiro-de-ani", "met-550820-livro-dos-mortos-nesiamun", "met-590941-livro-dos-mortos-khamhor" ] },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": [ "maat", "ba", "ka", "osiris" ] }
+  ]
+}

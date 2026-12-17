@@ -1,0 +1,11 @@
+---
+// Texto curto embaixo de um bloco (campo "depois").
+import type { Contexto } from "../../lib/contexto.ts";
+
+interface Props {
+  depois?: string;
+  ctx: Contexto;
+}
+const { depois, ctx } = Astro.props;
+---
+{depois && <p class="depois" set:html={ctx.txt(depois)} />}

@@ -1,118 +1,184 @@
-/* Abertura (página inicial): cena 3D de partículas atrás do texto. Vem do protótipo v7-frio, aprovado em 08/12/2026.
-   Tokens e topo ficam em base.css; aqui só o que é da abertura. */
-canvas#cena{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
-/* ---------- Abertura: o fio do ogam se desenha enquanto a cena carrega ---------- */
-.abre{position:fixed;inset:0;z-index:20;background:var(--breu);display:grid;place-items:center;transition:opacity .9s ease .2s,visibility 0s linear 1.1s}
-.abre.foi{opacity:0;visibility:hidden}
-.abre svg{width:min(560px,80vw);height:90px;overflow:visible}
-.abre .haste{stroke:var(--osso);stroke-width:1.5;stroke-dasharray:560;stroke-dashoffset:560;animation:risca 1.1s cubic-bezier(.6,0,.2,1) forwards}
-.abre .traco{stroke:var(--gelo);stroke-width:1.5;opacity:0;animation:aparece .25s ease forwards}
-.abre p{position:absolute;bottom:14vh;margin:0;font-size:14px;color:var(--nevoa);letter-spacing:.02em}
-@keyframes risca{to{stroke-dashoffset:0}}
-@keyframes aparece{to{opacity:1}}
+/* Abertura 2D da página inicial, na identidade "O fio" (ogma.css é a régua: cores, letras, lâmina, mira).
+   Pedido da dona (17/12/2026): sem 3D, mas com efeitos, detalhes e imersão, rodando bem no M1.
+   Regras de peso: anima só transform, opacity e clip-path; nada de desfoque; a grade de fundo é uma camada fixa.
+   Estados escondidos (para animar a entrada) só valem com .ligado, que o script põe na raiz. Sem JavaScript
+   ou com "reduzir movimento", a página fica no estado final, completa e parada. */
 
-.som{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--nevoa);font-size:15px;border-radius:8px;padding:2px 4px}
-.som:hover,.pausa:hover{color:var(--osso)}
-.pausa{all:unset;cursor:pointer;color:var(--nevoa);font-size:15px;border-radius:8px;padding:2px 4px}
-.pausa[aria-pressed="true"]{color:var(--gelo)}
-.som svg{width:22px;height:14px}
-.som svg rect{fill:currentColor;transform-origin:bottom;transform-box:fill-box}
-.som[aria-pressed="true"]{color:var(--gelo)}
-.som[aria-pressed="true"] rect{animation:barra 1s ease-in-out infinite alternate}
-.som rect:nth-child(2){animation-delay:-.3s}.som rect:nth-child(3){animation-delay:-.6s}.som rect:nth-child(4){animation-delay:-.15s}
-@keyframes barra{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.inicio { position: relative; isolation: isolate; overflow-x: clip; padding: 0 40px 0 170px; max-width: 1480px; margin: 0 auto; }
 
-/* ---------- Trilho: o fio do ogam que mostra onde você está ---------- */
-.trilho{position:fixed;right:3.2vw;top:50%;transform:translateY(-50%);z-index:5;height:min(56vh,460px);width:44px;opacity:0;transition:opacity .8s ease 1.4s}
-.pronto .trilho{opacity:1}
-.trilho::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#ffffff38}
-.trilho .cursor{position:absolute;left:50%;top:0;width:1px;height:0;background:var(--gelo);transform-origin:top}
-.trilho a{position:absolute;left:0;width:44px;height:30px;transform:translateY(-50%);display:block;text-decoration:none;border-radius:6px}
-.trilho a i{position:absolute;top:50%;height:1px;background:var(--nevoa);transition:background .3s,width .3s}
-.trilho a.agora i{background:var(--gelo)}
-.trilho a span{position:absolute;right:52px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:14px;color:var(--osso);opacity:0;transition:opacity .25s;pointer-events:none}
-.trilho a:hover span,.trilho a:focus-visible span{opacity:1}
-.trilho a.agora span{color:var(--gelo)}
+/* ——— grade técnica de fundo: bem apagada, fixa (não repinta ao rolar) ——— */
+.inicio__grade { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(156, 195, 220, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(156, 195, 220, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 15%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 15%, transparent 75%); }
 
-/* Texto das estações entra linha a linha, saindo do desfoque */
-.painel > *{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s ease}
-.estacao:not(.visivel) .painel > *:not(h2),.fim:not(.visivel) .painel > *:not(h2){opacity:0;transform:translateY(14px);filter:blur(6px)}
-.painel > *:nth-child(2){transition-delay:.12s}.painel > *:nth-child(3){transition-delay:.22s}.painel > *:nth-child(4){transition-delay:.32s}.painel > *:nth-child(5){transition-delay:.42s}
-
-:where(.com-cena) main{position:relative;z-index:2}
-:where(.com-cena main) > section{min-height:140vh;padding:0 8vw 0 6vw;display:flex;align-items:center}
-
-/* ---------- Primeira tela: nome gigante por cima da pedra de pó ---------- */
-.abertura{min-height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-end;padding-bottom:9vh}
-.nome{font-family:var(--titulo);font-stretch:125%;font-weight:520;font-size:clamp(4.5rem,15vw,15rem);line-height:.8;letter-spacing:-.035em;margin:0 0 .16em -.05em;color:var(--osso);user-select:none;max-width:60vw}
-.nome span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity 1.4s ease}
-.pronto .nome span{transform:none;opacity:1}
-.abaixo{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
-.abaixo p{margin:0;max-width:30ch;font-size:clamp(1.15rem,1.6vw,1.5rem);line-height:1.35}
-.desce{font-size:15px;color:var(--nevoa);text-decoration:none;display:flex;align-items:center;gap:10px}
-.desce i{display:block;width:1px;height:42px;background:linear-gradient(var(--nevoa),transparent);animation:fio 2.4s ease-in-out infinite;transform-origin:top}
-@keyframes fio{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-
-/* ---------- Estações ---------- */
-.estacao.dir{justify-content:flex-end}
-.painel{max-width:440px}
-.painel h2{position:relative;font-family:var(--titulo),"Noto Sans Ogham";font-stretch:112%;font-weight:420;font-size:clamp(2.2rem,4.4vw,4rem);line-height:.98;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
-.painel h2 .real{transition:opacity .2s}
-.painel h2 .mistura{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.painel .quando{color:var(--gelo);font-size:15px;margin:0 0 20px}
-.painel p{margin:0 0 18px;color:#cdd2d0}
-
-/* Foto real: abre de baixo para cima, como a cortina de uma vitrine */
-.foto{margin:28px 0 0;width:min(340px,100%)}
-.foto img{display:block;width:100%;max-height:40vh;object-fit:cover;border-radius:10px;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1) .15s}
-.visivel .foto img{clip-path:inset(0 0 0 0)}
-.foto figcaption{font-size:13px;color:var(--nevoa);margin-top:8px;line-height:1.4}
-
-/* Citação que abre o trecho original */
-.abre-cita{all:unset;cursor:pointer;color:var(--osso);text-decoration:underline;text-decoration-color:var(--gelo);text-underline-offset:.22em;text-decoration-thickness:1px;border-radius:4px}
-.abre-cita:hover{color:#fff}
-/* all:unset apaga o anel de foco do navegador; aqui ele volta para quem usa o teclado */
-.som:focus-visible,.pausa:focus-visible,.abre-cita:focus-visible{outline:2px solid var(--gelo);outline-offset:4px}
-.trecho-home{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
-.trecho-home.aberto{grid-template-rows:1fr}
-.trecho-home>div{overflow:hidden}
-.trecho-home blockquote{margin:16px 0 0;padding:16px 18px;border:1px solid #9cc3dc40;background:#9cc3dc0a;border-radius:10px;font-size:16px}
-.trecho-home .la{font-style:italic;color:var(--nevoa);margin:0 0 10px}
-.trecho-home .ia{font-size:13px;color:var(--nevoa);margin:10px 0 0}
-
-/* Fim: ocupa exatamente uma tela, para a cena final ficar centrada quando a rolagem acaba */
-.fim{position:relative;height:100vh;min-height:620px;justify-content:center;align-items:flex-start;padding-top:13vh;text-align:center}
-.fim .painel{max-width:560px}
-.fim-a .so-b,.fim-b .so-a{display:none}
-/* Final A: letras latinas pequenas embaixo de cada letra ogâmica do pó */
-.legenda{position:absolute;left:50%;top:calc(50% + var(--u) * 1.18);transform:translateX(-50%);margin:0;display:flex;gap:0;color:var(--nevoa);font-size:14px}
-.legenda span{width:calc(var(--u) * 0.8);text-align:center}
-/* Final B: uma aula embaixo de cada pedra */
-.aulas{position:absolute;left:50%;top:calc(50% + var(--u) * 0.48);transform:translateX(-50%);margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,var(--u));text-align:center}
-.aulas a{display:block;padding:10px 8px;border-radius:12px;text-decoration:none;font-size:15px;line-height:1.3;color:var(--osso);transition:background .2s,color .2s}
-.aulas a:hover{background:#ffffff10;color:#fff}
-.aulas small{display:block;color:var(--gelo);font-size:13px;margin-bottom:4px}
-
-.sem3d canvas#cena{display:none}
-
-@media (max-width:760px){
-  :where(.com-cena main) > section{padding:0 22px;align-items:flex-end;padding-bottom:12vh}
-  .estacao.dir{justify-content:flex-start}
-  .painel{background:linear-gradient(transparent,#06080bd9 18%);padding-top:30px}
-  .abaixo{flex-direction:column;align-items:flex-start}
-  .trilho{right:6px;height:40vh;width:28px}.trilho a{width:28px}.trilho a span{display:none}
-  .fim{padding-top:10vh;height:auto;min-height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-start}
-  .aulas{position:static;transform:none;grid-template-columns:1fr 1fr;margin-top:46vh}
-  .legenda{top:auto;bottom:16vh;max-width:100vw}
-  .legenda span{width:min(calc(var(--u) * 0.8),22vw)} /* as 4 letras cabem na tela de 320 px */
+/* ——— o fio lateral: um risco por estação, a linha enche com a rolagem ——— */
+.fio-lateral { position: fixed; z-index: 5; left: 40px; top: 150px; bottom: 56px; width: 16px; }
+.fio-lateral__trilho { position: absolute; left: 7px; top: 0; bottom: 0; width: 1.5px; background: var(--risco); }
+.fio-lateral__cheio { position: absolute; inset: 0; background: var(--sinal); transform: scaleY(0); transform-origin: top; }
+.fio-lateral ol { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; }
+.fio-lateral a { position: relative; display: block; width: 16px; height: 16px; }
+/* o risco cruza a linha, como uma marca de ogam na aresta da pedra */
+.fio-lateral i { position: absolute; left: 0; top: 7px; width: 16px; height: 2px; border-radius: 1px; background: var(--nevoa); transition: transform 0.35s var(--mola), background 0.2s; }
+.fio-lateral a span { position: absolute; left: 28px; top: -4px; white-space: nowrap; padding: 3px 8px; border-radius: 6px; background: var(--fundo); box-shadow: inset 0 0 0 1px var(--risco);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--nevoa); opacity: 0; transform: translateX(-6px); transition: opacity 0.25s, transform 0.3s var(--mola); pointer-events: none; }
+.fio-lateral a[aria-current] i { background: var(--sinal); transform: scaleX(1.6); }
+.fio-lateral a span b { font-weight: 500; }
+.fio-lateral a span em { font-style: normal; }
+/* estação atual: só o número, numa etiqueta pequena que cabe no espaço antes do texto */
+.fio-lateral a[aria-current] span, .fio-lateral a:hover span, .fio-lateral a:focus-visible span { opacity: 1; transform: none; color: var(--gelo); }
+/* o nome some só da vista (como .so-leitor): o leitor de tela continua ouvindo "01 · O que não se escrevia" */
+.fio-lateral a[aria-current]:not(:hover, :focus-visible) span em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes encher { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+/* Melhoria: onde o navegador liga a animação à rolagem pelo CSS, nem precisa do script */
+@supports (animation-timeline: scroll()) {
+  .ligado .fio-lateral__cheio { animation: encher linear both; }
+  /* regra à parte e mais específica: o minificador juntaria as duas num "animation" só, e o navegador
+     descarta "scroll(root)" dentro do atalho "animation" */
+  .ligado .fio-lateral .fio-lateral__cheio { animation-timeline: scroll(root); }
 }
-@media (prefers-reduced-motion:reduce){
-  .painel > *{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}
-  .desce i,.som rect{animation:none!important}
-  .foto img,.trecho-home,.nome span{transition:none}
-  .abre .haste{animation:none;stroke-dashoffset:0}.abre .traco{animation:none;opacity:1}
+
+/* ——— entrada ——— */
+.entrada { position: relative; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 96px 0 120px; }
+/* minmax(0, 1fr): a palavra gigante não alarga a coluna além da tela (320 px ou zoom de 400%, WCAG 1.4.10) */
+.canto { position: absolute; top: 32px; }
+.canto--se { left: 0; }
+.canto--sd { right: 0; }
+.entrada__pedra { position: relative; display: flex; align-items: center; height: 120px; margin-bottom: 8px; font-size: 84px; }
+/* a haste atravessa a tela inteira, das bordas da janela, e não só a coluna do texto */
+.entrada__haste { position: absolute; left: -170px; right: -40px; top: calc(50% - 0em); height: 1.5px; background: var(--risco); transform-origin: left; }
+/* (o traço horizontal do glifo de ogam fica um pouco acima do meio da linha: o 0.18em alinha os dois) */
+.entrada__letras { position: relative; display: flex; gap: 28px; }
+.entrada__letra { position: relative; display: grid; justify-items: center; }
+/* a letra latina fica embaixo, fora da conta da altura: assim o glifo é que fica centrado na haste */
+.entrada__letra small { position: absolute; top: 100%; margin-top: 6px; }
+.entrada__letra b { font-weight: 400; font-size: 1em; line-height: 1; color: var(--sinal); }
+/* o mínimo de 52 px deixa "Ogma" inteiro numa tela de 320 px; acima de ~550 px o tamanho é o de sempre */
+.entrada__nome { font-size: clamp(52px, 16vw, 248px); margin: 0 0 0 -0.04em; overflow-wrap: anywhere; }
+.entrada__frase { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; max-width: 32ch; margin: 56px 0 0; font-stretch: 92%; }
+.entrada__desce { position: absolute; left: 0; bottom: 40px; display: inline-flex; align-items: center; gap: 12px; color: var(--gelo); }
+.entrada__desce i { display: block; width: 1.5px; height: 40px; background: var(--sinal); transform-origin: top; }
+/* o risco que pende só corre com o script (que também liga o botão "Pausar movimento", WCAG 2.2.2) */
+.ligado .entrada__desce i { animation: pender 2.4s ease-in-out infinite; }
+.parado .ligado .entrada__desce i { animation-play-state: paused; }
+@keyframes pender { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+
+/* a gravação: haste, depois as letras uma a uma, depois o resto */
+.ligado .entrada__haste { transform: scaleX(0); }
+.ligado .entrada__letra, .ligado .entrada__frase, .ligado .entrada__desce, .ligado .canto { opacity: 0; }
+.ligado .entrada__letra { transform: translateY(-10px) scaleY(0.3); }
+.ligado.gravando .entrada__haste { transform: none; transition: transform 1s var(--mola); }
+.ligado.gravando .entrada__letra { opacity: 1; transform: none; transition: opacity 0.3s, transform 0.5s var(--mola); }
+.ligado.gravando .entrada__letra:nth-child(1) { transition-delay: 0.6s; }
+.ligado.gravando .entrada__letra:nth-child(2) { transition-delay: 0.78s; }
+.ligado.gravando .entrada__letra:nth-child(3) { transition-delay: 0.96s; }
+.ligado.gravando .entrada__letra:nth-child(4) { transition-delay: 1.14s; }
+.ligado.gravando .entrada__frase, .ligado.gravando .entrada__desce, .ligado.gravando .canto { opacity: 1; transition: opacity 0.8s 2s; }
+
+/* ——— estações ——— */
+.estacao { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; padding: 16vh 0; border-top: 1px solid var(--risco); }
+.estacao--dir .estacao__texto { order: 2; }
+.estacao__texto { min-width: 0; }
+.estacao__texto > p { font-size: 19px; line-height: 1.6; max-width: 40ch; margin: 0 0 16px; }
+.estacao__titulo { font-size: clamp(40px, 5vw, 80px); margin: 16px 0 24px; text-wrap: balance; overflow-wrap: anywhere; }
+.estacao__texto > .estacao__quando { color: var(--sinal); font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em; }
+.estacao__quando b { font-weight: 600; }
+.estacao__foto { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.estacao__foto .lamina { aspect-ratio: 4 / 4.4; max-height: 74vh; }
+.estacao__foto .lamina__varre { --altura: 780px; }
+.estacao__foto figcaption { line-height: 1.5; }
+.estacao__foto figcaption a, .trecho-inicio a { color: var(--sinal); text-decoration: underline; text-underline-offset: 0.2em; }
+.estacao__fonte { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 32px 0 0; padding-top: 14px; border-top: 1px solid var(--risco); max-width: 40ch; }
+.estacao__fonte .certeza { color: var(--gelo); }
+
+/* a citação que abre o trecho fichado */
+.abre-cita { color: var(--gelo); text-decoration: underline; text-decoration-color: var(--sinal); text-underline-offset: 0.22em; text-decoration-thickness: 1.5px; }
+.abre-cita:hover { color: #fff; }
+.abre-cita[aria-expanded="true"] { text-decoration-style: dotted; }
+.trecho-inicio { max-width: 46ch; margin: 18px 0 8px; padding: 6px 0 6px 18px; border-left: 1.5px solid var(--sinal); }
+.trecho-inicio blockquote { margin: 0; }
+.trecho-inicio p { margin: 0 0 10px; font-size: 16px; line-height: 1.6; }
+.trecho-inicio__la { font-style: italic; color: var(--nevoa); }
+.ligado .trecho-inicio { opacity: 0; transform: translateY(-6px); transition: opacity 0.35s, transform 0.45s var(--mola); }
+.ligado .trecho-inicio.aberto { opacity: 1; transform: none; }
+
+/* entrada de cada estação: o texto sobe em sequência, a foto se revela por recorte e ganha cor */
+.ligado :is(.estacao, .fim) .estacao__texto > *, .ligado .fim > :not(.fim__culturas), .ligado .contagem > div { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--mola), transform 0.8s var(--mola); }
+.ligado .dentro .estacao__texto > *, .ligado .fim.dentro > :not(.fim__culturas), .ligado .dentro .contagem > div { opacity: 1; transform: none; }
+.ligado .dentro .estacao__texto > :nth-child(2), .ligado .dentro .contagem > div:nth-child(2) { transition-delay: 0.08s; }
+.ligado .dentro .estacao__texto > :nth-child(3), .ligado .dentro .contagem > div:nth-child(3) { transition-delay: 0.16s; }
+.ligado .dentro .estacao__texto > :nth-child(n + 4), .ligado .dentro .contagem > div:nth-child(n + 4) { transition-delay: 0.24s; }
+.ligado .estacao__foto .lamina { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--mola) 0.1s; }
+.ligado .dentro .estacao__foto .lamina { clip-path: inset(0); }
+.ligado .estacao .mira__canto { animation: none; opacity: 0; }
+.ligado .dentro .mira__canto { opacity: 1; animation: fechar 1.1s var(--mola) 0.7s both; }
+/* depois de revelada, a peça "acorda": de cinza para a cor, com a linha de varredura passando uma vez */
+.ligado .dentro .estacao__foto .lamina img { filter: none; transform: scale(1.03); transition-delay: 1s; }
+.ligado .dentro .estacao__foto .lamina::after { opacity: 0; transition-delay: 1s; }
+.ligado .dentro .estacao__foto .lamina__varre { animation: varrer 1.6s var(--mola) 0.9s; }
+.ligado .estacao__foto figcaption { opacity: 0; transition: opacity 0.6s 1.1s; }
+.ligado .dentro .estacao__foto figcaption { opacity: 1; }
+/* quem chega pelo Tab no "Ficha da peça" antes da legenda aparecer vê a legenda na hora */
+.ligado .estacao__foto figcaption:focus-within { opacity: 1; transition: none; }
+/* sem script ou com "reduzir movimento": a foto já vem colorida, sem esperar o hover */
+.inicio:not(.ligado) .estacao__foto .lamina img { filter: none; }
+.inicio:not(.ligado) .estacao__foto .lamina::after { opacity: 0; }
+
+/* ——— a biblioteca em números ——— */
+.contagem { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.contagem > div { padding: 18px 0 22px; border-top: 1px solid var(--risco); }
+.contagem > div:first-child { grid-column: 1 / -1; }
+.contagem dt { margin-bottom: 10px; }
+.contagem dd { margin: 0; font-size: clamp(48px, 5.4vw, 88px); color: var(--gelo); font-variant-numeric: tabular-nums; }
+.contagem > div:first-child dd { font-size: clamp(72px, 9vw, 150px); color: var(--sinal); }
+
+/* ——— fim: a escolha da cultura ——— */
+.fim { padding: 16vh 0 14vh; border-top: 1px solid var(--risco); }
+.fim .estacao__titulo { margin-top: 16px; }
+.fim__frase { font-size: 19px; margin: 0; color: var(--gelo); }
+/* o fio corre por cima dos cartões; sob o mouse, o trecho do cartão acende e um risco desce até ele */
+.fim__culturas { list-style: none; margin: 56px 0 0; padding: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; border-top: 1.5px solid var(--risco); }
+.cartao { position: relative; display: grid; gap: 22px; align-content: start; height: 100%; }
+.cartao::before { content: ""; position: absolute; left: 0; right: 0; top: -33.5px; height: 1.5px; background: var(--sinal); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--mola); }
+.cartao::after { content: ""; position: absolute; left: 28px; top: -33px; width: 1.5px; height: 33px; background: var(--sinal); transform: scaleY(0); transform-origin: top; transition: transform 0.4s var(--mola) 0.15s; }
+.cartao:hover::before, .cartao:focus-visible::before { transform: none; }
+.cartao:hover::after, .cartao:focus-visible::after { transform: none; }
+.cartao .lamina { aspect-ratio: 16 / 10; }
+.cartao .lamina__varre { --altura: 520px; }
+/* hover em qualquer parte do cartão acende a peça (não só em cima da foto) */
+.cartao:hover .lamina img, .cartao:focus-visible .lamina img { filter: none; transform: scale(1.03); }
+.cartao:hover .lamina::after, .cartao:focus-visible .lamina::after { opacity: 0; }
+.cartao:hover .lamina__varre { animation: varrer 0.9s var(--mola); }
+/* em tela de toque não há "passar o mouse": a peça já aparece colorida */
+@media (hover: none) { .cartao .lamina img { filter: none; } .cartao .lamina::after { opacity: 0; } }
+.cartao__texto { display: grid; gap: 12px; justify-items: start; }
+.cartao__nome { font-size: clamp(44px, 5vw, 80px); }
+.cartao:hover .cartao__nome { color: var(--sinal); }
+.cartao__chamada { font-size: 18px; line-height: 1.5; max-width: 40ch; }
+.cartao .botao { margin-top: 6px; }
+.cartao:hover .botao--fio { box-shadow: inset 0 0 0 1px var(--sinal); }
+.cartao:focus-visible { outline-offset: 8px; }
+.ligado .fim__culturas li { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--mola), transform 0.9s var(--mola); }
+.ligado .fim.dentro .fim__culturas li { opacity: 1; transform: none; }
+.ligado .fim.dentro .fim__culturas li:nth-child(2) { transition-delay: 0.12s; }
+
+/* ——— telas menores ——— */
+@media (max-width: 1100px) {
+  .inicio { padding-left: 140px; }
+  .fio-lateral { left: 32px; }
+  .estacao { gap: 48px; }
 }
-.fim .botao{margin-top:14px}
-/* No site, o rodapé vem depois da última cena: fundo próprio para não ficar por cima do pó */
-.com-cena .rodape{background:var(--breu);max-width:none;padding-inline:max(4vw,calc((100vw - 1200px) / 2))}
-.painel a:not(.botao){color:var(--osso)}
+@media (max-width: 900px) {
+  /* No celular o fio lateral sai (comeria a largura do texto); as estações ficam uma embaixo da outra */
+  .fio-lateral { display: none; }
+  .inicio { padding: 0 20px; }
+  .entrada { padding: 72px 0 104px; }
+  .entrada__haste { left: -20px; right: -20px; }
+  .entrada__letras { gap: 18px; }
+  .entrada__pedra { font-size: 60px; }
+  .canto--sd { display: none; }
+  .estacao { grid-template-columns: 1fr; gap: 36px; padding: 12vh 0; }
+  .estacao--dir .estacao__texto { order: 0; }
+  .estacao__foto .lamina { aspect-ratio: 4 / 3.6; }
+  .contagem { gap: 0 20px; }
+}

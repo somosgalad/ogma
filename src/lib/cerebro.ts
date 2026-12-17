@@ -15,11 +15,14 @@ const escapar = (texto: string) =>
 
 // O repositório é público e aceita PR de conteúdo: o Markdown do cérebro é tratado como texto de terceiros.
 // HTML cru aparece como texto (não vira tag) e link só pode ser https, caminho do site (/) ou âncora (#).
-// Achado do Ares em 08/12/2026; a CSP (astro.config.mjs) é a segunda barreira.
+// Achado do Ares em 08/12/2026 (e em 17/12: "//outro-site" parecia link interno e abria outro domínio); a CSP (astro.config.mjs) é a segunda barreira.
+// Lista do que PODE (e não do que não pode): o marked deixa entidades como "&#47;" cruas no href e o navegador
+// as traduz depois, então "/&#47;x.example" driblava a checagem antiga e abria outro site (Ares, 17/12/2026).
+const linkSeguro = (h: string) => /^https:\/\//i.test(h) || /^#[\w-]*$/.test(h) || /^\/(?![/\\])[\w\-./?=%#]*$/.test(h);
 marked.use({
   renderer: { html: ({ text }) => escapar(text) },
   walkTokens(token) {
-    if ((token.type === "link" || token.type === "image") && !/^(https:|\/|#)/i.test(token.href)) token.href = "#";
+    if ((token.type === "link" || token.type === "image") && !linkSeguro(token.href)) token.href = "#";
   },
 });
 
@@ -43,11 +46,12 @@ export function ancora(local: string): string {
 
 export type Certeza = "atestado" | "hipotese" | "tradicao";
 
-// O que cada nível quer dizer, nas palavras de docs/metodo-de-pesquisa.md.
-export const CERTEZA: Record<Certeza, { nome: string; explica: string }> = {
-  atestado: { nome: "Atestado", explica: "Está nas fontes antigas ou na arqueologia." },
-  hipotese: { nome: "Hipótese", explica: "Interpretação de estudioso, ainda discutida." },
-  tradicao: { nome: "Tradição", explica: "Lenda ou tradição escrita séculos depois." },
+// O que cada nível quer dizer, nas palavras de docs/metodo-de-pesquisa.md, e quantos riscos ele ganha
+// na marca de certeza da identidade (3 = atestado, 2 = hipótese, 1 = tradição: forma + palavra, nunca só cor).
+export const CERTEZA: Record<Certeza, { nome: string; explica: string; riscos: 1 | 2 | 3 }> = {
+  atestado: { nome: "Atestado", explica: "Está nas fontes antigas ou na arqueologia.", riscos: 3 },
+  hipotese: { nome: "Hipótese", explica: "Interpretação de estudioso, ainda discutida.", riscos: 2 },
+  tradicao: { nome: "Tradição", explica: "Lenda ou tradição escrita séculos depois.", riscos: 1 },
 };
 
 export const CATEGORIA = {
@@ -99,15 +103,9 @@ export function trechosDa(fonte: string): Trecho[] {
   });
 }
 
-export interface CitacaoNumerada {
-  n: number;
-  fonte: string;
-  local: string | null;
-}
-
-// Troca cada [[fonte:id, local]] da aula por um número clicável. A mesma fonte no mesmo local ganha
-// o mesmo número em toda a aula. Sem JavaScript o número é um link comum para o trecho na biblioteca;
-// com JavaScript ele abre o painel ao lado (src/scripts/citacoes.ts).
+// Texto corrido de uma aula antiga (Markdown) dentro da aula viva. Cada [[fonte:id, local]] vira o que a
+// função "desenhar" devolver (na aula viva, o mesmo link de citação dos blocos, que abre a gaveta).
+// Os títulos "##" descem para <h3>, porque ali eles ficam abaixo do <h2> do fim da aula.
 // O texto do cérebro não pode trazer a marca interna (CITA7FIM) escrita à mão, nem citação malformada.
 function semMarcaManual(texto: string): void {
   if (/CITA\d+FIM/.test(texto)) throw new Error(`texto com a marca interna CITA…FIM: ${texto.slice(0, 80)}`);
@@ -124,26 +122,18 @@ function semMarcaEmTag(html: string, texto: string): string {
   return html;
 }
 
-export function aulaEmHtml(markdown: string): { html: string; citacoes: CitacaoNumerada[] } {
+export function textoCorridoEmHtml(markdown: string, desenhar: (c: Citacao) => string): string {
   semMarcaManual(markdown);
-  const numeros = new Map<string, CitacaoNumerada>();
-  // 1º passo: cada citação vira uma marca neutra (CITA7FIM), que o Markdown não mexe. O espaço antes dela sai,
-  // para o número ficar colado na palavra, como nota de rodapé.
-  const marcado = markdown.replace(/[ \t]*\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
-    const { fonte, local } = marcarCitacao(bruto);
-    const chave = `${fonte}|${local ?? ""}`;
-    if (!numeros.has(chave)) numeros.set(chave, { n: numeros.size + 1, fonte, local });
-    return `CITA${(numeros.get(chave) as CitacaoNumerada).n}FIM`;
+  const citacoes: Citacao[] = [];
+  // 1º passo: cada citação vira uma marca neutra (CITA7FIM), que o Markdown não mexe.
+  const marcado = markdown.replace(/\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
+    citacoes.push(marcarCitacao(bruto));
+    return `CITA${citacoes.length - 1}FIM`;
   });
   // 2º passo: o Markdown vira HTML (com o HTML cru já desarmado) e só então as marcas viram os links.
-  const porNumero = new Map([...numeros.values()].map((c) => [c.n, c]));
-  const html = semMarcaEmTag(marked.parse(marcado, { async: false }), markdown).replace(/CITA(\d+)FIM/g, (_, n) => {
-    const { fonte, local } = porNumero.get(Number(n)) as CitacaoNumerada;
-    const href = `/biblioteca/${fonte}${local ? `#${ancora(local)}` : ""}`;
-    const chave = `${fonte}|${local ?? ""}`;
-    return `<a class="cita" href="${escapar(href)}" data-cita="${escapar(chave)}" aria-label="Fonte ${n}">${n}</a>`;
-  });
-  return { html, citacoes: [...numeros.values()] };
+  return semMarcaEmTag(marked.parse(marcado, { async: false }), markdown)
+    .replace(/<(\/?)h2>/g, "<$1h3>")
+    .replace(/CITA(\d+)FIM/g, (_, i) => desenhar(citacoes[Number(i)]));
 }
 
 // Definição do glossário: a citação aparece por extenso entre parênteses, "(Autor, local)", com link para o

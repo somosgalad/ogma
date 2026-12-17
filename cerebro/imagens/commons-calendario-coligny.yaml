@@ -1,0 +1,14 @@
+id: commons-calendario-coligny
+titulo: "Calendário de Coligny (detalhe)"
+cultura: celtas
+datacao: "Séc. I d.C. (página do Commons: \"Roman, 1st century CE\"; o museu diz 2ª metade do séc. I)"
+acervo: "Lugdunum – Musée & Théâtres romains, Lyon, inv. Br. 1 (achado em Coligny, Ain, 1897) · foto: Mark Landon, Wikimedia Commons"
+link: https://commons.wikimedia.org/wiki/File:Calendar_of_Coligny_-_detail_(Lyon,_Mus_Gall-Rom_BR_1).jpg
+licenca: cc-by
+reconstrucao_moderna: false
+imagem_url: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Calendar_of_Coligny_-_detail_%28Lyon%2C_Mus_Gall-Rom_BR_1%29.jpg/960px-Calendar_of_Coligny_-_detail_%28Lyon%2C_Mus_Gall-Rom_BR_1%29.jpg
+# Na página: peça em domínio público (PD-art-70-3d) e foto do próprio autor em CC BY 4.0 (Mark Landon, 2016-06-07).
+# Outra foto (BR.001, "versée par Lugdunum") diz PD-Art, que não vale para foto de objeto 3D: não foi usada.
+licenca_conferida_em: https://commons.wikimedia.org/wiki/File:Calendar_of_Coligny_-_detail_(Lyon,_Mus_Gall-Rom_BR_1).jpg
+material: "Bronze gravado"
+fontes: [acervo-commons-celtas, lugdunum-calendrier-coligny]

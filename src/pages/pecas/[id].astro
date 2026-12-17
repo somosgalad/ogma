@@ -2,6 +2,7 @@
 // Uma peça: foto grande, ficha (data, material, acervo, licença) e, quando houver, notas de estilo para quem desenha.
 import { getCollection, getEntries } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import "../../styles/leitura.css"; // páginas de leitura na identidade "O fio"
 import { LICENCA } from "../../lib/cerebro.ts";
 
 export async function getStaticPaths() {
@@ -16,7 +17,12 @@ const licenca = LICENCA[peca.licenca];
 <Base titulo={peca.titulo} descricao={`${peca.titulo}: ${peca.datacao}. ${peca.acervo}.`}>
   <article class="pagina peca" data-pagefind-body data-pagefind-meta="tipo:Peça">
     <figure class="peca__foto">
-      <img src={peca.imagem_url} alt={peca.titulo} referrerpolicy="no-referrer" />
+      {/* A peça aberta já vem em cor (lâmina "viva"), com a moldura de scanner e a datação no canto */}
+      <div class="lamina viva mira">
+        <img src={peca.imagem_url} alt={peca.titulo} referrerpolicy="no-referrer" />
+        <span class="mira__canto" aria-hidden="true"></span>
+        {peca.material && <span class="mira__dado mira__dado--cima t-dado" aria-hidden="true">{peca.material.slice(0, 52)}</span>}
+      </div>
       {/* Para quem desenha: a foto aqui é reduzida; o acervo tem a resolução inteira */}
       <figcaption><a href={peca.link}>Ver em alta resolução no acervo</a></figcaption>
     </figure>

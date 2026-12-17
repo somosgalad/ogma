@@ -1,0 +1,99 @@
+/* Efeitos da abertura (17/12/2026). A dona achou a primeira versão parada ("não tem nada de efeito") e, depois
+   de ver duas propostas, pediu uma só: "top, com bastante efeito, mas sem pesar e sem exageros".
+   Ficou o melhor das duas: a rolagem mexe a página (parallax, números gigantes, faixas de fontes) e o mouse
+   dá vida aos detalhes (lente na grade, lupa nas fotos, "Ogma" que vira ogam). Saíram a mira de tela cheia,
+   as coordenadas e o ímã nos botões (exagero).
+   Peso: só transform, opacity e clip-path; o que acompanha a rolagem é feito pelo navegador (animation-timeline),
+   fora da linha principal; as faixas param quando saem da tela. Tudo depende de .ligado, que o script só põe
+   sem "reduzir movimento": sem ele, a página fica completa e parada. */
+
+/* sem .ligado esses enfeites nem existem */
+.lente, .faixa, .estacao__num, .entrada__pulso { display: none; }
+.ligado :is(.faixa, .estacao__num, .entrada__pulso) { display: block; }
+
+/* ——— entrada: um pulso de luz corre pela haste do ogam, de tempos em tempos ——— */
+.ligado .entrada__pulso { position: absolute; top: -1px; left: 0; width: 180px; height: 3.5px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--sinal), transparent); transform: translateX(-200px);
+  animation: pulso 6s var(--mola) 2.4s infinite; }
+@keyframes pulso { 0% { transform: translateX(-200px); } 55%, 100% { transform: translateX(110vw); } }
+
+/* ——— faixas de fontes: títulos reais do cérebro, duas linhas em sentidos opostos ——— */
+.ligado .faixa { display: grid; gap: 10px; margin: 0 -40px 0 -170px; padding: 28px 0; overflow: hidden; border-top: 1px solid var(--risco); }
+.faixa__linha { display: flex; width: max-content; animation: correr 150s linear infinite; }
+.faixa__linha:nth-child(2) { animation-duration: 230s; animation-direction: reverse; }
+.faixa.parada .faixa__linha { animation-play-state: paused; } /* fora da tela, não gasta nada */
+/* "Pausar movimento" (WCAG 2.2.2): para o que corre sozinho; o que segue a rolagem e o mouse continua */
+.parado .ligado :is(.faixa__linha, .entrada__pulso) { animation-play-state: paused; }
+.faixa__corre { display: flex; flex-shrink: 0; }
+.faixa__corre > span { white-space: nowrap; padding-right: 28px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--nevoa); }
+.faixa__corre b { margin-left: 28px; font-weight: 400; color: var(--sinal); }
+.faixa__linha:nth-child(2) .faixa__corre > span { font-family: var(--letra); font-size: clamp(28px, 3.4vw, 52px); font-weight: 700; font-stretch: var(--largo); letter-spacing: -0.01em; color: var(--gelo); opacity: 0.16; }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+/* ——— número gigante vazado atrás de cada estação ——— */
+.ligado .estacao { position: relative; isolation: isolate; }
+.ligado .estacao__num { position: absolute; z-index: -1; top: 6vh; right: -2vw; pointer-events: none;
+  font-family: var(--letra); font-weight: 800; font-stretch: var(--largo); font-size: clamp(200px, 30vw, 460px); line-height: 0.8; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(156, 195, 220, 0.2); }
+.ligado .estacao--dir .estacao__num { right: auto; left: -4vw; }
+
+/* ——— o que acompanha a rolagem (o navegador faz sozinho; onde não sabe, a página só fica parada) ——— */
+@supports (animation-timeline: view()) {
+  /* entrada: ao descer, o nome cresce e se apaga, a fileira do ogam escapa para a esquerda */
+  .ligado .entrada__nome { animation: nome-sai linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; transform-origin: left bottom; }
+  @keyframes nome-sai { to { transform: translateY(-14%) scale(1.16); opacity: 0.06; } }
+  .ligado .entrada__pedra { animation: pedra-sai linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  @keyframes pedra-sai { to { transform: translateX(-22%); opacity: 0; } }
+
+  /* a peça desliza dentro da moldura (parallax) */
+  .ligado :is(.estacao__foto, .cartao) .lamina > img { animation: dentro-da-moldura linear both; animation-timeline: view(); }
+  @keyframes dentro-da-moldura { from { transform: translateY(-7%) scale(1.16); } to { transform: translateY(7%) scale(1.16); } }
+
+  /* três velocidades = profundidade: número gigante devagar, texto normal, foto um pouco mais rápida */
+  .ligado .estacao__num { animation: num-sobe linear both; animation-timeline: view(); }
+  @keyframes num-sobe { from { transform: translateY(30%); } to { transform: translateY(-40%); } }
+  .ligado .estacao__foto { animation: foto-sobe linear both; animation-timeline: view(); }
+  @keyframes foto-sobe { from { transform: translateY(8vh); } to { transform: translateY(-8vh); } }
+
+  /* a linha de cima de cada estação se risca da esquerda para a direita ao entrar */
+  .ligado :is(.estacao, .fim) { border-top-color: transparent; }
+  .ligado .fim { position: relative; }
+  .ligado :is(.estacao, .fim)::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1.5px; background: var(--sinal);
+    transform-origin: left; animation: riscar linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  @keyframes riscar { from { transform: scaleX(0); } }
+
+  /* números da biblioteca: as linhas chegam de lados opostos */
+  .ligado .contagem dd { animation: de-lado linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  .ligado .contagem > div:nth-child(even) dd { animation-name: de-lado-inverso; }
+  @keyframes de-lado { from { transform: translateX(-14%); } }
+  @keyframes de-lado-inverso { from { transform: translateX(14%); } }
+}
+
+/* ——— o que responde ao mouse (só com mouse de verdade; no toque nada disso existe) ——— */
+@media (hover: hover) and (pointer: fine) {
+  /* lente: a grade do fundo aparece mais forte num círculo em volta do cursor */
+  .ligado .lente { display: block; position: fixed; left: 0; top: 0; z-index: -1; width: 420px; height: 420px; border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+    mask-image: radial-gradient(circle, #000 25%, transparent 70%); -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%); }
+  .ligado.com-mouse .lente { opacity: 1; }
+  .lente__grade { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh;
+    background-image: linear-gradient(rgba(156, 195, 220, 0.26) 1px, transparent 1px), linear-gradient(90deg, rgba(156, 195, 220, 0.26) 1px, transparent 1px); background-size: 56px 56px; }
+
+  /* "Ogma": as letras se afastam do cursor e, bem perto dele, mostram o sinal de ogam */
+  .ligado .entrada__nome .letra { position: relative; display: inline-block; transition: transform 0.6s var(--mola); }
+  .ligado .entrada__nome .letra > span { display: inline-block; transition: opacity 0.3s; }
+  .ligado .entrada__nome .letra::after { content: attr(data-og); position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-family: var(--ogam); font-size: 0.55em; color: var(--sinal); opacity: 0; transition: opacity 0.3s; }
+  .ligado .entrada__nome .letra.virou > span { opacity: 0.12; }
+  .ligado .entrada__nome .letra.virou::after { opacity: 1; }
+
+  /* lupa: um círculo com a peça ampliada 2× onde o cursor passa */
+  .lupa { position: absolute; left: 0; top: 0; z-index: 4; width: 190px; height: 190px; border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; scale: 0.6; transition: opacity 0.25s, scale 0.35s var(--mola);
+    box-shadow: 0 0 0 1.5px var(--sinal), 0 0 0 6px rgba(38, 47, 54, 0.5); }
+  .lamina .lupa img { position: absolute; left: 0; top: 0; max-width: none; height: auto; object-fit: cover; filter: none; transition: none; animation: none; }
+  .lamina.com-lupa .lupa { opacity: 1; scale: 1; }
+}
+
+/* ——— celular ——— */
+@media (max-width: 900px) {
+  .ligado .faixa { margin: 0 -20px; }
+  .ligado .estacao__num { font-size: 52vw; top: 2vh; }
+}

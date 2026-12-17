@@ -1,0 +1,13 @@
+id: met-544260-modelo-de-barco
+titulo: "Modelo de barco"
+titulo_original: "Model boat"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1981–1802 a.C. (Médio Império, Dinastia 12)"
+acervo: "The Metropolitan Museum of Art, Nova York · Gift of J. Pierpont Morgan, 1912"
+link: https://www.metmuseum.org/art/collection/search/544260
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/LC-12_183_4_EGDP036811.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/544260
+material: "Madeira rebocada e pintada, linho"
+fontes: [acervo-met-nilo]

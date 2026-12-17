@@ -1,0 +1,13 @@
+id: met-555442-ostraco-hieratico
+titulo: "Óstraco (hierático)"
+titulo_original: "Ostracon"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1550–1080 a.C. (Novo Império)"
+acervo: "The Metropolitan Museum of Art, Nova York · Gift of Theodore M. Davis, 1909"
+link: https://www.metmuseum.org/art/collection/search/555442
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/LC-09_184_188_EGDP035839.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/555442
+material: "Calcário, pintura"
+fontes: [acervo-met-egito]

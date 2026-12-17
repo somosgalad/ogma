@@ -1,0 +1,87 @@
+{
+  "id": "05-escrita-e-memoria",
+  "titulo": "Escrita e memória",
+  "resumo": "Por que quase não há texto celta antigo, o que se diz da memória dos druidas, as letras gregas e a lenda medieval de Ogma e do ogam.",
+  "minutos": 8,
+  "aula_cerebro": "05-escrita-e-memoria",
+  "peca_capa": "commons-pedra-ogam-tullaherin",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-pedra-ogam-tullaherin",
+      "frase": "Os druidas decoravam em vez de escrever. Séculos depois, a Irlanda contou que até o alfabeto tinha um inventor.",
+      "fatos": [ { "n": "20", "rotulo": "anos de estudo de cor, segundo César" }, { "n": "0", "rotulo": "textos escritos por druidas" }, { "n": "XIV", "rotulo": "século do manuscrito que conta a lenda do ogam" } ],
+      "legenda": "Pedra com inscrição em ogam em Tullaherin, no condado de Kilkenny, Irlanda. Ela continua no lugar, num sítio monástico. A data não consta na página do acervo." },
+
+    { "tipo": "repare", "rotulo": "Antes de tudo",
+      "texto": "Raimund Karl lembra que os povos chamados \"célticos\" foram, na maior parte, iletrados até por volta do século I a.C./d.C. O que sobrou sobre eles foi escrito por estrangeiros, como Políbio, César e Diodoro [[fonte:karl-celtas-antiguidade, Abstract]]. Por isso esta aula depende de textos de fora, ou escritos muito depois." },
+
+    { "tipo": "abas", "rotulo": "Três pistas", "titulo": "Decorar, contar, escrever aos mortos", "inicial": 0,
+      "lead": "Os autores antigos deixam três pistas sobre escrita e memória entre os gauleses. Toque em cada uma.",
+      "abas": [
+        { "nome": "Memória", "texto": "César diz que os druidas aprendiam de cor um grande número de versos, e que alguns ficavam vinte anos na formação. Não achavam lícito pôr isso por escrito [[fonte:cesar-guerra-galica, VI.14]].",
+          "extra": "Pompônio Mela conta o mesmo prazo: ensino aos mais nobres, em segredo, por vinte anos, em caverna ou em bosques escondidos [[fonte:pomponio-mela-corografia, III.15]]." },
+        { "nome": "Letras gregas", "texto": "Na mesma passagem, César observa que os gauleses usavam letras gregas em quase tudo o mais, nas contas públicas e privadas [[fonte:cesar-guerra-galica, VI.14]].",
+          "extra": "Ou seja: recusar a escrita valia para a doutrina, não para a vida prática. Pelo menos é o que César conta." },
+        { "nome": "Cartas aos mortos", "texto": "Diodoro diz que, nos funerais, alguns lançavam à pira cartas escritas aos parentes mortos, como se os mortos fossem lê-las [[fonte:diodoro-biblioteca-historica, V.28.5-6]].",
+          "extra": "A passagem não diz em que letras nem em que língua essas cartas estavam escritas [[fonte:diodoro-biblioteca-historica, V.28.5-6]]." }
+      ] },
+
+    { "tipo": "numero", "valor": 2, "unidade": "motivos",
+      "texto": "que César dá para os druidas não escreverem: não deixar a doutrina chegar ao povo e não deixar os alunos, confiando na escrita, se esforçarem menos pela memória. Ele mesmo escreve \"me parece\". São suposições dele, não explicação dos druidas [[fonte:cesar-guerra-galica, VI.14]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "A lenda", "titulo": "Quem inventou o ogam",
+      "lead": "O ogam é um alfabeto de que falam textos irlandeses medievais. Um tratado copiado no Livro de Ballymote conta de onde ele teria vindo. Passe as etapas como o tratado conta.",
+      "cartas": [
+        { "nome": "O tempo", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Tratado do Ogam, Livro de Ballymote fol. 308b (Calder, p. 273)" }, "repare": "É assim que o tratado conta. Passe até o fim.",
+          "diz": "O ogam foi inventado no tempo de Bres, filho de Elatha, rei da Irlanda." },
+        { "nome": "O inventor", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Tratado do Ogam, Livro de Ballymote fol. 308b (Calder, p. 273)" }, "repare": "É assim que o tratado conta. Passe até o fim.",
+          "diz": "Quem o inventou foi Ogma, filho de Elatha, irmão de Bres: \"homem muito hábil na fala e na poesia\"." },
+        { "nome": "Pai e mãe", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Tratado do Ogam, mesmo trecho (Calder, p. 273)" }, "repare": "É uma metáfora dos letrados medievais.",
+          "diz": "\"O pai do Ogam é Ogma, a mãe do Ogam é a mão ou a faca de Ogma.\"" },
+        { "nome": "O que é lenda", "final": true, "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Lista de manuscritos (Calder, introdução)" }, "repare": "Lenda de origem não é história do alfabeto.",
+          "diz": "O manuscrito, o Livro de Ballymote, é do século XIV. A data em que o tratado foi composto não consta no material. É lenda medieval sobre a origem das letras." }
+      ] },
+
+    { "tipo": "curiosidade", "peca": "commons-pedra-ogam-tullaherin",
+      "texto": "Nas histórias, o ogam aparece em madeira. Na Táin Bó Cúailnge, o herói Cú Chulainn aguça e chamusca um galho, grava nele uma escrita em ogam e o arremessa [[fonte:tain-bo-cuailnge-dunn-1914, Cú Chulainn no vau (Dunn, pp. 36-37)]]. Isso mostra como o escriba medieval imaginava o herói. A pedra de Tullaherin, na foto, tem uma inscrição real em ogam e continua no lugar onde está." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "O ogam no Museu Britânico",
+      "id": "2yWWFLI5kFU", "canal": "Tom Scott", "inscritos": "6,75 mi", "duracao": "4 min", "idioma": "em inglês",
+      "nota": "Tom Scott é divulgador de linguística e computação. Segundo a descrição, o vídeo foi gravado com a equipe do Museu Britânico e fala de um detalhe do ogam que chegou aos computadores: o \"espaço\" do ogam." },
+
+    { "tipo": "baralho", "rotulo": "Ogma nas histórias", "titulo": "Um nome, vários papéis",
+      "lead": "Ogma não aparece só no tratado do ogam. Passe as cartas e veja o que cada texto medieval faz com ele.",
+      "cartas": [
+        { "nome": "O inventor", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Tratado do Ogam, Livro de Ballymote fol. 308b (Calder, p. 273)" },
+          "diz": "No tratado do ogam, é Ogma, filho de Elatha, quem inventa as letras.", "quem": "Letrados irlandeses, num manuscrito do século XIV.", "repare": "Aqui ele é irmão do rei Bres." },
+        { "nome": "O carregador de lenha", "cita": { "fonte": "cath-maige-tuired-stokes-1891", "lugar": "§ 25 (Revue Celtique 12, p. 65)" },
+          "diz": "Na Segunda Batalha de Mag Tuired, os campeões são postos a serviço do rei: Ogma tem de carregar um feixe de lenha, e o Dagda vira construtor de forte.", "quem": "Narrativa irlandesa medieval, a Cath Maige Tuired.", "repare": "Na mesma tradição, um texto o faz irmão de Bres e outro o mostra humilhado sob Bres." },
+        { "nome": "O campeão", "cita": { "fonte": "cath-maige-tuired-stokes-1891", "lugar": "§ 59 (Revue Celtique 12, p. 77)" },
+          "diz": "Quando Lug pede para entrar na corte, o porteiro responde: \"Não precisamos de ti. Já temos um campeão, Ogma, filho de Ethliu.\"", "quem": "Cath Maige Tuired, outra cena.", "repare": "Aqui o pai se chama Ethliu. No tratado do ogam, Elatha." },
+        { "nome": "O guerreiro", "cita": { "fonte": "cath-maige-tuired-stokes-1891", "lugar": "§ 105 (Revue Celtique 12, p. 87)" },
+          "diz": "Perguntado por Lug que poder vai usar na batalha, Ogma promete repelir o rei e três eneadas de seus amigos, e capturar até um terço do batalhão.", "quem": "Cath Maige Tuired, antes da batalha.", "repare": "É a escala de proezas de um relato medieval. Nada disso mostra culto antigo." }
+      ] },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe a fonte",
+      "perguntas": [
+        { "frase": "Usam letras gregas nas contas públicas e privadas.", "opcoes": ["César", "Diodoro", "Mela"], "certa": "César",
+          "porque": "É César, no mesmo trecho em que diz que os druidas não escreviam a doutrina [[fonte:cesar-guerra-galica, VI.14]]." },
+        { "frase": "Ensinam aos mais nobres, em segredo, em caverna ou em bosques escondidos.", "opcoes": ["Plínio", "Mela", "César"], "certa": "Mela",
+          "porque": "É Pompônio Mela, que repete os vinte anos de César e acrescenta o lugar [[fonte:pomponio-mela-corografia, III.15]]." },
+        { "frase": "O pai do Ogam é Ogma, a mãe do Ogam é a mão ou a faca de Ogma.", "opcoes": ["Táin Bó Cúailnge", "Tratado do ogam", "César"], "certa": "Tratado do ogam",
+          "porque": "É o tratado do ogam, copiado no Livro de Ballymote, do século XIV. É metáfora medieval, não testemunho antigo [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, mesmo trecho (Calder, p. 273)]]." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "Táin Bó Cúailnge", "titulo": "O galho no vau",
+      "citacao": "Ele aguçou e chamuscou o galho e pôs nele uma escrita em ogam, e o arremessou longe da parte de trás do carro.",
+      "paragrafos": [ "Na Táin Bó Cúailnge, narrativa irlandesa medieval, Cú Chulainn deixa um recado em ogam num galho e o lança da traseira do carro [[fonte:tain-bo-cuailnge-dunn-1914, Cú Chulainn no vau (Dunn, pp. 36-37)]].",
+                      "Na mesma história, a rainha Medb consulta seu druida antes da marcha, e ele responde: \"Quem não vier, tu mesma virás\" [[fonte:tain-bo-cuailnge-dunn-1914, A Predição (Dunn, pp. 12-13)]]." ],
+      "nota": "É como o escriba medieval imaginava os heróis. Não vale como prova de como os celtas antigos usavam a escrita." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "A lenda e a leitura de hoje", "botao": "Ver a leitura de hoje", "voltar": "Voltar para a lenda",
+      "antes": { "rotulo": "Tratado do ogam, manuscrito do séc. XIV", "texto": "O ogam foi inventado no tempo do rei Bres por Ogma, homem muito hábil na fala e na poesia [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, Livro de Ballymote fol. 308b (Calder, p. 273)]]." },
+      "agora": { "rotulo": "Estudiosos hoje", "texto": "É lenda de origem, contada por letrados medievais [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, Livro de Ballymote fol. 308b (Calder, p. 273)]]. Tacla e Johnston lembram que os estudiosos não acreditam mais que a Irlanda antiga fosse uma \"janela para a Idade do Ferro\" [[fonte:tacla-johnston-estudos-celticos, p. 615 (Irlanda)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["ogam", "ogma", "druida", "bardo", "transmigracao-das-almas", "tuatha-de-danann"] }
+  ]
+}

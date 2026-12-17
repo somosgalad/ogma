@@ -1,0 +1,25 @@
+---
+// "Você sabia?": um fato curioso com fonte, com foto opcional de uma peça.
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "curiosidade" }>;
+  ctx: Contexto;
+}
+const { b, ctx } = Astro.props;
+const p = b.peca ? ctx.peca(b.peca) : undefined;
+---
+<aside class:list={["curiosidade", { "curiosidade--foto": p }]} aria-label="Você sabia?">
+  {p && (
+    <div class="lamina">
+      <img src={p.imagem_url} alt={p.titulo} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+      <span class="lamina__varre" aria-hidden="true"></span>
+    </div>
+  )}
+  <div>
+    <span class="t-rotulo curiosidade__rotulo" aria-hidden="true">Você sabia?</span>
+    <p class="curiosidade__texto" set:html={ctx.txt(b.texto)} />
+    {p && <span class="t-dado">{p.titulo}</span>}
+  </div>
+</aside>

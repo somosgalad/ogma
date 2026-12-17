@@ -1,0 +1,48 @@
+---
+// Botão "Pausar movimento" (WCAG 2.2.2: o que se mexe sozinho por mais de 5 s precisa de pausa).
+// Entra nas páginas com animação que se repete sem fim: a abertura (faixas de fontes, pulso da haste,
+// "Role para entrar") e a aula (luz da tocha, "Descer"). Pausa só o que corre sozinho; o que acompanha a
+// rolagem ou o mouse continua, porque quem para de rolar já para o movimento.
+// Nasce escondido: sem JavaScript as animações sem fim nem ligam (o CSS delas depende de .com-movimento),
+// e com "reduzir movimento" o aparelho já pediu para nada correr, então o botão não aparece.
+// A escolha fica guardada no navegador (localStorage), só esta preferência, e vale nas outras páginas.
+---
+<button class="pausa" id="pausa" type="button" aria-pressed="false" hidden>
+  <span class="pausa__icone" aria-hidden="true"><i></i><i></i></span>
+  <span class="pausa__texto">Pausar movimento</span>
+</button>
+
+<script>
+  const CHAVE = "ogma:movimento";
+  const botao = document.getElementById("pausa");
+  const texto = botao?.querySelector(".pausa__texto");
+  const raiz = document.documentElement;
+  if (botao && texto && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Lê e grava num try: com o armazenamento bloqueado (modo privado de alguns navegadores) o botão
+    // continua funcionando, só não lembra a escolha.
+    const lido = () => {
+      try {
+        return localStorage.getItem(CHAVE) === "parado";
+      } catch {
+        return false;
+      }
+    };
+    const aplicar = (parado: boolean) => {
+      raiz.classList.toggle("parado", parado);
+      botao.setAttribute("aria-pressed", String(parado));
+      texto.textContent = parado ? "Retomar movimento" : "Pausar movimento";
+    };
+    aplicar(lido());
+    raiz.classList.add("com-movimento"); // só agora as animações sem fim ligam (já pausadas, se for o caso)
+    botao.hidden = false;
+    botao.addEventListener("click", () => {
+      const parado = !raiz.classList.contains("parado");
+      aplicar(parado);
+      try {
+        localStorage.setItem(CHAVE, parado ? "parado" : "solto");
+      } catch {
+        // sem armazenamento: vale só nesta página
+      }
+    });
+  }
+</script>

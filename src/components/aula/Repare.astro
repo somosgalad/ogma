@@ -1,0 +1,15 @@
+---
+// "Repare": a observação crítica (quem fala, o que a fonte não diz). A marca ao lado é a letra R em ogam.
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "repare" }>;
+  ctx: Contexto;
+}
+const { b, ctx } = Astro.props;
+---
+<aside class="repare" aria-label="Repare">
+  <span class="repare__marca t-ogam" aria-hidden="true">ᚏ</span>
+  <div><span class="t-rotulo" aria-hidden="true">Repare</span><p set:html={ctx.txt(b.texto)} /></div>
+</aside>

@@ -1,0 +1,94 @@
+{
+  "id": "03-deuses-e-sacrificios",
+  "titulo": "Deuses e sacrifícios",
+  "resumo": "O que gregos e romanos dizem dos deuses, dos sacrifícios humanos e das cabeças cortadas, e o que a arqueologia consegue provar.",
+  "minutos": 9,
+  "aula_cerebro": "03-deuses-e-sacrificios",
+  "peca_capa": "commons-gundestrup-caldeirao",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-gundestrup-caldeirao",
+      "frase": "Os deuses dos gauleses chegaram até nós com nomes romanos. Os sacrifícios, pela boca de quem os combatia.",
+      "fatos": [ { "n": "5", "rotulo": "deuses gauleses com nome romano em César" }, { "n": "3", "rotulo": "nomes gauleses, e só num poeta" }, { "n": "7", "rotulo": "autores antigos acusam sacrifícios" } ],
+      "legenda": "Caldeirão de Gundestrup, de prata com douração, achado num pântano. Nenhuma fonte desta aula diz quem são as figuras dele." },
+
+    { "tipo": "abas", "rotulo": "Deuses", "titulo": "Três jeitos de dar nome aos deuses", "inicial": 0,
+      "lead": "Ninguém escreveu, do lado gaulês, o nome dos próprios deuses. Toque em cada aba e veja como os de fora fizeram.",
+      "abas": [
+        { "nome": "Nome romano", "texto": "César diz que os gauleses cultuavam sobretudo Mercúrio, inventor das artes, guia dos caminhos e do comércio, com muitíssimas imagens. Depois vinham Apolo, Marte, Júpiter e Minerva [[fonte:cesar-guerra-galica, VI.17]].",
+          "extra": "Para ele, Apolo afasta doenças, Minerva ensina os ofícios, Júpiter governa o céu e Marte rege as guerras [[fonte:cesar-guerra-galica, VI.17]]." },
+        { "nome": "Dite", "texto": "Segundo César, os gauleses se diziam descendentes de um deus que ele chama Dite, por tradição atribuída aos druidas [[fonte:cesar-guerra-galica, VI.18]].",
+          "extra": "Por isso, diz ele, contavam o tempo por noites, não por dias. \"Dite\" é o nome romano; o gaulês não aparece [[fonte:cesar-guerra-galica, VI.18]]." },
+        { "nome": "Nome gaulês", "texto": "O poeta romano Lucano cita três nomes: Teutates, Esus e Taranis, cujos altares seriam aplacados com sangue [[fonte:lucano-farsalia, I.444-462]].",
+          "extra": "É poesia, não descrição de quem viu. Entre as fontes do Ogma, esses nomes só aparecem aqui, sem nada sobre o culto além dos sacrifícios [[fonte:lucano-farsalia, I.444-462]]." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "César descreve os deuses gauleses pelas funções que lhe parecem iguais às dos deuses romanos. Como os nomes gauleses não aparecem na passagem, não dá para saber, só por ela, de quais divindades ele fala [[fonte:cesar-guerra-galica, VI.17]]." },
+
+    { "tipo": "baralho", "rotulo": "Quem acusa", "titulo": "Sete autores, nenhuma testemunha nomeada",
+      "lead": "Vários autores gregos e romanos falam em sacrifício humano entre os gauleses. Passe as cartas e repare em quem fala, quando, e se diz ter visto.",
+      "cartas": [
+        { "nome": "César", "ano": "c. 50 a.C.", "de": -58, "ate": -50, "cita": { "fonte": "cesar-guerra-galica", "lugar": "VI.16" },
+          "diz": "Em doenças graves e em combates, os gauleses sacrificavam homens ou prometiam fazê-lo, com os druidas como ministros. Fala ainda de grandes figuras de vime cheias de pessoas vivas, queimadas.",
+          "quem": "General romano em guerra contra os gauleses.", "repare": "Ele não diz ter visto. A acusação também servia para justificar a conquista." },
+        { "nome": "Diodoro", "ano": "séc. I a.C.", "de": -100, "ate": -1, "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "V.31.2-5" },
+          "diz": "Descreve a adivinhação pelo golpe num homem, lendo o futuro na queda, nas convulsões e no sangue. Diz que ninguém sacrificava sem um \"filósofo\".",
+          "quem": "Grego da Sicília, autor de uma história universal.", "repare": "\"Filósofo\" é palavra grega: ele traduz o druida para o leitor dele." },
+        { "nome": "Estrabão", "ano": "séc. I a.C. – I d.C.", "de": -60, "ate": 20, "cita": { "fonte": "estrabao-geografia", "lugar": "IV.4.5" },
+          "diz": "Fala do golpe nas costas para adivinhar e diz que não se sacrificava sem os druidas. Flechas, cruz e um colosso de feno e madeira vêm com um \"diz-se\".",
+          "quem": "Geógrafo grego que escreve sob o domínio romano.", "repare": "Ele chama os costumes romanos de \"nossos\" e conta que Roma já tinha acabado com essas práticas." },
+        { "nome": "Mela", "ano": "c. 43 d.C.", "de": 43, "cita": { "fonte": "pomponio-mela-corografia", "lugar": "III.14" },
+          "diz": "Esses povos chegaram a julgar o homem a vítima mais grata aos deuses. Restavam só vestígios de uma ferocidade já abolida.",
+          "quem": "Autor da Hispânia que resumiu o mundo conhecido em latim.", "repare": "A palavra que ele usa para o que se fazia aos consagrados, \"delibant\", tem sentido discutido." },
+        { "nome": "Lucano", "ano": "c. 65 d.C.", "de": 65, "cita": { "fonte": "lucano-farsalia", "lugar": "I.444-462" },
+          "diz": "Teutates, Esus e Taranis seriam aplacados com sangue, e os druidas teriam voltado aos \"ritos bárbaros\".",
+          "quem": "Poeta romano.", "repare": "É um poema, feito para engrandecer o tema." },
+        { "nome": "Plínio", "ano": "c. 77 d.C.", "de": 77, "cita": { "fonte": "plinio-historia-natural", "lugar": "XXX.13" },
+          "diz": "Fala de ritos \"monstruosos\", em que matar um homem era o mais religioso, e agradece aos romanos por tê-los eliminado.",
+          "quem": "Romano autor de uma enciclopédia sobre a natureza.", "repare": "É uma acusação romana, que pode exagerar." },
+        { "nome": "Tácito", "ano": "c. 115 d.C.", "de": 115, "cita": { "fonte": "tacito-anais", "lugar": "XIV.30" },
+          "diz": "Na ilha de Mona, diz ele, se untavam os altares com sangue de cativos e se consultavam os deuses pelas entranhas humanas.",
+          "quem": "Historiador romano.", "repare": "É o relato do lado que venceu e cortou os bosques. O trecho não nomeia as fontes." }
+      ] },
+
+    { "tipo": "numero", "valor": 5, "unidade": "anos",
+      "texto": "de espera, segundo Diodoro, para os criminosos que depois seriam empalados e queimados para os deuses. Ele diz que prisioneiros e animais de guerra também eram sacrificados. \"Ímpios\" e \"selvageria\" são palavras dele, um grego julgando estrangeiros [[fonte:diodoro-biblioteca-historica, V.32.6]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Houve mesmo sacrifício humano?",
+      "id": "-1Iz486VtEo", "canal": "History Hit", "inscritos": "2,03 mi", "duracao": "7 min", "idioma": "em inglês",
+      "nota": "Canal britânico de documentários de história. O vídeo trata da Britânia da Idade do Ferro, não da Gália. Assista como mais um olhar, não como prova." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que os antigos dizem, o que a arqueologia consegue provar", "botao": "Ver o que diz a pesquisa", "voltar": "Voltar aos antigos",
+      "antes": { "rotulo": "Autores antigos", "texto": "César diz que os druidas eram ministros dos sacrifícios humanos [[fonte:cesar-guerra-galica, VI.16]]. Estrabão e Diodoro concordam que não se sacrificava sem eles [[fonte:estrabao-geografia, IV.4.5]] [[fonte:diodoro-biblioteca-historica, V.31.2-5]]." },
+      "agora": { "rotulo": "Olivieri, 2007", "texto": "Para o pesquisador Olivieri, esses relatos repetem um clichê sobre o suposto barbarismo dos celtas [[fonte:olivieri-sacrificios-humanos, p. 27]]. Ele lembra que identificar sacrifício pelos restos humanos é um dos desafios mais persistentes da arqueologia [[fonte:olivieri-sacrificios-humanos, p. 28]]. Mesmo assim, avalia que há fortes indícios arqueológicos de sacrifício humano na Gália antes de Roma [[fonte:olivieri-sacrificios-humanos, p. 29]]. É a leitura dele, não um ponto fechado." } },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "Se a vida de um homem não for dada pela vida de um homem, os deuses não se aplacam.", "opcoes": ["César", "Lucano", "Mela"], "certa": "César",
+          "porque": "É César explicando, a seu modo, por que os gauleses fariam sacrifícios humanos. Ele não diz ter visto [[fonte:cesar-guerra-galica, VI.16]]." },
+        { "frase": "Se é verdade o que cantais.", "opcoes": ["Tácito", "Lucano", "Diodoro"], "certa": "Lucano",
+          "porque": "O poeta Lucano fala da doutrina dos druidas sobre a vida depois da morte e duvida dela no meio do verso [[fonte:lucano-farsalia, I.444-462]]." },
+        { "frase": "Matar um homem era o mais religioso.", "opcoes": ["Estrabão", "Plínio", "César"], "certa": "Plínio",
+          "porque": "Plínio, agradecendo aos romanos por terem eliminado esses ritos. É acusação romana [[fonte:plinio-historia-natural, XXX.13]]." },
+        { "frase": "Certa grandeza de alma bárbara.", "opcoes": ["Diodoro", "Tácito", "Mela"], "certa": "Diodoro",
+          "porque": "Diodoro, sobre quem recusava ouro em troca da cabeça de um inimigo. \"Bárbara\" é julgamento de grego [[fonte:diodoro-biblioteca-historica, V.29.4-5]]." }
+      ] },
+
+    { "tipo": "curiosidade",
+      "texto": "Diodoro conta que, nos funerais, alguns gauleses lançavam à pira cartas para os parentes mortos, como se eles fossem ler. Ele explica isso pela doutrina \"de Pitágoras\", a da alma que volta em outro corpo [[fonte:diodoro-biblioteca-historica, V.28.5-6]]. Olivieri avisa: não há prova concreta de inspiração pitagórica na doutrina dos druidas [[fonte:olivieri-sacrificios-humanos, p. 32]]." },
+
+    { "tipo": "cena", "rotulo": "As cabeças", "titulo": "Na entrada das casas",
+      "citacao": "Posidônio diz que ele mesmo viu esse espetáculo em muitos lugares e que no começo estranhou, mas depois passou a suportá-lo com calma, pelo hábito.",
+      "paragrafos": [ "Estrabão conta que, na volta do combate, as cabeças dos inimigos iam no pescoço dos cavalos e depois eram pregadas nas entradas [[fonte:estrabao-geografia, IV.4.5]]. Ele e Diodoro dizem que as cabeças dos ilustres eram tratadas com cedro, mostradas a estrangeiros e não eram vendidas nem por seu peso em ouro [[fonte:estrabao-geografia, IV.4.5]] [[fonte:diodoro-biblioteca-historica, V.29.4-5]].",
+                      "A pesquisadora Zierer vê indícios de que os celtas valorizavam a cabeça cortada como forma de adquirir poder. É interpretação dela [[fonte:zierer-cabeca-cortada, p. 118]]. Ela mesma lembra que os gregos queriam mostrar os celtas como bárbaros [[fonte:zierer-cabeca-cortada, p. 118 (leitura crítica)]]." ],
+      "nota": "Relato de gregos, contado por Estrabão a partir de Posidônio." },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "Pedra, bronze e prata",
+      "lead": "Peças reais ligadas aos povos chamados celtas. As fichas dizem onde estão e, quando se sabe, de quando são.",
+      "pecas": [ "commons-gundestrup-caldeirao", "commons-gundestrup-serpente", "commons-gundestrup-detalhe-n2", "commons-carro-culto-strettweg", "commons-cabeca-msecke-zehrovice", "commons-estela-kermaria", "commons-pilar-pfalzfeld" ],
+      "depois": "Nenhuma fonte desta aula diz o que essas peças retratam nem como eram usadas nos ritos." },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["teutates", "esus", "taranis", "dite", "sacrificio-humano", "figuras-de-vime", "cabecas-cortadas", "druida"] }
+  ]
+}

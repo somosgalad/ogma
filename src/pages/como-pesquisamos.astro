@@ -1,6 +1,8 @@
 ---
 // Explica o método ao público. Resumo de docs/metodo-de-pesquisa.md.
 import Base from "../layouts/Base.astro";
+import Certeza from "../components/Certeza.astro";
+import "../styles/leitura.css"; // páginas de leitura na identidade "O fio"
 ---
 <Base titulo="Como pesquisamos" descricao="O método do Ogma: fonte em cada afirmação e nível de certeza.">
   <div class="pagina">
@@ -20,11 +22,11 @@ import Base from "../layouts/Base.astro";
 
   <h2>Três níveis de certeza</h2>
   <dl>
-    <dt><strong>Atestado</strong></dt>
+    <dt><Certeza nivel="atestado" texto="" /><strong>Atestado</strong></dt>
     <dd>Está nas fontes antigas ou na arqueologia.</dd>
-    <dt><strong>Hipótese</strong></dt>
+    <dt><Certeza nivel="hipotese" texto="" /><strong>Hipótese</strong></dt>
     <dd>Interpretação de estudioso, ainda discutida.</dd>
-    <dt><strong>Tradição</strong></dt>
+    <dt><Certeza nivel="tradicao" texto="" /><strong>Tradição</strong></dt>
     <dd>Lenda, tradição escrita séculos depois ou invenção moderna.</dd>
   </dl>
   <p>
@@ -40,8 +42,7 @@ import Base from "../layouts/Base.astro";
 
   <h2>Achou um erro?</h2>
   <p>
-    Conte pra gente abrindo uma issue no
-    <a href="https://github.com/somosgalad/ogma/issues/new/choose">GitHub do Ogma</a>.
+    Conte pra gente abrindo uma issue no <a href="https://github.com/somosgalad/ogma/issues/new/choose">GitHub do Ogma</a>.
   </p>
   </div>
   </div>

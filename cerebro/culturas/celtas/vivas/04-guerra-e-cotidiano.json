@@ -1,0 +1,91 @@
+{
+  "id": "04-guerra-e-cotidiano",
+  "titulo": "Guerra e cotidiano",
+  "resumo": "Guerra, banquetes, poder e o olhar de gregos e romanos sobre os gauleses, ao lado das armas que a terra e os rios guardaram.",
+  "minutos": 9,
+  "aula_cerebro": "04-guerra-e-cotidiano",
+  "peca_capa": "commons-capacete-agris-lamiot",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-capacete-agris-lamiot",
+      "frase": "O dia a dia dos gauleses foi escrito por estrangeiros. As armas e os objetos contam o resto.",
+      "fatos": [ { "n": "3", "rotulo": "povos na Gália, segundo César, cada um com sua língua" }, { "n": "2", "rotulo": "ordens de prestígio, segundo César" }, { "n": "0", "rotulo": "relatos escritos pelos próprios gauleses nesta aula" } ],
+      "legenda": "Capacete de Agris, no Museu de Angoulême, França. Nenhum autor antigo desta aula fala dele." },
+
+    { "tipo": "baralho", "rotulo": "Retrato de fora", "titulo": "Quem descreve os gauleses",
+      "lead": "Boa parte do que sabemos do dia a dia deles vem de estrangeiros [[fonte:karl-celtas-antiguidade, Abstract]]. Passe as cartas e repare no tom de cada um.",
+      "cartas": [
+        { "nome": "César", "ano": "c. 50 a.C.", "de": -58, "ate": -50, "cita": { "fonte": "cesar-guerra-galica", "lugar": "I.1" },
+          "diz": "Belgas, aquitanos e celtas diferem entre si na língua, nos costumes e nas leis.",
+          "quem": "General romano que conquistou a Gália.", "repare": "Logo na primeira frase, \"gauleses\" já não são um bloco único." },
+        { "nome": "Diodoro", "ano": "séc. I a.C.", "de": -100, "ate": -1, "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "V.31.2-5" },
+          "diz": "Bardos e druidas faziam parar exércitos em formação. Até entre os bárbaros mais selvagens, \"Ares respeita as Musas\".",
+          "quem": "Grego da Sicília, autor de uma história universal.", "repare": "Ele chama de \"selvagens\" e elogia na mesma frase." },
+        { "nome": "Estrabão", "ano": "séc. I a.C. – I d.C.", "de": -60, "ate": 20, "cita": { "fonte": "estrabao-geografia", "lugar": "IV.4.2" },
+          "diz": "Toda a raça é belicosa, impetuosa e rápida para a luta, mas simples e sem malícia.",
+          "quem": "Geógrafo grego que escreve depois da conquista romana.", "repare": "É retrato geral e estereotipado. Ele avisa que fala de costumes de tempos anteriores." },
+        { "nome": "Tácito", "ano": "98 d.C.", "de": 98, "cita": { "fonte": "tacito-agricola", "lugar": "XI" },
+          "diz": "Os vizinhos britânicos dos gauleses têm a mesma audácia em procurar os perigos e, quando eles chegam, o mesmo medo em recuar.",
+          "quem": "Historiador romano, escrevendo sobre a Britânia.", "repare": "É hipótese dele, por comparação, sem provas citadas." },
+        { "nome": "Karl", "ano": "2020", "de": 2020, "cita": { "fonte": "karl-celtas-antiguidade", "lugar": "Abstract" },
+          "diz": "O estudo dessas sociedades dificilmente pode se apoiar só nos autores antigos. Depende sobretudo da arqueologia.",
+          "quem": "Pesquisador de hoje.", "repare": "É a voz que pede para olhar as peças, não só os textos." },
+        { "nome": "Gatt e Portela", "ano": "2023", "de": 2023, "cita": { "fonte": "gatt-portela-bello-gallico", "lugar": "PDF p. 8" },
+          "diz": "As escavações mostram, no jeito de morar e de viver em sociedade, traços comuns entre as tribos da Gália.",
+          "quem": "Pesquisadores de hoje que estudam a Guerra da Gália de César.", "repare": "Diferentes na língua, parecidos na casa: uma coisa não anula a outra." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "Os próprios gauleses foram, em sua maioria, iletrados até por volta do século I a.C./d.C. O que sobreviveu sobre eles foi escrito por estrangeiros como Políbio, César e Diodoro [[fonte:karl-celtas-antiguidade, Abstract]]." },
+
+    { "tipo": "abas", "rotulo": "Coragem", "titulo": "Por que não temiam morrer?", "inicial": 0,
+      "lead": "Três autores ligam a coragem na guerra à crença de que a alma não morre. Toque em cada um.",
+      "abas": [
+        { "nome": "César", "texto": "Os druidas queriam convencer de que as almas passam, depois da morte, de um corpo a outro [[fonte:cesar-guerra-galica, VI.14]].",
+          "extra": "Para ele, isso incitava à coragem, porque se desprezava o medo da morte [[fonte:cesar-guerra-galica, VI.14]]." },
+        { "nome": "Mela", "texto": "Uma das doutrinas dos druidas teria \"vazado\" para o povo: que as almas são eternas e há outra vida [[fonte:pomponio-mela-corografia, III.15]].",
+          "extra": "Segundo Mela, vazou para que fossem melhores na guerra [[fonte:pomponio-mela-corografia, III.15]]." },
+        { "nome": "Lucano", "texto": "Os povos do norte seriam felizes nesse \"erro\": sem medo de morrer, se lançam contra o ferro [[fonte:lucano-farsalia, I.444-462]].",
+          "extra": "O poeta mesmo duvida: \"se é verdade o que cantais\" [[fonte:lucano-farsalia, I.444-462]]." }
+      ] },
+
+    { "tipo": "numero", "valor": 2, "unidade": "séculos",
+      "texto": "finais da Idade do Ferro, o II e o I a.C. Segundo Olivieri, nesse tempo os reis celtas iam sendo substituídos por magistrados chamados vergobretos [[fonte:olivieri-diviciaco, p. 44]]." },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "Capacetes, escudos, espadas e jarros",
+      "lead": "Peças reais. Escolha uma e veja onde está e de quando é.",
+      "pecas": [ "commons-capacete-agris-fphilibert", "commons-capacete-waterloo", "commons-capacete-ciumesti", "commons-escudo-battersea", "commons-escudo-wandsworth", "commons-escudo-witham", "commons-espada-hallstatt-994", "met-470298-espada-bainha", "commons-trompa-loughnashade", "commons-jarros-basse-yutz" ],
+      "depois": "Nenhum dos autores antigos desta aula descreve estas peças. Quando a ficha não traz a data, ela não aparece." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Os guerreiros celtas, em 5 minutos",
+      "id": "lmYQMJi30aw", "canal": "TED-Ed", "inscritos": "23,1 mi", "duracao": "5 min", "idioma": "em inglês",
+      "nota": "Canal educativo do TED. A aula é de Philip Freeman, professor de estudos clássicos. Compare o que ele conta com as fontes desta aula." },
+
+    { "tipo": "curiosidade", "peca": "commons-carnyx-tintignac",
+      "texto": "Na batalha de Télamon, Políbio conta que era incontável o número de tocadores de trompa e de trombeta, e que o clamor parecia vir até dos lugares vizinhos [[fonte:polibio-historias, II.29.5-8]]. Ele não descreve a forma dos instrumentos. Na foto, um carnyx achado no santuário gaulês de Tintignac." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "Belicosa, impetuosa e rápida para a luta.", "opcoes": ["Estrabão", "César", "Tácito"], "certa": "Estrabão",
+          "porque": "Estrabão, descrevendo toda a \"raça\" gaulesa. Ele completa: simples e sem malícia [[fonte:estrabao-geografia, IV.4.2]]." },
+        { "frase": "Ares respeita as Musas.", "opcoes": ["Lucano", "Diodoro", "Mela"], "certa": "Diodoro",
+          "porque": "Diodoro, sobre bardos e druidas que paravam batalhas [[fonte:diodoro-biblioteca-historica, V.31.2-5]]." },
+        { "frase": "A mesma audácia em procurar os perigos.", "opcoes": ["Tácito", "Estrabão", "César"], "certa": "Tácito",
+          "porque": "Tácito, comparando os britânicos com os gauleses. É impressão dele [[fonte:tacito-agricola, XI]]." },
+        { "frase": "Diferem entre si na língua, nos costumes e nas leis.", "opcoes": ["Diodoro", "César", "Lucano"], "certa": "César",
+          "porque": "César, na abertura da Guerra da Gália, sobre belgas, aquitanos e celtas [[fonte:cesar-guerra-galica, I.1]]." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "O banquete", "titulo": "Um duelo no jantar",
+      "citacao": "Costumam também, durante o jantar, a partir de motivos casuais, entrar em disputa de palavras e, por desafio, lutar em duelo uns contra os outros, sem dar importância ao fim da vida.",
+      "paragrafos": [ "Diodoro explica esses duelos pela doutrina \"de Pitágoras\": as almas seriam imortais e voltariam a viver em outro corpo. Por isso, diz ele, alguns lançavam à pira cartas para os parentes mortos [[fonte:diodoro-biblioteca-historica, V.28.5-6]].",
+                      "\"De Pitágoras\" é o nome grego que ele dá à crença. Olivieri lembra que não há prova concreta de inspiração pitagórica na doutrina dos druidas [[fonte:olivieri-sacrificios-humanos, p. 32]]." ],
+      "nota": "Relato de Diodoro, grego do século I a.C." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "A sociedade de César, lida hoje", "botao": "Ver o que se discute hoje", "voltar": "Voltar para César",
+      "antes": { "rotulo": "César, c. 50 a.C.", "texto": "Na Gália há duas ordens de prestígio: os druidas e os cavaleiros [[fonte:cesar-guerra-galica, VI.13]]." },
+      "agora": { "rotulo": "Gatt e Portela", "texto": "A divisão em druidas, cavaleiros e camponeses, como César a apresenta, pode ser o modelo romano projetado sobre os gauleses, e não a realidade deles [[fonte:gatt-portela-bello-gallico, PDF p. 9]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["galia", "celtas", "vergobreto", "bardo", "druida", "transmigracao-das-almas", "cabecas-cortadas"] }
+  ]
+}

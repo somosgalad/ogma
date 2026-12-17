@@ -1,0 +1,26 @@
+---
+// Ontem × hoje: o que a fonte antiga disse e o que se discute hoje. Sem JavaScript, os dois lados aparecem
+// inteiros. Com JavaScript, o lado de hoje começa apagado e o botão vira a comparação.
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "vira" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+const ir = b.botao ?? "Ver o outro lado";
+const voltar = b.voltar ?? "Voltar";
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  <div class="vira" data-vira>
+    <div class="vira__lado vira__lado--antes"><span class="t-rotulo">{b.antes.rotulo}</span><p set:html={ctx.txt(b.antes.texto)} /></div>
+    <div class="vira__lado vira__lado--hoje"><span class="t-rotulo">{b.agora.rotulo}</span><p set:html={ctx.txt(b.agora.texto)} /></div>
+    <button class="vira__botao botao botao--fio" type="button" aria-pressed="false" data-ir={ir} data-voltar={voltar} hidden>
+      <span>{ir}</span> <span class="seta" aria-hidden="true">⇄</span>
+    </button>
+  </div>
+</section>

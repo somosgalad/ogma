@@ -1,0 +1,93 @@
+{
+  "id": "09-cotidiano",
+  "titulo": "A vida de todo dia",
+  "resumo": "O ano da lavoura ao ritmo do Nilo, o trabalho pago em pão, cerveja e grão, e as cartas e peças que mostram o dia a dia dos egípcios.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "met-544258-padaria-cervejaria",
+  "blocos": [
+    { "tipo": "abertura", "peca": "met-544258-padaria-cervejaria",
+      "frase": "Pão, cerveja e grão: era assim que se pagava o trabalho. Até no túmulo, o egípcio levava a padaria junto.",
+      "fatos": [ { "n": "2", "rotulo": "cereais na base da comida" }, { "n": "~6", "rotulo": "meses do plantio à colheita" }, { "n": "4", "rotulo": "sacos de emmer na ração de um trabalhador" } ],
+      "legenda": "Modelo de padaria e cervejaria do túmulo de Meketre, c. 1981–1975 a.C., achado pelo Met em 1920 [[fonte:acervo-met-egito-cotidiano, Met 544258]]. Modelos assim iam para o túmulo para garantir comida ao morto no além [[fonte:malleson-cereais-2026, PDF p. 3 (resumo)]]." },
+
+    { "tipo": "numero", "valor": 2, "unidade": "cereais",
+      "texto": "sustentavam o Egito: o trigo emmer e a cevada. Para Malleson, a vida da grande maioria do povo, gente do campo que não era da realeza nem escriba, girava em torno de plantar e processar esses dois grãos [[fonte:malleson-cereais-2026, PDF p. 3 (resumo)]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "O ano", "titulo": "O ano do lavrador",
+      "lead": "A lavoura seguia a cheia do Nilo. Passe as etapas na ordem do ano, como Malleson reconstrói.",
+      "cartas": [
+        { "nome": "Julho", "cita": { "fonte": "malleson-cereais-2026", "lugar": "PDF p. 8 (o ano agrícola)" }, "repare": "Passe até o fim.",
+          "diz": "O Nilo começa a subir." },
+        { "nome": "Agosto e setembro", "cita": { "fonte": "malleson-cereais-2026", "lugar": "PDF p. 8 (o ano agrícola)" }, "repare": "Passe até o fim.",
+          "diz": "A cheia chega ao máximo em agosto. Em setembro, acaba." },
+        { "nome": "Outubro e novembro", "cita": { "fonte": "malleson-cereais-2026", "lugar": "PDF p. 8 (o ano agrícola)" }, "repare": "Passe até o fim.",
+          "diz": "As bacias secam sozinhas e deixam sobre a várzea uma camada de lodo úmido e rico." },
+        { "nome": "O plantio", "cita": { "fonte": "malleson-cereais-2026", "lugar": "PDF p. 8 (o ano agrícola)" }, "repare": "Passe até o fim.",
+          "diz": "Parte da terra pode ter sido arada ou capinada. A semente era lançada a lanço, e às vezes ovelhas e cabras a pisoteavam para enterrar." },
+        { "nome": "A colheita", "cita": { "fonte": "malleson-cereais-2026", "lugar": "PDF p. 8 (o ano agrícola)" }, "repare": "Passe até o fim.",
+          "diz": "A terra ficava quase sem cuidado até a colheita, uns seis meses depois, entre fevereiro e maio." },
+        { "nome": "O limite", "final": true, "cita": { "fonte": "malleson-cereais-2026", "lugar": "PDF p. 8 (o ano agrícola)" }, "repare": "Reconstrução não é relato.",
+          "diz": "É uma reconstrução de estudiosa. Ela mesma escreve \"pode ter sido\" e \"às vezes\": o detalhe do plantio não está escrito em nenhum diário de lavrador citado aqui." }
+      ] },
+
+    { "tipo": "abas", "rotulo": "O pagamento", "titulo": "Salário em comida", "inicial": 0,
+      "lead": "No Egito, o trabalho era pago em comida e bens. Pão, cerveja e grão eram a base das rações em todas as épocas [[fonte:vymazalova-racoes-2016, PDF p. 3 (pão, cerveja e grão)]]. Toque em cada um.",
+      "abas": [
+        { "nome": "Pão e cerveja", "texto": "Muitas vezes entregues por dia [[fonte:vymazalova-racoes-2016, PDF p. 3 (pão, cerveja e grão)]].",
+          "extra": "A carne era ração extra, não de todo dia [[fonte:vymazalova-racoes-2016, PDF p. 3 (pão, cerveja e grão)]]." },
+        { "nome": "Grão", "texto": "Em algumas épocas, pago por mês [[fonte:vymazalova-racoes-2016, PDF p. 3 (pão, cerveja e grão)]].",
+          "extra": "Nas cartas de Heqanakht, o salário em grão saía no primeiro dia do mês lunar, pelo trabalho do mês anterior. O maior citado é de 8 heqat por mês; o menor, de 2 [[fonte:vymazalova-racoes-2016, PDF p. 8 (os salários de Heqanakht)]]." },
+        { "nome": "Deir el-Medina", "texto": "Na aldeia dos que trabalhavam nos túmulos do Vale dos Reis, a ração básica de um trabalhador era 4 sacos de emmer e 1 ½ de cevada. O chefe recebia 5 ½ e 2 [[fonte:vymazalova-racoes-2016, PDF p. 9 (as rações de Deir el-Medina)]].",
+          "extra": "Verdura, água, lenha e peixe vinham com regularidade. Para Vymazalová, o pagamento mensal parece ter bastado para sustentar as famílias [[fonte:vymazalova-racoes-2016, PDF p. 9 (as rações de Deir el-Medina)]]." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "Cuidado com o \"Egito ao contrário\" de Heródoto. Ele escreve que lá as mulheres iam ao mercado e os homens ficavam em casa tecendo, que comiam na rua e faziam as necessidades em casa [[fonte:herodoto-historias, II.35.2-4]]. Ele monta o Egito como o avesso da Grécia. Cada item precisa de fonte egípcia antes de virar fato." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Uma cerveja de 5 mil anos",
+      "id": "izpoexYN1-8", "canal": "The British Museum", "inscritos": "804 mil", "duracao": "14 min", "idioma": "em inglês",
+      "nota": "Canal oficial do Museu Britânico. Pela descrição, a historiadora da comida Tasha Marks e uma cervejeira tentam fazer cerveja egípcia antiga. É recriação de hoje, não receita achada pronta." },
+
+    { "tipo": "baralho", "rotulo": "Quem escreveu", "titulo": "Diários, cartas e contas",
+      "lead": "O hierático era a escrita à mão do Egito, usada para muitas funções por mais de três mil anos [[fonte:verhoeven-hieratico-2023, PDF p. 3 (resumo)]]. Passe as cartas e veja quem deixou o quê.",
+      "cartas": [
+        { "nome": "Merer", "ano": "4ª dinastia", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 7 (o diário de Merer)" },
+          "diz": "O papiro mais antigo com escrita hierática é o diário de bordo de um inspetor. Num dia 21, ele sai de barco de Gizé para Tura e chega no dia 25 para \"puxar\" calcário para a pirâmide do rei.",
+          "quem": "Merer, inspetor no reinado de Khufu (Quéops). Os papiros foram achados no Wadi el-Jarf.", "repare": "O papiro mais antigo com hierático é um registro de trabalho." },
+        { "nome": "Heqanakht", "ano": "12ª dinastia", "peca": "met-545445-carta-heqanakht", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 8 (as cartas de Heqanakht)" },
+          "diz": "Oito papiros com cartas e contas, achados ainda lacrados. Pelo traço e pelas vezes que o pincel foi molhado, sabe-se que três pessoas os escreveram.",
+          "quem": "Sacerdote funerário do início da 12ª dinastia. A carta I está no Met [[fonte:acervo-met-egito-cotidiano, Met 545445]].", "repare": "A gente da casa dele recebia salário em grão [[fonte:vymazalova-racoes-2016, PDF p. 8 (os salários de Heqanakht)]]." },
+        { "nome": "Um aprendiz", "ano": "c. 1981-1975 a.C.", "peca": "met-545453-papiro-meketre", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 8 (carta de exercício de Meketra)" },
+          "diz": "Uma carta de exercício, achada no túmulo de Meketra: hierático escrito para treinar.",
+          "quem": "Escriba sem nome, do reinado de Senusret I.", "repare": "Veio do mesmo túmulo do modelo de padaria da capa [[fonte:acervo-met-egito-cotidiano, Met 545453]]." },
+        { "nome": "Os de Deir el-Medina", "peca": "met-555442-ostraco-hieratico", "cita": { "fonte": "verhoeven-hieratico-2023", "lugar": "PDF p. 12 (Deir el-Medina)" },
+          "diz": "Inúmeros óstracos e papiros sobre o ensino, a administração da aldeia e assuntos de geografia, literatura, religião e ciência.",
+          "quem": "A comunidade dos que trabalhavam nos túmulos do Vale dos Reis [[fonte:vymazalova-racoes-2016, PDF p. 9 (as rações de Deir el-Medina)]].", "repare": "Escreviam em lascas de calcário porque estavam ali, de graça [[fonte:verhoeven-hieratico-2023, PDF p. 11 (escola e óstracos)]]." }
+      ] },
+
+    { "tipo": "curiosidade", "peca": "met-548984-pao",
+      "texto": "Este pão é de verdade. Tem uns 3.500 anos (c. 1491-1473 a.C.) e foi achado dentro de um cesto no túmulo de Hatnefer e Ramose, em Tebas [[fonte:acervo-met-egito-cotidiano, Met 548984]]." },
+
+    { "tipo": "quiz", "rotulo": "Teste", "titulo": "Quem disse, quanto ganhava",
+      "perguntas": [
+        { "frase": "As mulheres vão ao mercado e fazem comércio, e os homens ficam em casa e tecem.", "opcoes": ["Heródoto", "Diodoro", "Um escriba egípcio"], "certa": "Heródoto",
+          "porque": "É Heródoto, no trecho em que descreve o Egito como o avesso dos gregos [[fonte:herodoto-historias, II.35.2-4]]." },
+        { "frase": "Qual era a ração básica de grão de um trabalhador em Deir el-Medina?", "aspas": false, "opcoes": ["4 sacos de emmer e 1 ½ de cevada", "5 ½ sacos de emmer e 2 de cevada", "Carne todo dia"], "certa": "4 sacos de emmer e 1 ½ de cevada",
+          "porque": "5 ½ e 2 era a do chefe, e a carne era extra [[fonte:vymazalova-racoes-2016, PDF p. 9 (as rações de Deir el-Medina)]]." },
+        { "frase": "Segundo Heródoto, o que os porcos faziam na lavoura?", "aspas": false, "opcoes": ["Pisoteavam a semente", "Puxavam o arado", "Comiam o mato"], "certa": "Pisoteavam a semente",
+          "porque": "Depois da cheia, cada um semeava e soltava os porcos para pisotear a semente; depois os porcos ainda debulhavam o grão [[fonte:herodoto-historias, II.14.2]]." }
+      ] },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "Coisas de todo dia",
+      "lead": "Peças reais do Metropolitan Museum of Art, em domínio público. Escolha na tira e veja a ficha.",
+      "pecas": ["met-544258-padaria-cervejaria", "met-548984-pao", "met-545445-carta-heqanakht", "met-545453-papiro-meketre", "met-555442-ostraco-hieratico", "met-552553-colher-cosmetico", "met-544217-estatueta-menina-nubia", "met-551126-shabti-sennedjem", "met-543890-relevo-gado-queops"] },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que Heródoto viu, o que se reconstrói hoje", "botao": "Ver o que se reconstrói hoje", "voltar": "Voltar para Heródoto",
+      "antes": { "rotulo": "Heródoto, séc. V a.C.", "texto": "Abaixo de Mênfis, colhem com menos trabalho que todo mundo: sem arado e sem enxada. O rio rega os campos, cada um semeia e solta os porcos para pisotear a semente [[fonte:herodoto-historias, II.14.2]]." },
+      "agora": { "rotulo": "Malleson, 2026", "texto": "Parte da terra pode ter sido arada ou capinada. Ovelhas e cabras às vezes pisoteavam a semente, e a colheita vinha uns seis meses depois [[fonte:malleson-cereais-2026, PDF p. 8 (o ano agrícola)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["emmer", "deir-el-medina", "ostraco", "hieratico"] }
+  ]
+}

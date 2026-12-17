@@ -1,0 +1,317 @@
+{
+  "id": "11-arte-em-objetos",
+  "titulo": "A arte em objetos",
+  "resumo": "Ouro, bronze, pedra e barro: 62 peças reais do acervo do Ogma, cada uma só com o que a ficha dela diz, e onde os textos antigos falam delas.",
+  "minutos": 10,
+  "aula_cerebro": null,
+  "peca_capa": "commons-grande-torque-snettisham",
+  "blocos": [
+    {
+      "tipo": "abertura",
+      "peca": "commons-grande-torque-snettisham",
+      "frase": "Os celtas escreveram pouco. Muito do que sobrou deles está nas mãos dos arqueólogos: ouro, bronze e pedra.",
+      "fatos": [
+        {
+          "n": "62",
+          "rotulo": "peças reais no acervo do Ogma"
+        },
+        {
+          "n": "28",
+          "rotulo": "delas no Met, em Nova York"
+        },
+        {
+          "n": "8",
+          "rotulo": "no Museu Britânico, em Londres"
+        }
+      ],
+      "legenda": "Grande Torque de Snettisham. Ouro misturado com prata, enterrado por volta de 100 a.C. Museu Britânico, Londres."
+    },
+    {
+      "tipo": "galeria",
+      "rotulo": "Ouro",
+      "titulo": "Ouro e torques",
+      "lead": "Por que começar pelo objeto? Karl lembra que os celtas foram quase sem escrita até por volta do séc. I a.C. ou d.C., então o estudo deles se apoia sobretudo na arqueologia [[fonte:karl-celtas-antiguidade, Abstract]]. Abaixo, colares rígidos de pescoço, os torques. Escolha uma peça e leia a ficha.",
+      "pecas": [
+        "commons-grande-torque-snettisham",
+        "commons-tesouro-snettisham",
+        "commons-torque-vix",
+        "met-476552-colar-ouro",
+        "met-468178-colar-prata",
+        "met-473253-colar-bronze",
+        "met-465845-colar-vidro",
+        "met-464904-torque-204",
+        "met-464946-torque-242",
+        "commons-sapatos-ouro-hochdorf"
+      ],
+      "depois": "Nem todo torque é de ouro. Os dois do Met são de liga de cobre, e há colares de prata e de bronze. O de Vix não tem material nem data na ficha."
+    },
+    {
+      "tipo": "numero",
+      "valor": 9,
+      "unidade": "fichas",
+      "texto": "das 62 do acervo têm ouro no material. Repare: duas são fotos do mesmo capacete, o de Agris, e uma é ilustração de 1902, não foto (o barco de Broighter). E o ouro quase nunca vem sozinho: no Grande Torque de Snettisham ele está misturado com prata."
+    },
+    {
+      "tipo": "baralho",
+      "rotulo": "Peça e texto",
+      "titulo": "Cinco peças, o que os textos dizem perto delas",
+      "lead": "Os textos antigos nunca falam destas peças. Falam de coisas parecidas. Passe as cartas e veja até onde dá para ligar uma coisa à outra.",
+      "cartas": [
+        {
+          "nome": "Grande Torque de Snettisham",
+          "ano": "enterrado c. 100 a.C.",
+          "peca": "commons-grande-torque-snettisham",
+          "cita": {
+            "fonte": "polibio-historias",
+            "lugar": "II.29.5-8"
+          },
+          "diz": "Na batalha de Télamon, Políbio conta que todos os guerreiros celtas das primeiras fileiras usavam colares e braceletes de ouro.",
+          "quem": "Políbio, grego do séc. II a.C., do lado romano.",
+          "repare": "Políbio não descreve a forma dos colares. Não dá para dizer que eram como este."
+        },
+        {
+          "nome": "Torque do tesouro de Vix",
+          "ano": "data não consta na ficha",
+          "peca": "commons-torque-vix",
+          "cita": {
+            "fonte": "tito-livio-ab-urbe-condita",
+            "lugar": "VII.10.7-13"
+          },
+          "diz": "Lívio conta que o romano Tito Mânlio venceu um gaulês em duelo, tirou dele um torque, pôs no próprio pescoço e ganhou o sobrenome Torquato.",
+          "quem": "Tito Lívio, historiador romano.",
+          "repare": "É uma história romana, escrita mais de três séculos depois do duelo, que explica o nome de uma família."
+        },
+        {
+          "nome": "Moeda de ouro dos parísios",
+          "ano": "último quartel do séc. II a.C.",
+          "peca": "met-464811-moeda-parisii",
+          "cita": {
+            "fonte": "polibio-historias",
+            "lugar": "II.17.9-12"
+          },
+          "diz": "Políbio diz que a riqueza de cada um eram rebanhos e ouro, porque eram fáceis de levar para qualquer lugar.",
+          "quem": "Políbio, falando dos celtas do vale do Pó, na Itália.",
+          "repare": "Ele fala dos celtas da Itália, não dos parísios. E o julgamento de que não tinham \"ciência nem arte\" é dele."
+        },
+        {
+          "nome": "Carnyx do santuário de Tintignac",
+          "ano": "data não consta na ficha",
+          "peca": "commons-carnyx-tintignac",
+          "cita": {
+            "fonte": "polibio-historias",
+            "lugar": "II.29.5-8"
+          },
+          "diz": "Em Télamon, Políbio diz que era incontável o número de tocadores de trompa e de trombeta no exército celta.",
+          "quem": "Políbio, sobre uma batalha na Itália.",
+          "repare": "Ele não descreve os instrumentos. Esta peça foi achada num santuário da Gália, não num campo de batalha."
+        },
+        {
+          "nome": "Jarros de Basse-Yutz",
+          "ano": "c. 450 a.C.",
+          "peca": "commons-jarros-basse-yutz",
+          "cita": {
+            "fonte": "tacla-hallstatt-bens-prestigio",
+            "lugar": "p. 22"
+          },
+          "final": true,
+          "diz": "Tacla, apoiada em Dietler, propõe que os celtas de Hallstatt adotaram o vinho e os vasos de bebida gregos dentro do seu próprio banquete.",
+          "quem": "Adriene Tacla, pesquisadora, 1999.",
+          "repare": "É hipótese, e fala de outra época e de vasos gregos. A ficha destes jarros não diz o que se servia neles."
+        }
+      ]
+    },
+    {
+      "tipo": "video",
+      "rotulo": "Assista",
+      "titulo": "Como se faz um torque",
+      "id": "pBu6cixcaxI",
+      "canal": "The British Museum",
+      "inscritos": "804 mil",
+      "duracao": "9 min",
+      "idioma": "em inglês",
+      "nota": "Canal oficial do Museu Britânico, da série Curator's Corner. O vídeo é sobre o Grande Torque de Snettisham, a peça da capa desta aula."
+    },
+    {
+      "tipo": "galeria",
+      "rotulo": "Guerra",
+      "titulo": "Armas, capacetes e trompas",
+      "lead": "Lívio descreve o gaulês do duelo com roupa de várias cores e armas pintadas e cinzeladas a ouro [[fonte:tito-livio-ab-urbe-condita, VII.10.7-13]]. As peças abaixo são reais. O que cada uma é, só a ficha diz.",
+      "pecas": [
+        "commons-capacete-agris-lamiot",
+        "commons-capacete-agris-fphilibert",
+        "commons-capacete-ciumesti",
+        "commons-capacete-waterloo",
+        "commons-espada-hallstatt-994",
+        "commons-punhais-hallstatt-d",
+        "met-470298-espada-bainha",
+        "met-464961-corrente-espada",
+        "commons-carnyx-tintignac",
+        "commons-trompa-loughnashade"
+      ],
+      "depois": "As duas fotos de Agris são do mesmo capacete, e as fichas não concordam na data: uma diz séc. V a.C., a outra séc. IV a.C."
+    },
+    {
+      "tipo": "quiz",
+      "rotulo": "Material",
+      "titulo": "De que material é esta peça?",
+      "perguntas": [
+        {
+          "aspas": false,
+          "frase": "Capacete com chifres da ponte de Waterloo",
+          "opcoes": [
+            "Ouro",
+            "Bronze",
+            "Ferro"
+          ],
+          "certa": "Bronze",
+          "porque": "A ficha diz: chapas de bronze unidas por rebites de bronze. Está no Museu Britânico e é de 150–50 a.C."
+        },
+        {
+          "aspas": false,
+          "frase": "Caldeirão de Gundestrup",
+          "opcoes": [
+            "Bronze",
+            "Ouro maciço",
+            "Prata com douração"
+          ],
+          "certa": "Prata com douração",
+          "porque": "Prata com douração, segundo a ficha do Museu Nacional da Dinamarca, em Copenhague."
+        },
+        {
+          "aspas": false,
+          "frase": "Cabeça de pedra de Mšecké Žehrovice",
+          "opcoes": [
+            "Calcário",
+            "Granito",
+            "Arenito"
+          ],
+          "certa": "Calcário",
+          "porque": "Calcário cretáceo (marga). Foi depositada num poço por volta de 100 a.C. e está no Museu Nacional, em Praga."
+        },
+        {
+          "aspas": false,
+          "frase": "Moeda dos Sênones",
+          "opcoes": [
+            "Ouro",
+            "Prata",
+            "Potin"
+          ],
+          "certa": "Potin",
+          "porque": "Potin é uma liga de cobre e estanho fundida. A ficha data a moeda dos séc. II–I a.C."
+        },
+        {
+          "aspas": false,
+          "frase": "Bracelete do Met, do fim do séc. III – séc. II a.C.",
+          "opcoes": [
+            "Vidro",
+            "Âmbar",
+            "Prata"
+          ],
+          "certa": "Vidro",
+          "porque": "A ficha diz só: vidro. Está no Metropolitan Museum of Art, em Nova York."
+        }
+      ]
+    },
+    {
+      "tipo": "galeria",
+      "rotulo": "Bronze",
+      "titulo": "Escudos, espelhos e arreios",
+      "lead": "Bronze polido, trabalhado na frente e no verso. Atenção: o espelho de Birdlip aparece numa ilustração de 1903, não numa foto.",
+      "pecas": [
+        "commons-escudo-battersea",
+        "commons-escudo-wandsworth",
+        "commons-escudo-witham",
+        "commons-espelho-desborough",
+        "commons-espelho-birdlip",
+        "met-464957-arreio-cavalo",
+        "met-466165-passa-redea",
+        "met-33031-espora",
+        "met-466184-fecho-cinto"
+      ],
+      "depois": "Os escudos de Battersea e de Wandsworth não têm data exata na ficha. Só o de Witham tem: 400–300 a.C."
+    },
+    {
+      "tipo": "curiosidade",
+      "peca": "commons-barco-broighter",
+      "texto": "Um barco de ouro. Fez parte de um achado de ornamentos de ouro em Broighter, no condado de Londonderry, em 1896. A imagem aqui não é foto: é uma ilustração de Robert Cochrane, publicada em 1902. A ficha não traz a data da peça."
+    },
+    {
+      "tipo": "galeria",
+      "rotulo": "Pedra",
+      "titulo": "Pedra e figuras",
+      "lead": "Cabeças, estátuas, pilares. É tentador dizer quem elas são. Mas Tenreiro-Bermúdez e Moya-Maleno lembram que o registro arqueológico da Segunda Idade do Ferro, muitas vezes incompleto, mostra pouco dos rituais e mitos [[fonte:tenreiro-moya-hispania-celtica, p. 653]]. Por isso, aqui, nenhuma figura ganha nome que a ficha não dá.",
+      "pecas": [
+        "commons-cabeca-msecke-zehrovice",
+        "commons-guerreiro-glauberg",
+        "commons-pilar-pfalzfeld",
+        "commons-estela-kermaria",
+        "commons-pedra-turoe",
+        "commons-pilar-pedra-pas-782515",
+        "commons-verraco-avila",
+        "met-470557-cabeca-homem-gorro",
+        "met-474316-estatueta-encapuzada",
+        "met-466258-figura-votiva"
+      ],
+      "depois": "A estátua de Glauberg é chamada de \"príncipe celta\" no título da ficha, mas a ficha não tem data. A cabeça do Met é datada só como \"possivelmente\" do séc. II–III d.C."
+    },
+    {
+      "tipo": "abas",
+      "rotulo": "Por material",
+      "titulo": "O acervo, contado ficha por ficha",
+      "inicial": 1,
+      "lead": "Contei o campo material das 62 fichas. Toque em cada grupo.",
+      "abas": [
+        {
+          "nome": "Ouro",
+          "texto": "9 fichas têm ouro no material.",
+          "extra": "Inclui torques, duas moedas, os ornamentos dos sapatos de Hochdorf (c. 530 a.C.) e o capacete de Agris, que mistura ferro, bronze, ouro, prata e coral."
+        },
+        {
+          "nome": "Bronze e cobre",
+          "texto": "29 fichas falam em bronze ou liga de cobre. É o maior grupo.",
+          "extra": "Escudos, espelhos, braceletes, fíbulas, arreios e até um colar com restos de embutidos de pasta de vidro."
+        },
+        {
+          "nome": "Pedra",
+          "texto": "6 fichas são de pedra: calcário, granito, arenito.",
+          "extra": "A pedra de Turoe é de granito esculpido. A estatueta encapuzada do Met é de arenito verde-escuro."
+        },
+        {
+          "nome": "Sem material",
+          "texto": "13 fichas não dizem de que a peça é feita.",
+          "extra": "Entre elas o carnyx de Tintignac, o escudo de Witham, os jarros de Basse-Yutz e o torque de Vix. Onde a ficha cala, a aula também cala."
+        }
+      ]
+    },
+    {
+      "tipo": "galeria",
+      "rotulo": "Vasos e moedas",
+      "titulo": "Vasos, caldeirões e moedas",
+      "lead": "Para os celtas de Hallstatt, Tacla propõe que vinho e vasos de bebida gregos entraram no banquete deles, do jeito deles [[fonte:tacla-hallstatt-bens-prestigio, p. 22]]. É hipótese. Abaixo, vasos e moedas reais, de épocas e lugares diferentes.",
+      "pecas": [
+        "commons-jarros-basse-yutz",
+        "met-466243-alca-jarro",
+        "commons-vaso-sopron-lirista",
+        "commons-vaso-zoomorfico-frogg",
+        "commons-gundestrup-caldeirao",
+        "commons-gundestrup-serpente",
+        "met-464810-moeda-veneti",
+        "met-464811-moeda-parisii",
+        "met-464911-moeda-senones",
+        "met-464966-moeda-suessiones"
+      ],
+      "depois": "Das quatro moedas, duas são de ouro. As outras são de potin e de liga de cobre."
+    },
+    {
+      "tipo": "termos",
+      "rotulo": "Palavras da aula",
+      "titulo": "Vire as cartas",
+      "termos": [
+        "torque",
+        "gesatas",
+        "celtas",
+        "galia"
+      ]
+    }
+  ]
+}

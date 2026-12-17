@@ -1,0 +1,73 @@
+{
+  "id": "01-quem-foram-os-celtas",
+  "titulo": "Quem foram os celtas",
+  "resumo": "O nome \"celtas\" veio de fora, era usado de jeitos diferentes pelos antigos e até hoje pede cuidado.",
+  "minutos": 8,
+  "aula_cerebro": "01-quem-foram-os-celtas",
+  "peca_capa": "commons-guerreiro-glauberg",
+  "aprofundar": { "id": "uOaStDDogDY", "titulo": "Full History of the Ancient Celts: Origins to Roman Conquest", "canal": "Kings and Generals", "inscritos": "4,23 mi", "duracao": "2 h", "idioma": "em inglês",
+    "nota": "Canal grande de história militar, com mapas animados. O título promete a história dos celtas das origens à conquista romana; assista lembrando que é narrativa geral, não fonte." },
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-guerreiro-glauberg",
+      "frase": "Quase tudo o que se escreveu sobre os celtas antigos foi escrito por quem não era celta.",
+      "fatos": [ { "n": "c. 430 a.C.", "rotulo": "o nome aparece em Heródoto" }, { "n": "3", "rotulo": "partes da Gália, segundo César" }, { "n": "2", "rotulo": "nomes para os mesmos povos: celtas e gálatas" } ],
+      "legenda": "Estátua de Glauberg, na Alemanha. O museu a chama de \"príncipe celta\", mas nenhuma fonte desta aula diz quem ela retrata." },
+
+    { "tipo": "repare", "texto": "Antes de perguntar quem eram os celtas, pergunte quem os chamava assim. Segundo o estudioso Raimund Karl, \"celtas\" se firmou como o nome que a etnografia grega dava a comunidades que os gregos achavam bárbaras, em boa parte da Europa [[fonte:karl-celtas-antiguidade, Seção The Use of the Term Celts in Antiquity]]. É hipótese de estudioso, não certeza." },
+
+    { "tipo": "baralho", "rotulo": "Quem fala", "titulo": "Cinco vozes, todas de fora",
+      "lead": "Karl lembra que esses povos foram, quase todos, iletrados até por volta do século I a.C./d.C. O que sobrou são relatos de estrangeiros [[fonte:karl-celtas-antiguidade, Abstract]]. Passe as cartas.",
+      "cartas": [
+        { "nome": "Heródoto", "ano": "c. 430 a.C.", "de": -430, "cita": { "fonte": "herodoto-historias", "lugar": "II.33" },
+          "diz": "O rio Istro, o Danúbio, nasce entre os celtas. Eles vivem além das Colunas de Héracles, vizinhos dos cinésios, o povo mais a oeste da Europa.",
+          "quem": "Grego que escreveu sobre os povos do mundo conhecido.", "repare": "É a fonte mais antiga do Ogma a dizer \"Keltoi\". Mas a passagem não fala de língua nem de costumes. É só um nome no mapa." },
+        { "nome": "César", "ano": "c. 50 a.C.", "de": -58, "ate": -50, "cita": { "fonte": "cesar-guerra-galica", "lugar": "I.1" },
+          "diz": "Na Gália, uma das três partes é dos que \"na língua deles se chamam celtas e na nossa gauleses\".",
+          "quem": "General romano, em campanha de conquista.", "repare": "Para ele, celtas e gauleses são o mesmo povo, numa parte da Gália. Ele não usa o nome para a Britânia nem para a Hispânia." },
+        { "nome": "Diodoro", "ano": "séc. I a.C.", "de": -100, "ate": -1, "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "V.32.1" },
+          "diz": "Celtas são os do interior acima de Massália, junto aos Alpes e deste lado dos Pirineus. Os de mais ao norte, até a Cítia, são gálatas.",
+          "quem": "Grego da Sicília, autor de uma história universal.", "repare": "Ele mesmo avisa que os romanos chamavam todos esses povos de um nome só: gálatas." },
+        { "nome": "Estrabão", "ano": "séc. I a.C. – I d.C.", "de": -60, "ate": 20, "cita": { "fonte": "estrabao-geografia", "lugar": "IV.4.2" },
+          "diz": "\"Gálico\" e \"galático\" são nomes de um mesmo povo: belicoso, impetuoso e rápido para a luta, mas simples e sem malícia.",
+          "quem": "Geógrafo grego do tempo de Augusto e Tibério.", "repare": "É um retrato geral, feito depois da conquista romana. Serve a um povo inteiro, e por isso diz pouco de cada um." },
+        { "nome": "Tácito", "ano": "98 d.C.", "de": 98, "cita": { "fonte": "tacito-agricola", "lugar": "XI" },
+          "diz": "Os povos da Britânia mais perto dos gauleses se parecem com eles, e é \"crível\" que os gauleses tenham ocupado a ilha.",
+          "quem": "Historiador romano, genro do governador da Britânia.", "repare": "Ele diz \"gauleses\", nunca \"celtas\". E o povoamento da ilha é palpite dele, sem prova citada." }
+      ] },
+
+    { "tipo": "abas", "rotulo": "Um nome, três medidas", "titulo": "Quem cabe dentro de \"celtas\"?", "inicial": 0,
+      "lead": "Os próprios antigos não concordavam onde o nome começava e terminava. Toque em cada uma.",
+      "abas": [
+        { "nome": "César", "texto": "Celtas são um dos três povos da Gália. Os outros dois são os belgas e os aquitanos [[fonte:cesar-guerra-galica, I.1]].", "extra": "Segundo ele, os três diferem entre si na língua, nos costumes e nas leis [[fonte:cesar-guerra-galica, I.1]]." },
+        { "nome": "Diodoro", "texto": "Celtas são os do interior acima de Massália, dos Alpes e de cá dos Pirineus. Mais ao norte, até a Cítia, são gálatas [[fonte:diodoro-biblioteca-historica, V.32.1]].", "extra": "Ele escreve isso para \"esclarecer o que muitos desconhecem\": a confusão já existia no tempo dele [[fonte:diodoro-biblioteca-historica, V.32.1]]." },
+        { "nome": "Romanos", "texto": "Um nome só para todos esses povos: gálatas [[fonte:diodoro-biblioteca-historica, V.32.1]].", "extra": "Quem conta isso é Diodoro, um grego. Não temos aqui a palavra de um romano sobre o assunto [[fonte:diodoro-biblioteca-historica, V.32.1]]." }
+      ],
+      "depois": "Na Antiguidade, \"celta\" não tinha limite fixo [[fonte:diodoro-biblioteca-historica, V.32.1]]." },
+
+    { "tipo": "numero", "valor": 3, "unidade": "partes",
+      "texto": "É assim que César abre o livro: a Gália inteira está dividida em três partes. Numa moram os belgas, noutra os aquitanos, na terceira os celtas, que os romanos chamam gauleses [[fonte:cesar-guerra-galica, I.1]]. Repare: o nome que hoje cobre meia Europa, para ele, cobria um terço da Gália." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "O Istro nasce entre os celtas.", "opcoes": ["Heródoto", "César", "Tácito"], "certa": "Heródoto",
+          "porque": "É Heródoto, por volta de 430 a.C. Ele põe os celtas perto da nascente do Danúbio e além das Colunas de Héracles [[fonte:herodoto-historias, II.33]]." },
+        { "frase": "Belicosa, impetuosa e rápida para a luta, mas simples e sem malícia.", "opcoes": ["Diodoro", "Estrabão", "César"], "certa": "Estrabão",
+          "porque": "É Estrabão, falando de todo o povo que chamam \"gálico\" e \"galático\" [[fonte:estrabao-geografia, IV.4.2]]." },
+        { "frase": "É crível que os gauleses tenham ocupado a ilha vizinha.", "opcoes": ["Tácito", "Heródoto", "Diodoro"], "certa": "Tácito",
+          "porque": "É Tácito, sobre a Britânia. É hipótese dele, sem provas citadas [[fonte:tacito-agricola, XI]]." }
+      ] },
+
+    { "tipo": "curiosidade",
+      "texto": "Diodoro registra uma lenda grega para o nome. Uma mulher da Céltica teria se unido a Héracles e tido um filho, Gálata. Ele teria dado o próprio nome aos súditos, os gálatas, e daí viria o nome da Galácia [[fonte:diodoro-biblioteca-historica, V.24.3]]. É lenda grega sobre o nome, não história dos celtas." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "César disse uma coisa. Hoje se discute outra", "botao": "Ver o que se discute hoje", "voltar": "Voltar para César",
+      "antes": { "rotulo": "César, c. 50 a.C.", "texto": "Celtas são um povo da Gália, que se chamava assim na própria língua [[fonte:cesar-guerra-galica, I.1]]." },
+      "agora": { "rotulo": "Estudiosos hoje", "texto": "Há quem leve o nome bem além da Gália: os editores de um dossiê sobre celtas e germanos chamam os lusitanos de \"uma das populações celtas\" da Península Ibérica [[fonte:zierer-baccega-celtas-germanos, p. 5]]. E Gatt e Portela dizem que as escavações mostram traços comuns entre as tribos da Gália [[fonte:gatt-portela-bello-gallico, PDF p. 8]]. As duas coisas são leitura de estudioso, não consenso." } },
+
+    { "tipo": "repare",
+      "texto": "Por isso a pergunta \"quem eram os celtas?\" não tem resposta única. Karl diz que boa parte do estudo se apoia na arqueologia, porque os textos são de fora [[fonte:karl-celtas-antiguidade, Abstract]]. E Tacla e Johnston chamam \"celta\" de construção que muda com o tempo, ainda útil se usada com cuidado [[fonte:tacla-johnston-estudos-celticos, p. 618]]." },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["celtas", "galia", "galatas"] }
+  ]
+}

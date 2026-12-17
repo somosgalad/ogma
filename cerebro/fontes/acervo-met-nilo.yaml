@@ -1,0 +1,12 @@
+# Catálogo online do Metropolitan Museum of Art (Open Access, CC0). Peças para a aula do Nilo, lidas uma a uma na API.
+id: acervo-met-nilo
+tipo: acervo
+titulo: "The Metropolitan Museum of Art, Collection API (peças egípcias para a aula do Nilo)"
+autores: ["The Metropolitan Museum of Art"]
+ano: 2026
+idioma: en
+link: "https://metmuseum.github.io/"
+resumo: "Fichas de catálogo do Departamento de Arte Egípcia do Met, achadas pela busca v1.1 e lidas no endpoint v1/objects; só entram objetos com isPublicDomain=true conferido no item. Separado de acervo-met-egito para não mexer no fichamento usado por outras aulas."
+direito_autoral: licenca-aberta
+categoria: estudo-academico
+consultado_em: 2026-12-17

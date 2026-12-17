@@ -3,8 +3,10 @@
 // Cada trecho tem âncora (#vi-14), para o número de citação da aula cair direto nele.
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { extrairCitacoes } from "../../../scripts/travas/citacoes.ts";
+import "../../styles/leitura.css"; // páginas de leitura na identidade "O fio"
 import { CERTEZA, UMA_CATEGORIA, ancora, ehHttps, obraLadoALado, obras, slugAula, trechosDa } from "../../lib/cerebro.ts";
+import { citacoesDaAula } from "../../lib/vivas.ts";
+import Certeza from "../../components/Certeza.astro";
 
 export async function getStaticPaths() {
   const fontes = await getCollection("fontes");
@@ -15,9 +17,15 @@ const { fonte } = Astro.props;
 const trechos = trechosDa(fonte.id);
 const obra = obras().get(fonte.id);
 const temLadoALado = obraLadoALado(fonte.id).length > 0;
-const citadaEm = (await getCollection("aulas"))
-  .filter((a) => extrairCitacoes(a.body ?? "").some((c) => c.fonte === fonte.id))
-  .sort((a, b) => a.data.ordem - b.data.ordem);
+// Aulas vivas que citam esta fonte, nos blocos ou no texto corrido (a aula antiga em Markdown que aparece no fim).
+const corridos = new Map((await getCollection("aulas")).map((a) => [a.id, a.body ?? ""]));
+const citadaEm = (await getCollection("vivas"))
+  .filter((v) => {
+    const cultura = v.id.split("/")[0];
+    const md = v.data.aula_cerebro ? corridos.get(`${cultura}/aulas/${v.data.aula_cerebro}`) : "";
+    return citacoesDaAula(v.data, md).some((c) => c.fonte === fonte.id);
+  })
+  .sort((a, b) => a.id.localeCompare(b.id));
 
 const IDIOMA: Record<string, string> = { la: "Latim", grc: "Grego antigo", ga: "Irlandês", en: "Inglês", pt: "Português" };
 const DIREITO = {
@@ -54,7 +62,7 @@ const DIREITO = {
       <section aria-labelledby="aulas-titulo">
         <h2 id="aulas-titulo" class="secao-titulo">Citada nas aulas</h2>
         <ul class="lista-simples">
-          {citadaEm.map((a) => <li><a href={`/${a.data.cultura}/${slugAula(a.id)}`}>{a.data.titulo}</a></li>)}
+          {citadaEm.map((v) => <li><a href={`/${v.id.split("/")[0]}/${slugAula(v.id)}`}>{v.data.titulo}</a></li>)}
         </ul>
       </section>
     )}
@@ -67,7 +75,7 @@ const DIREITO = {
           <section class="trecho" id={ancora(t.local)}>
             <h3>
               <span>{t.local}</span>
-              {t.certeza && <span class={`certeza ${t.certeza}`}>{CERTEZA[t.certeza].nome}</span>}
+              {t.certeza && <Certeza nivel={t.certeza} />}
             </h3>
             {t.certeza && <p class="certeza-explica">{CERTEZA[t.certeza].explica}</p>}
             <div set:html={t.html} />

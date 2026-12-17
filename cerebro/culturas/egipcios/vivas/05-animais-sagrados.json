@@ -1,0 +1,80 @@
+{
+  "id": "05-animais-sagrados",
+  "titulo": "Os animais sagrados",
+  "resumo": "Gatos, íbis, crocodilos e o touro Ápis nos relatos de Heródoto, Diodoro e Plutarco, e o que as galerias de múmias de animais mostram hoje.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "met-552246-mascara-mumia-crocodilo",
+  "blocos": [
+    { "tipo": "abertura", "peca": "met-552246-mascara-mumia-crocodilo",
+      "frase": "Para os gregos, venerar bichos vivos e mortos era coisa estranha. No Egito, matar uma íbis, mesmo sem querer, podia custar a vida.",
+      "fatos": [ { "n": "2", "rotulo": "tipos de animal de culto, segundo os estudiosos" }, { "n": "3", "rotulo": "causas que a maioria dos egípcios dava, segundo Diodoro" }, { "n": "500", "rotulo": "anos entre as visitas da fênix, segundo os de Heliópolis" } ],
+      "legenda": "Máscara para múmia de crocodilo, de madeira e folha de ouro, 664–30 a.C. O museu dá como procedência o Faium [[fonte:acervo-met-egito, Met 552246]]." },
+
+    { "tipo": "baralho", "rotulo": "Quem fala", "titulo": "Três gregos diante dos bichos",
+      "lead": "Os relatos mais longos sobre os animais sagrados são de autores gregos. Passe as cartas e veja quem fala e de onde.",
+      "cartas": [
+        { "nome": "Heródoto", "ano": "c. 430 a.C.", "de": -430, "cita": { "fonte": "herodoto-historias-ii-animais", "lugar": "II.65.2" },
+          "diz": "No Egito todos os animais são tidos como sagrados, os de casa e os do mato. Mas ele se recusa a dizer por quê: seria falar das coisas divinas.",
+          "quem": "Grego de Halicarnasso que descreveu os povos do mundo conhecido.", "repare": "Ele descreve o costume e se cala sobre a explicação." },
+        { "nome": "Diodoro", "ano": "séc. I a.C.", "de": -100, "ate": -1, "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "I.83.1" },
+          "diz": "Acha o costume estranho e digno de investigação: os egípcios veneram gatos, cães, falcões, íbis, lobos e crocodilos, vivos e mortos.",
+          "quem": "Grego da Sicília, autor de uma história universal.", "repare": "Ele avisa que os sacerdotes tinham uma explicação secreta, que não contavam." },
+        { "nome": "Plutarco", "ano": "início do séc. II d.C.", "de": 100, "ate": 130, "cita": { "fonte": "plutarco-isis-osiris", "lugar": "72" },
+          "diz": "Chama de fantasia monstruosa a ideia de que os deuses se esconderam em corpos de íbis, cães e falcões. E conta duas cidades que entraram em guerra por causa de um cão e de um peixe.",
+          "quem": "Filósofo grego que escreveu sobre Ísis e Osíris.", "repare": "Ele julga o culto aos animais como superstição." }
+      ] },
+
+    { "tipo": "abas", "rotulo": "Três bichos", "titulo": "O gato, a íbis e o crocodilo", "inicial": 0,
+      "lead": "Toque em cada animal e veja o que os gregos contam dele.",
+      "abas": [
+        { "nome": "Gato", "texto": "Quando um gato morre em casa de morte natural, todos raspam as sobrancelhas [[fonte:herodoto-historias, II.66.4]]. Os gatos mortos vão para Bubástis, onde são embalsamados e enterrados [[fonte:herodoto-historias-ii-animais, II.67.1]].",
+          "extra": "Diodoro diz que quem matasse um gato, mesmo sem querer, era morto pela multidão, às vezes sem julgamento [[fonte:diodoro-biblioteca-historica, I.83.6]]." },
+        { "nome": "Íbis", "texto": "Quem matasse uma íbis ou um falcão, de propósito ou não, tinha de morrer [[fonte:herodoto-historias-ii-animais, II.65.5]]. As íbis mortas iam para a \"cidade de Hermes\" [[fonte:herodoto-historias-ii-animais, II.67.1]].",
+          "extra": "O motivo muda conforme quem conta: para Heródoto, ela mataria serpentes aladas vindas da Arábia [[fonte:herodoto-historias-ii-animais, II.75.3-4]]; para Diodoro, protege contra cobras, gafanhotos e lagartas [[fonte:diodoro-biblioteca-historica, I.87.6]]." },
+        { "nome": "Crocodilo", "texto": "Não era sagrado no Egito inteiro. Perto de Tebas e do lago Méris era adorado; em Elefantina, era comido [[fonte:herodoto-historias-ii-animais, II.69.1-3]].",
+          "extra": "Diodoro ouviu que o crocodilo protegia o país: com medo dele, os bandidos da Arábia e da Líbia não atravessavam o Nilo a nado [[fonte:diodoro-biblioteca-historica, I.89.1-2]]." }
+      ],
+      "depois": "O hipopótamo é outro caso local: Heródoto diz que era sagrado só no distrito de Papremis [[fonte:herodoto-historias-ii-animais, II.71]]." },
+
+    { "tipo": "repare",
+      "texto": "Heródoto e Diodoro dizem que matar uma íbis dava pena de morte [[fonte:herodoto-historias-ii-animais, II.65.5]] [[fonte:diodoro-biblioteca-historica, I.83.6]]. Mas as galerias de múmias contam outra coisa: os animais votivos eram criados em escala industrial, mortos num certo tamanho e mumificados para vender a peregrinos [[fonte:dodson-cultos-animais-2009, PDF p. 6 (criados para isso)]]. Entre eles, um número enorme de íbis [[fonte:dodson-cultos-animais-2009, PDF p. 6 (íbis votivas)]]." },
+
+    { "tipo": "numero", "valor": 500, "unidade": "anos",
+      "texto": "entre uma visita e outra da fênix, outra ave sagrada, segundo os de Heliópolis. Heródoto avisa que nunca a viu, só em pintura, e que a história do voo com o pai envolto em mirra não lhe parece crível [[fonte:herodoto-historias-ii-animais, II.73.1-3]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Dentro das múmias de animais",
+      "id": "N-Hup5S6K0I", "canal": "The British Museum", "inscritos": "804 mil", "duracao": "16 min", "idioma": "em inglês",
+      "nota": "Canal do Museu Britânico, em Londres. Pela descrição, pesquisadoras do museu passam múmias de animais por raio X e tomografia para entender como e por que eram feitas." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "Eu mesmo não a vi, a não ser em pintura.", "opcoes": ["Heródoto", "Diodoro", "Plutarco"], "certa": "Heródoto",
+          "porque": "É Heródoto, sobre a fênix. Ele separa o que viu do que ouviu dizer [[fonte:herodoto-historias-ii-animais, II.73.1-3]]." },
+        { "frase": "Não contamos de ouvir dizer: nós mesmos vimos.", "opcoes": ["Heródoto", "Diodoro", "Plutarco"], "certa": "Diodoro",
+          "porque": "É Diodoro, sobre o romano que matou um gato sem querer e não escapou da multidão, nem com o pedido do rei [[fonte:diodoro-biblioteca-historica, I.83.8-9]]." },
+        { "frase": "Uma fantasia que passa de todas as fábulas monstruosas.", "opcoes": ["Heródoto", "Diodoro", "Plutarco"], "certa": "Plutarco",
+          "porque": "É Plutarco, rejeitando a ideia de que os deuses se esconderam em animais [[fonte:plutarco-isis-osiris, 72]]. Diodoro conta a mesma ideia como a \"primeira causa\", e também a chama de fábula [[fonte:diodoro-biblioteca-historica, I.86.2-3]]." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "O lago Méris", "titulo": "O crocodilo manso",
+      "citacao": "Cada um desses povos cria um crocodilo ensinado a ser manso, põe brincos de pedra fundida e de ouro nas orelhas e pulseiras nas patas da frente.",
+      "paragrafos": [ "Heródoto descreve assim o crocodilo de Tebas e do lago Méris: comida certa, oferendas e o melhor trato em vida. Quando morre, é embalsamado e enterrado num caixão sagrado [[fonte:herodoto-historias-ii-animais, II.69.1-3]].",
+                      "Ele lembra que \"crocodilo\" é palavra dos gregos jônios [[fonte:herodoto-historias-ii-animais, II.69.1-3]]. Plutarco, séculos depois, explica a honra do crocodilo como filósofo: seria o único bicho sem língua, imagem da Palavra divina que não precisa de voz [[fonte:plutarco-isis-osiris, 75]]." ],
+      "nota": "Heródoto, c. 430 a.C., na tradução de Godley. Ele não diz ter visto o crocodilo enfeitado. Tradução para o português feita com IA." },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "Bichos do Nilo em peças reais",
+      "lead": "Peças do Metropolitan Museum. A máscara era para uma múmia de crocodilo [[fonte:acervo-met-egito, Met 552246]]. As fichas do amuleto e do hipopótamo não dizem se eram ligados a culto [[fonte:acervo-met-egito, Met 552874]] [[fonte:acervo-met-nilo, Met 544227]].",
+      "pecas": ["met-552246-mascara-mumia-crocodilo", "met-552874-amuleto-ibis", "met-544227-hipopotamo-william"] },
+
+    { "tipo": "curiosidade",
+      "texto": "O touro Ápis era escolhido pelas marcas brancas e pretas; quando morria, procurava-se outro com as mesmas marcas [[fonte:dodson-cultos-animais-2009, PDF p. 4 (as marcas do Ápis)]]. Diodoro ouviu uma explicação ligada à aula anterior: a alma de Osíris passaria de um Ápis para o seguinte [[fonte:diodoro-biblioteca-historica, I.85.4-5]]." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que os gregos contam, o que as galerias mostram", "botao": "Ver o que se estuda hoje", "voltar": "Voltar para os gregos",
+      "antes": { "rotulo": "Heródoto e Diodoro", "texto": "Todos os animais do Egito são sagrados [[fonte:herodoto-historias-ii-animais, II.65.2]]. Matar um de propósito dá pena de morte, e matar uma íbis, de qualquer jeito [[fonte:diodoro-biblioteca-historica, I.83.6]]." },
+      "agora": { "rotulo": "Estudiosos hoje", "texto": "Há dois tipos de animal de culto: o representante único de um deus, que vivia no templo, e o votivo, morto e mumificado como oferenda [[fonte:dodson-cultos-animais-2009, PDF p. 3 (dois tipos)]]. Em Saqqara há galerias separadas de íbis, babuínos, falcões e cães, e os gatos ficavam em túmulos antigos ampliados [[fonte:dodson-cultos-animais-2009, PDF p. 7 (milhões)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["apis", "animal-votivo", "mumificacao", "osiris"] }
+  ]
+}

@@ -1,0 +1,13 @@
+# Padrão técnico moderno. Serve só para os nomes e a ordem das letras como são usados hoje nos computadores.
+id: unicode-padrao-ogam
+tipo: site
+titulo: "The Unicode Standard 18.0.0: capítulo 8, seção 8.15 (Ogham), e NamesList do bloco U+1680–169F"
+autores: ["Unicode Consortium"]
+citar_como: "Padrão Unicode 18.0"
+ano: 2026
+idioma: en
+link: https://www.unicode.org/versions/latest/core-spec/chapter-8/
+resumo: "Documento oficial do Unicode que define como o ogam é codificado nos computadores (bloco U+1680–169F). Os nomes das letras seguem a grafia do irlandês moderno: é padrão moderno, não testemunho antigo. A lista de nomes foi conferida no arquivo NamesList-18.0.0 (https://www.unicode.org/Public/UCD/latest/ucd/NamesList.txt). Texto protegido: só trechos curtos."
+direito_autoral: protegido
+categoria: divulgacao
+consultado_em: 2026-12-16

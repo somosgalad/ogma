@@ -2,6 +2,7 @@
 // Biblioteca: todas as fontes do cérebro, separadas pelo tipo (antiga, acadêmica, divulgação).
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import "../../styles/leitura.css"; // páginas de leitura na identidade "O fio"
 import { CATEGORIA, obraLadoALado, obras } from "../../lib/cerebro.ts";
 
 const fontes = await getCollection("fontes");

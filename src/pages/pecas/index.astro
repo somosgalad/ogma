@@ -2,6 +2,7 @@
 // Peças: fotos de objetos reais, cada uma com acervo, data e licença. Pensada também para quem desenha.
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import "../../styles/leitura.css"; // páginas de leitura na identidade "O fio"
 
 const pecas = (await getCollection("imagens")).sort((a, b) => a.data.titulo.localeCompare(b.data.titulo, "pt"));
 ---
@@ -18,8 +19,11 @@ const pecas = (await getCollection("imagens")).sort((a, b) => a.data.titulo.loca
       {pecas.map((p) => (
         <li>
           <a href={`/pecas/${p.data.id}`}>
-            <span class="galeria__foto">
+            {/* nome e data vêm depois da foto na tela, mas o link é lido pelo nome */}
+            {/* lâmina: a foto fica fria (cinza) e ganha cor no hover, com a linha de varredura */}
+            <span class="lamina">
               <img src={p.data.imagem_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              <span class="lamina__varre" aria-hidden="true"></span>
             </span>
             <span class="galeria__nome">{p.data.titulo}</span>
             <span class="galeria__data">{p.data.datacao}</span>

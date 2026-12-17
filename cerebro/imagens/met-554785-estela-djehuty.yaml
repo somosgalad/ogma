@@ -1,0 +1,13 @@
+id: met-554785-estela-djehuty
+titulo: "Estela (Djehuty, Ahhotep, Ahmose)"
+titulo_original: "Stela"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1550–1525 a.C. (Novo Império, Dinastia 18, reinado de Ahmose)"
+acervo: "The Metropolitan Museum of Art, Nova York · Gift of James Douglas, 1890"
+link: https://www.metmuseum.org/art/collection/search/554785
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/LC-90_6_130_EGDP036361.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/554785
+material: "Calcário"
+fontes: [acervo-met-egito]

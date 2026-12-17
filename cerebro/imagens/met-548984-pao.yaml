@@ -1,0 +1,13 @@
+id: met-548984-pao
+titulo: "Pão"
+titulo_original: "Loaf of Bread"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1491–1473 a.C. (Novo Império, Dinastia 18)"
+acervo: "The Metropolitan Museum of Art, Nova York · Rogers Fund, 1936"
+link: https://www.metmuseum.org/art/collection/search/548984
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/36.3.73_EGDP016118.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/548984
+material: "Pão"
+fontes: [acervo-met-egito-cotidiano]

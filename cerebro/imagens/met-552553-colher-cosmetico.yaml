@@ -1,0 +1,13 @@
+id: met-552553-colher-cosmetico
+titulo: "Colher de cosmético"
+titulo_original: "Cosmetic Spoon"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1580–1500 a.C. (Segundo Período Intermediário – Novo Império, Dinastias 17–18)"
+acervo: "The Metropolitan Museum of Art, Nova York · Rogers Fund, 1927"
+link: https://www.metmuseum.org/art/collection/search/552553
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/LC-27_3_614_EGDP034745.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/552553
+material: "Madeira"
+fontes: [acervo-met-egito]

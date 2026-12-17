@@ -1,0 +1,108 @@
+{
+  "slug": "egipcios",
+  "cultura": "Os egípcios",
+  "numero": "02",
+  "regiao": "África",
+  "chamada": "O rio, a escrita, os deuses e a eternidade, contados pelas próprias peças e por quem viu o Egito de fora. Cada frase traz a fonte ao lado.",
+  "destaque": "met-544442-esfinge-hatshepsut",
+  "aula_pecas": "09-cotidiano",
+  "pecas": [
+    "commons-pedra-de-roseta",
+    "met-544709-mascara-khonsu",
+    "met-550773-vaso-canopico-imseti",
+    "met-546338-escaravelho-ametista",
+    "met-590941-livro-dos-mortos-khamhor",
+    "met-552874-amuleto-ibis"
+  ],
+  "modulos": [
+    {
+      "n": "I",
+      "titulo": "O Nilo",
+      "descricao": "O rio que fez o Egito e o que os antigos diziam dele.",
+      "aulas": [
+        {
+          "id": "01-dadiva-do-nilo",
+          "titulo": "A dádiva do Nilo"
+        }
+      ]
+    },
+    {
+      "n": "II",
+      "titulo": "A escrita",
+      "descricao": "Hieróglifos, demótico e como foram decifrados.",
+      "aulas": [
+        {
+          "id": "02-hieroglifos",
+          "titulo": "Hieróglifos"
+        },
+        {
+          "id": "03-pedra-de-roseta",
+          "titulo": "A Pedra de Roseta e Champollion"
+        }
+      ]
+    },
+    {
+      "n": "III",
+      "titulo": "Deuses e mitos",
+      "descricao": "Ísis, Osíris e os animais sagrados.",
+      "aulas": [
+        {
+          "id": "04-isis-e-osiris",
+          "titulo": "Ísis e Osíris"
+        },
+        {
+          "id": "05-animais-sagrados",
+          "titulo": "Os animais sagrados"
+        }
+      ]
+    },
+    {
+      "n": "IV",
+      "titulo": "Morte e eternidade",
+      "descricao": "O corpo preparado para durar e o julgamento do coração.",
+      "aulas": [
+        {
+          "id": "06-mumificacao",
+          "titulo": "A mumificação"
+        },
+        {
+          "id": "07-pesagem-do-coracao",
+          "titulo": "A pesagem do coração"
+        }
+      ]
+    },
+    {
+      "n": "V",
+      "titulo": "Faraós e pirâmides",
+      "descricao": "Os reis e as tumbas que viraram montanha.",
+      "aulas": [
+        {
+          "id": "08-piramides",
+          "titulo": "As pirâmides"
+        }
+      ]
+    },
+    {
+      "n": "VI",
+      "titulo": "Cotidiano e arte",
+      "descricao": "O que as peças contam da vida de todo dia.",
+      "aulas": [
+        {
+          "id": "09-cotidiano",
+          "titulo": "A vida de todo dia"
+        }
+      ]
+    },
+    {
+      "n": "VII",
+      "titulo": "Visto de fora",
+      "descricao": "O Egito nos olhos de gregos e romanos.",
+      "aulas": [
+        {
+          "id": "10-egito-dos-gregos",
+          "titulo": "O Egito dos gregos"
+        }
+      ]
+    }
+  ]
+}

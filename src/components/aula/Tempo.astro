@@ -1,0 +1,39 @@
+---
+// Linha do tempo. Sem JavaScript: os marcos em lista, cada um com quando, título e texto.
+// Com JavaScript: os marcos viram riscos num fio; tocar num risco mostra o texto dele no painel.
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+import Pe from "./Pe.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "tempo" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  <div class="tempo" data-tempo>
+    <div class="tempo__fio" hidden>
+      {b.marcos.map((m, i) => (
+        <button class="tempo__marco" type="button" data-i={i} aria-pressed={String(i === 0)}>
+          <i aria-hidden="true"></i><span class="t-dado">{m.quando}</span>
+        </button>
+      ))}
+    </div>
+    {/* Painel único da versão com JavaScript: recebe o marco escolhido */}
+    <div class="tempo__painel tempo__painel--vivo" aria-live="polite" hidden></div>
+    <ol class="tempo__lista">
+      {b.marcos.map((m) => (
+        <li class="tempo__painel">
+          <span class="t-dado">{m.quando}</span>
+          <b class="t-titulo">{m.titulo}</b>
+          <p set:html={ctx.txt(m.texto)} />
+        </li>
+      ))}
+    </ol>
+  </div>
+  <Pe depois={b.depois} ctx={ctx} />
+</section>

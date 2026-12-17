@@ -1,0 +1,13 @@
+id: met-545453-papiro-meketre
+titulo: "Papiro de Meketre (carta)"
+titulo_original: "Meketre papyrus"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1981–1975 a.C. (Médio Império, Dinastia 12)"
+acervo: "The Metropolitan Museum of Art, Nova York · Rogers Fund and Edward S. Harkness Gift, 1922"
+link: https://www.metmuseum.org/art/collection/search/545453
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/22.3.524_3193.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/545453
+material: "Papiro, tinta"
+fontes: [acervo-met-egito-cotidiano]

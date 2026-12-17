@@ -1,0 +1,40 @@
+---
+// Palavras da aula, do glossário. Cada termo é um cartão com frente (a palavra, também em ogam) e verso
+// (a definição com fonte). Sem JavaScript, frente e verso aparecem juntos; com JavaScript, o cartão vira.
+import { ogam } from "../../lib/ogam.ts";
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+import Pe from "./Pe.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "termos" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+const termos = b.termos.flatMap((id) => {
+  const t = ctx.termo(id);
+  return t ? [t] : [];
+});
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  <ul class="termos">
+    {termos.map((t) => (
+      <li class="termo">
+        {/* A frente é um botão: é ele que vira o cartão (teclado e leitor de tela incluídos) */}
+        <button class="termo__frente" type="button" aria-expanded="false" disabled>
+          <span class="t-ogam" aria-hidden="true">{ogam(t.termo)}</span>
+          <b class="t-titulo">{t.termo}</b>
+          <span class="t-dado termo__dica" aria-hidden="true">toque para ver</span>
+        </button>
+        <div class="termo__verso">
+          <p set:html={ctx.txt(t.definicao)} />
+          <button class="termo__voltar t-dado" type="button" hidden>Voltar</button>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <Pe depois={b.depois} ctx={ctx} />
+</section>

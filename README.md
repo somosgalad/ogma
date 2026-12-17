@@ -5,7 +5,7 @@ informação aponta para a fonte de onde veio.**
 
 Começa pelos **celtas** e cresce uma cultura por vez.
 
-> Endereço: [ogma.galad.dev.br](https://ogma.galad.dev.br) · Situação: versão 1.0 no ar (v1.0.0) · próxima: fase 6, crescer (mais camadas e a próxima cultura, #18)
+> Endereço: [ogma.galad.dev.br](https://ogma.galad.dev.br) · Situação: versão 1.1 no ar (v1.1.0), identidade "O fio", celtas e egípcios · próxima: fase 6, crescer (mais camadas e a próxima cultura, #18)
 
 ## O que tem (ou terá) aqui
 

@@ -1,0 +1,100 @@
+/* Página de uma cultura (protótipo aprovado: prototipos/identidade/plataforma.html).
+   A barra, a marca, a lâmina e os botões vêm do ogma.css; aqui fica só o que é desta página. */
+
+/* overflow-x: clip corta o que passa da lateral (a grade de fundo, o fio que rola) sem criar rolagem nova */
+.tela { max-width: 1320px; margin: 0 auto; padding: 0 40px; overflow-x: clip; }
+
+/* ——— abertura da cultura ——— */
+.cultura__grade { position: absolute; inset: 0 -40px; z-index: -1; background-image: linear-gradient(rgba(156, 195, 220, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(156, 195, 220, 0.06) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 70% 45%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 45%, #000 10%, transparent 70%); }
+.cultura { position: relative; isolation: isolate; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: end; padding: 72px 0 40px; }
+.cultura h1 { font-size: clamp(56px, 10.5vw, 176px); margin: 18px 0 0; overflow-wrap: anywhere; }
+/* palavra comprida ("egípcios") num tamanho menor, para caber na coluna sem quebrar no meio */
+.cultura h1.titulo--medio, .cultura h1.titulo--longo { font-size: clamp(48px, 9vw, 150px); }
+.chamada { font-size: 20px; line-height: 1.45; max-width: 34ch; color: var(--gelo); margin: 28px 0 32px; font-stretch: 92%; }
+.chamada + .chamada { margin-top: -16px; }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.destaque { margin: 0; display: grid; gap: 14px; }
+.destaque .lamina { aspect-ratio: 4 / 3.3; }
+.destaque__info { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.destaque__info b { font-stretch: 110%; font-weight: 700; font-size: 18px; }
+.destaque__info a:hover b { color: var(--sinal); }
+.selo { position: absolute; z-index: 4; top: 22px; left: 22px; padding: 6px 10px; border-radius: 8px; background: var(--bronze); color: #231a0b; font-stretch: var(--estreito); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; }
+
+/* seletor de cultura: a atual ganha o fio embaixo */
+.culturas { display: flex; gap: 22px; margin-bottom: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.culturas a { color: var(--nevoa); padding-bottom: 6px; border-bottom: 1px solid transparent; }
+.culturas a:hover { color: var(--gelo); }
+.culturas a[aria-current="page"] { color: var(--gelo); border-bottom-color: var(--sinal); }
+
+/* ——— o fio do curso: trechos (módulos) e riscos (aulas) ——— */
+.trilha { position: relative; padding: 36px 0 64px; margin-bottom: 40px; }
+.trilha__linha { position: relative; display: flex; padding: 34px 0 10px; }
+.trilha__linha::before { content: ""; position: absolute; left: 0; right: 0; top: 78px; height: 1.5px; background: var(--risco); transform-origin: left; animation: crescerX 1.4s var(--mola) 0.2s both; }
+@keyframes crescerX { from { transform: scaleX(0); } }
+.trecho { flex: 1 1 0; display: grid; gap: 14px; padding: 0 14px; border-left: 1px dashed var(--risco); min-width: 0; }
+.trecho:first-child { border-left: 0; padding-left: 0; }
+.trecho__nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trecho__nome b { color: var(--gelo); font-weight: 700; margin-right: 4px; }
+.trecho__riscos { display: flex; gap: 22px; height: 64px; align-items: center; }
+.risco { display: grid; place-items: center; width: 26px; height: 64px; }
+/* --risco-forte: 3,4:1 sobre o fundo; o risco é um link e precisa ser visto (WCAG 1.4.11) */
+.risco i { width: 3px; height: 34px; border-radius: 2px; background: var(--risco-forte); transition: transform 0.35s var(--mola), background 0.2s; }
+.risco:hover i, .risco:focus-visible i { transform: scaleY(1.3); background: var(--gelo); }
+.risco[aria-disabled="true"] i { opacity: 0.35; }
+.dica { position: absolute; top: 150px; z-index: 5; width: 300px; padding: 16px; border-radius: var(--canto); background: var(--placa); box-shadow: 0 18px 40px rgba(20, 26, 31, 0.45), inset 0 0 0 1px var(--risco); opacity: 0; transform: translateY(6px); transition: opacity 0.2s, transform 0.25s var(--mola); pointer-events: none; }
+.dica.aberta { opacity: 1; transform: none; }
+.dica b { display: block; font-stretch: 110%; font-size: 18px; margin: 6px 0 8px; }
+.dica p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--nevoa); }
+
+/* ——— módulos e aulas ——— */
+.secao-cabeca { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--risco); }
+.secao-cabeca h2 { font-size: 40px; margin: 0; }
+.secao-cabeca a:hover { color: var(--gelo); }
+.modulos { margin: 0 0 96px; }
+.modulo { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 40px 0; border-bottom: 1px solid var(--risco); }
+.modulo__cabeca { display: flex; gap: 18px; align-items: flex-start; position: sticky; top: 100px; align-self: start; }
+.modulo__n { font-size: 64px; color: var(--sinal); min-width: 1.4em; }
+.modulo__cabeca h3 { font-size: 26px; margin: 6px 0 8px; }
+.modulo__cabeca p { margin: 0; color: var(--nevoa); font-size: 15px; line-height: 1.5; }
+.aulas { list-style: none; margin: 0; padding: 0; }
+.aulas li:last-child .aula { border-bottom: 0; }
+/* minmax(0, …): o ogam longo não empurra a coluna da descrição */
+.aula { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1fr) 130px; gap: 28px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--risco); }
+.aula[aria-disabled="true"] { opacity: 0.45; }
+.aula__n { font-family: var(--mono); font-size: 13px; color: var(--nevoa); }
+.aula__nome { display: block; font-stretch: var(--largo); font-weight: 700; font-size: 26px; line-height: 1.05; transition: transform 0.35s var(--mola); }
+.aula__codigo { display: block; font-family: var(--ogam); font-size: 18px; color: var(--risco); margin-top: 8px; transition: color 0.3s; white-space: nowrap; overflow: hidden; }
+.aula__resumo { margin: 0; color: var(--nevoa); font-size: 15px; line-height: 1.5; transition: opacity 0.3s; }
+.aula__meta { text-align: right; display: grid; gap: 6px; justify-items: end; }
+.aula__foto { position: absolute; right: 150px; top: 50%; width: 150px; height: 104px; transform: translateY(-50%) scale(0.92); opacity: 0; transition: opacity 0.3s, transform 0.4s var(--mola); pointer-events: none; z-index: 2; }
+a.aula:hover .aula__nome, a.aula:focus-visible .aula__nome { transform: translateX(8px); }
+a.aula:hover .aula__codigo, a.aula:focus-visible .aula__codigo { color: var(--sinal); }
+a.aula:hover .aula__foto { opacity: 1; transform: translateY(-50%) scale(1); }
+a.aula:hover .aula__resumo { opacity: 0; }
+
+/* ——— vitrine de peças (larguras diferentes, como numa vitrine) ——— */
+.pecas { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr 1fr; grid-auto-rows: 220px; gap: 12px; margin: 24px 0 120px; }
+.pecas .lamina:nth-child(1) { grid-row: span 2; }
+.pecas .lamina:nth-child(4) { grid-column: span 2; }
+.peca__legenda { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 28px 14px 12px; background: linear-gradient(transparent, rgba(30, 37, 42, 0.85)); display: flex; justify-content: space-between; gap: 12px; align-items: end; }
+.peca__legenda b { font-stretch: 105%; font-size: 15px; }
+
+@media (max-width: 960px) {
+  .tela { padding: 0 20px; }
+  .cultura { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+  .modulo { grid-template-columns: minmax(0, 1fr); gap: 16px; } .modulo__cabeca { position: static; }
+  /* A trilha quebra em linhas (antes rolava de lado e os módulos III a VI ficavam fora da vista, com a
+     barra de rolagem escondida no Mac). Cada trecho ganha o próprio pedaço de fio, já que o fio comprido
+     de cima não acompanha a quebra. */
+  .trilha__linha { flex-wrap: wrap; row-gap: 28px; padding-top: 10px; }
+  .trilha__linha::before { display: none; }
+  .trecho { flex: 1 1 160px; }
+  .trecho:nth-child(n) { border-left: 0; padding-left: 0; }
+  .trecho__nome { font-size: 10px; white-space: normal; }
+  .trecho__riscos { position: relative; }
+  .trecho__riscos::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--risco); transform-origin: left; animation: crescerX 1.4s var(--mola) 0.2s both; }
+  .risco { position: relative; } /* o risco fica por cima do pedaço de fio */
+  .aula { grid-template-columns: 40px minmax(0, 1fr); } .aula__nome { overflow-wrap: anywhere; } .aula__resumo, .aula__meta, .aula__foto { display: none; }
+  .pecas { grid-template-columns: 1fr 1fr; } .pecas .lamina:nth-child(1) { grid-row: auto; } .pecas .lamina:nth-child(4) { grid-column: auto; }
+}

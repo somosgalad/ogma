@@ -1,0 +1,15 @@
+---
+// Cabeça de um bloco de seção: rótulo numerado ("03 · Quem fala"), título e texto de entrada.
+// O título sai em português no HTML; o script da aula faz ele "nascer" em ogam e decifrar quando aparece.
+import type { Contexto } from "../../lib/contexto.ts";
+
+interface Props {
+  b: { rotulo?: string; titulo?: string; lead?: string };
+  numero: number; // posição entre os blocos que têm rótulo (calculada na página da aula)
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+---
+{b.rotulo && <span class="t-rotulo">{String(numero).padStart(2, "0")} · {b.rotulo}</span>}
+{b.titulo && <h2 class="t-titulo decifra" data-texto={b.titulo}>{b.titulo}</h2>}
+{b.lead && <p class="lead" set:html={ctx.txt(b.lead)} />}

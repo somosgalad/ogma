@@ -1,0 +1,89 @@
+{
+  "id": "08-celtas-pela-europa",
+  "titulo": "Celtas pela Europa",
+  "resumo": "Gália, vale do Pó, Britânia, Hispânia: onde os autores antigos põem os celtas, e o que as peças de cada lugar mostram.",
+  "minutos": 8,
+  "aula_cerebro": null,
+  "peca_capa": "commons-capacete-ciumesti",
+  "aprofundar": { "id": "5tzi_J8XDXI", "titulo": "Full History of the Ancient Britons: Origins to Post Rome", "canal": "Kings and Generals", "inscritos": "4,23 mi", "duracao": "2 h 20 min", "idioma": "em inglês",
+    "nota": "Canal grande de história, com mapas animados. O título promete a história dos antigos bretões, das origens ao fim de Roma na ilha. É narrativa geral, não fonte." },
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-capacete-ciumesti",
+      "frase": "Um nome, muitos lugares. Cada autor antigo desenhava o mapa dos celtas de um jeito.",
+      "fatos": [ { "n": "225 a.C.", "rotulo": "celtas contra Roma em Télamon, na Itália" }, { "n": "3", "rotulo": "partes da Gália, segundo César" }, { "n": "8", "rotulo": "autores antigos nesta aula" } ],
+      "legenda": "Capacete do chefe guerreiro de Ciumești, da segunda metade do séc. III a.C. ao começo do II a.C., segundo a ficha. Hoje no Museu Nacional de História da Romênia, em Bucareste." },
+
+    { "tipo": "baralho", "rotulo": "O mapa", "titulo": "Onde cada um os põe",
+      "lead": "Passe as cartas. Cada autor olha de um lugar e de uma época, e o mapa muda junto.",
+      "cartas": [
+        { "nome": "Heródoto", "ano": "c. 430 a.C.", "de": -430, "cita": { "fonte": "herodoto-historias", "lugar": "II.33" },
+          "diz": "Perto da nascente do Danúbio e além das Colunas de Héracles, vizinhos do povo mais a oeste da Europa.",
+          "quem": "Grego que escrevia sobre os povos do mundo conhecido.", "repare": "Localização vaga e de segunda mão." },
+        { "nome": "Políbio", "ano": "séc. II a.C.", "de": -200, "ate": -101, "cita": { "fonte": "polibio-historias", "lugar": "II.17.9-12" },
+          "diz": "No vale do Pó, norte da Itália: aldeias sem muralhas, guerra e lavoura, riqueza em rebanhos e ouro.",
+          "quem": "Grego que viveu em Roma e contou a subida dos romanos.", "repare": "Fala dos celtas da Itália, não de todos." },
+        { "nome": "César", "ano": "c. 50 a.C.", "de": -58, "ate": -50, "cita": { "fonte": "cesar-guerra-galica", "lugar": "I.1" },
+          "diz": "Numa das três partes da Gália, ao lado de belgas e aquitanos.",
+          "quem": "General romano que conquistou a Gália.", "repare": "Para ele, celta é um povo da Gália, não da Europa toda." },
+        { "nome": "Diodoro", "ano": "séc. I a.C.", "de": -100, "ate": -1, "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "V.32.1" },
+          "diz": "Acima de Massália, junto aos Alpes e de cá dos Pirineus. Mais ao norte, até a Cítia, ele já fala em gálatas.",
+          "quem": "Grego da Sicília, autor de uma história universal.", "repare": "Os romanos, diz ele, chamavam todos de gálatas." },
+        { "nome": "Tácito", "ano": "98 d.C.", "de": 98, "cita": { "fonte": "tacito-agricola", "lugar": "XI" }, "peca": "commons-capacete-waterloo",
+          "diz": "Na Britânia, os mais próximos dos gauleses se parecem com eles, e a língua não é muito diferente.",
+          "quem": "Historiador romano, genro do governador da Britânia.", "repare": "Ele diz \"gauleses\", não \"celtas\". Na foto, um capacete achado no rio Tâmisa." },
+        { "nome": "Amiano", "ano": "séc. IV d.C.", "de": 300, "ate": 399, "cita": { "fonte": "amiano-historias", "lugar": "XV.9.4" },
+          "diz": "Os druidas contavam que parte dos gauleses era nativa e parte viera das ilhas mais remotas e de além do Reno, expulsa por guerras e pelo mar.",
+          "quem": "Oficial romano que segue um autor mais antigo, Timágenes.", "repare": "É tradição atribuída aos druidas, contada séculos depois. Não é fato verificado." }
+      ] },
+
+    { "tipo": "abas", "rotulo": "Quatro lugares", "titulo": "Escolha uma região", "inicial": 0,
+      "lead": "O que o cérebro do Ogma tem sobre cada lugar. Toque em cada um.",
+      "abas": [
+        { "nome": "Gália", "texto": "Belgas, aquitanos e celtas, diferentes na língua, nos costumes e nas leis, segundo César [[fonte:cesar-guerra-galica, I.1]].", "extra": "Gatt e Portela dizem que as escavações mostram traços comuns entre as tribos da Gália [[fonte:gatt-portela-bello-gallico, PDF p. 8]]." },
+        { "nome": "Vale do Pó", "texto": "Políbio descreve aldeias sem muralhas, camas de palha, carne, rebanhos e ouro. Manda quem tem mais acompanhantes [[fonte:polibio-historias, II.17.9-12]].", "extra": "Ele diz que não conheciam \"nenhuma ciência nem arte\". É juízo de um grego [[fonte:polibio-historias, II.17.9-12]]." },
+        { "nome": "Britânia", "texto": "Tácito acha \"crível\" que os gauleses tenham ocupado a ilha. É palpite dele [[fonte:tacito-agricola, XI]].", "extra": "César relata a crença de que a doutrina dos druidas nasceu na Britânia [[fonte:cesar-guerra-galica, VI.13]]. Plínio diz que a ilha ainda a praticava no tempo dele [[fonte:plinio-historia-natural, XXX.13]]." },
+        { "nome": "Hispânia", "texto": "Editores de um dossiê sobre celtas e germanos tratam os lusitanos como uma das populações celtas de Portugal e Espanha [[fonte:zierer-baccega-celtas-germanos, p. 5]].", "extra": "Num castro da Idade do Ferro em Leão, na Espanha, achou-se um cordeiro enterrado dentro de uma casa, com marcas lidas como de sacrifício [[fonte:tenreiro-moya-hispania-celtica, p. 660]]." }
+      ],
+      "depois": "Repare: nesta aba, o rótulo \"celtas\" para a Hispânia vem de estudiosos de hoje, não de um autor antigo [[fonte:zierer-baccega-celtas-germanos, p. 5]]." },
+
+    { "tipo": "numero", "valor": 225, "unidade": "a.C.",
+      "texto": "é o ano da batalha de Télamon, na Itália. Do lado celta, Políbio conta gesatas vindos dos Alpes, ínsubres e boios [[fonte:polibio-historias, II.28.3-8]]. Ele escreve cerca de setenta anos depois." },
+
+    { "tipo": "cena", "rotulo": "Télamon", "titulo": "O barulho",
+      "citacao": "Era incontável o número de tocadores de trompa e de trombeta, e, como o exército inteiro cantava junto o grito de guerra, levantava-se um clamor tão grande que pareciam soltar a voz também os lugares vizinhos.",
+      "paragrafos": [ "Na frente, os gesatas tiraram a roupa e lutaram nus, só com as armas. Ínsubres e boios ficaram de bragas e capa [[fonte:polibio-historias, II.28.3-8]].",
+                      "Nas primeiras fileiras, colares e braceletes de ouro. Os romanos tinham cercado o inimigo, mas se assustaram com o adorno e com o barulho [[fonte:polibio-historias, II.29.5-8]]." ],
+      "nota": "É o relato de um grego, contado do lado romano, cerca de setenta anos depois da batalha." },
+
+    { "tipo": "repare",
+      "texto": "Repare no motivo que Políbio dá para os gesatas lutarem nus: \"amor à glória\" e os espinheiros que prenderiam a roupa. A explicação é dele, não dos gesatas [[fonte:polibio-historias, II.28.3-8]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Os celtas na Itália e na Grécia",
+      "id": "leZH41r0fY4", "canal": "Kings and Generals", "inscritos": "4,23 mi", "duracao": "22 min", "idioma": "em inglês",
+      "nota": "Canal grande de história militar, com mapas animados. O título fala dos exércitos celtas contra Roma e contra a Grécia. É narrativa geral: confira com as fontes desta aula." },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "Da Hispânia à Romênia",
+      "lead": "Peças achadas ou guardadas em vários cantos da Europa. A ficha diz data, material e museu, e nada além disso.",
+      "pecas": ["commons-verraco-avila", "commons-fibulas-cavalinho", "commons-capacete-ciumesti", "commons-capacete-waterloo", "commons-escudo-battersea", "commons-carnyx-tintignac", "commons-trompa-loughnashade", "met-464811-moeda-parisii", "met-464966-moeda-suessiones", "met-464911-moeda-senones"] },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "Moravam em aldeias sem muralhas.", "opcoes": ["César", "Políbio", "Tácito"], "certa": "Políbio",
+          "porque": "É Políbio, sobre os celtas do vale do Pó [[fonte:polibio-historias, II.17.9-12]]." },
+        { "frase": "Os romanos chamam todos esses povos de gálatas.", "opcoes": ["Diodoro", "Heródoto", "Políbio"], "certa": "Diodoro",
+          "porque": "É Diodoro, que separa celtas de gálatas e avisa que os romanos não faziam essa diferença [[fonte:diodoro-biblioteca-historica, V.32.1]]." },
+        { "frase": "Na língua deles se chamam celtas, na nossa gauleses.", "opcoes": ["Tácito", "Amiano", "César"], "certa": "César",
+          "porque": "É César, na abertura da Guerra da Gália [[fonte:cesar-guerra-galica, I.1]]." }
+      ] },
+
+    { "tipo": "curiosidade", "peca": "met-464904-torque-204",
+      "texto": "Lívio conta que o romano Tito Mânlio venceu um gaulês em duelo, tirou dele o torque e o pôs no próprio pescoço. Daí viria o sobrenome Torquato [[fonte:tito-livio-ab-urbe-condita, VII.10.7-13]]. É história romana contada séculos depois. O torque da foto é do Met, séc. IV–III a.C., e não é o do duelo." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "Vieram de fora? O que mudou", "botao": "Ver o que se diz hoje", "voltar": "Voltar para Tácito",
+      "antes": { "rotulo": "Tácito, 98 d.C.", "texto": "É \"crível\" que os gauleses tenham ocupado a Britânia [[fonte:tacito-agricola, XI]]. Ideia de gente que chega e ocupa." },
+      "agora": { "rotulo": "Estudiosas hoje", "texto": "Segundo Tacla e Johnston, a arqueologia desmontou o velho \"mundo celta\" e hoje ninguém mais acredita nas teorias de que os celtas se espalharam por invasões [[fonte:tacla-johnston-estudos-celticos, p. 615]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["celtas", "galia", "galatas", "gesatas", "torque"] }
+  ]
+}

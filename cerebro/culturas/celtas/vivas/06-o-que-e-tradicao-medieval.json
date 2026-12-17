@@ -1,0 +1,93 @@
+{
+  "id": "06-o-que-e-tradicao-medieval",
+  "titulo": "O que é tradição medieval",
+  "resumo": "Os textos irlandeses e galeses são muito mais tardios que os celtas antigos e não valem como retrato direto deles.",
+  "minutos": 8,
+  "aula_cerebro": "06-o-que-e-tradicao-medieval",
+  "peca_capa": "commons-trompa-loughnashade",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-trompa-loughnashade",
+      "frase": "Heróis, druidas e deuses do mar: as histórias irlandesas e galesas parecem uma janela para os celtas. Só que foram escritas muito depois.",
+      "fatos": [ { "n": "XIV", "rotulo": "século dos livros de Hergest e de Ballymote" }, { "n": "~1.500", "rotulo": "anos entre os celtas antigos e o Livro de Hergest" }, { "n": "6", "rotulo": "textos medievais nesta aula" } ],
+      "legenda": "Trompa de Loughnashade, achada num lago perto de Armagh, na Irlanda, datada do séc. I a.C. Os textos desta aula foram escritos muitos séculos depois de objetos como ela." },
+
+    { "tipo": "tempo", "rotulo": "A distância", "titulo": "Do que os antigos viram ao que os monges copiaram",
+      "lead": "Toque em cada marco. Repare no salto entre os autores antigos e os manuscritos medievais.",
+      "marcos": [
+        { "quando": "c. 50 a.C.", "titulo": "César escreve", "texto": "Um romano descreve os druidas da Gália e diz que eles não escreviam a doutrina [[fonte:cesar-guerra-galica, VI.14]]." },
+        { "quando": "c. 77 d.C.", "titulo": "Plínio e o visco", "texto": "Plínio conta o rito do visco no carvalho. É autor antigo, mas estrangeiro, e não diz ter visto o rito [[fonte:plinio-historia-natural, XVI.249-251]]." },
+        { "quando": "séc. VII", "titulo": "A Viagem de Bran, segundo Meyer", "texto": "O editor Kuno Meyer acha que o original foi escrito no século VII. É opinião dele, não fato comprovado por manuscrito [[fonte:imram-brain-meyer-1895, Introdução (Meyer, p. xvi)]]." },
+        { "quando": "séc. X", "titulo": "Uma cópia", "texto": "Ainda segundo Meyer, desse original se fez uma cópia em algum momento do século X [[fonte:imram-brain-meyer-1895, Introdução (Meyer, p. xvi)]]." },
+        { "quando": "séc. XIV", "titulo": "Livro Vermelho de Hergest", "texto": "Manuscrito galês com prosa e verso, onde estão contos como os do Mabinogion [[fonte:mabinogion-guest-1849, Introdução (edição de 1906)]]." },
+        { "quando": "séc. XIV", "titulo": "Livro de Ballymote", "texto": "Manuscrito irlandês onde foi copiado o tratado do ogam [[fonte:auraicept-na-neces-calder-1917, Lista de manuscritos (Calder, introdução)]]." },
+        { "quando": "1849 a 1938", "titulo": "As traduções inglesas", "texto": "Editores como Charlotte Guest (Mabinogion) e Macalister (Lebor Gabála Érenn) põem esses textos em inglês. É por essas edições que o Ogma os lê [[fonte:mabinogion-guest-1849, Introdução (edição de 1906)]] [[fonte:lebor-gabala-erenn-macalister-1938, Primeira Redação, § 10 (Macalister, vol. I, c. p. 22; trecho curto, obra protegida)]]." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "Até a data mais antiga desta lista, o século VII da Viagem de Bran, é palpite do editor. O manuscrito que existe é bem mais tardio [[fonte:imram-brain-meyer-1895, Introdução (Meyer, p. xvi)]]." },
+
+    { "tipo": "baralho", "rotulo": "Os textos", "titulo": "Seis textos medievais",
+      "lead": "Passe as cartas. Cada uma é um texto da Irlanda ou de Gales, e cada uma tem um limite.",
+      "cartas": [
+        { "nome": "Glossário de Cormac", "cita": { "fonte": "sanas-chormaic-stokes-1868", "lugar": "Belltaine (Stokes, p. 19)" },
+          "diz": "Explica Belltaine, \"1º de maio\", como bil-tene, \"fogo de sorte\": dois fogos que os druidas faziam com grandes encantamentos.",
+          "quem": "Um glossarista cristão, séculos depois.", "repare": "É explicação de dicionário medieval, não relato de alguém que viu." },
+        { "nome": "Viagem de Bran", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§ 3 (Meyer, p. 4)" },
+          "diz": "Uma mulher traz a Bran \"um ramo de macieira de Emain\", com ramos de prata branca e flores de cristal.",
+          "quem": "Poema irlandês, editado por Kuno Meyer em 1895.", "repare": "Mostra a imagem medieval do Outromundo, não uma crença antiga comprovada." },
+        { "nome": "Segunda Batalha de Mag Tuired", "cita": { "fonte": "cath-maige-tuired-stokes-1891", "lugar": "§ 25 (Revue Celtique 12, p. 65)" },
+          "diz": "Os campeões são postos a serviço do rei: Ogma carrega lenha, e o Dagda constrói um forte.",
+          "quem": "Narrativa irlandesa, editada por Whitley Stokes em 1891.", "repare": "Ogma e o Dagda aparecem como personagens, não como deuses cultuados." },
+        { "nome": "Livro das Invasões", "cita": { "fonte": "lebor-gabala-erenn-macalister-1938", "lugar": "Primeira Redação, § 10 (Macalister, vol. I, c. p. 22; trecho curto, obra protegida)" },
+          "diz": "Põe os Túatha Dé Danann na descendência de Nemed, junto com os Gaileoin, os Fir Domnann e os Fir Bolg.",
+          "quem": "Um compilador medieval, montando uma genealogia bíblica da Irlanda.", "repare": "É tradição, não prova de história antiga." },
+        { "nome": "Táin Bó Cúailnge", "cita": { "fonte": "tain-bo-cuailnge-dunn-1914", "lugar": "A Predição (Dunn, pp. 12-13)" },
+          "diz": "A rainha Medb consulta seu druida antes da marcha. Ele responde: \"Quem não vier, tu mesma virás.\"",
+          "quem": "Épico irlandês, traduzido por Joseph Dunn em 1914.", "repare": "O druida adivinho da história não prova a prática antiga." },
+        { "nome": "Mabinogion", "cita": { "fonte": "mabinogion-guest-1849", "lugar": "Math, filho de Mathonwy (edição de 1906, p. 74)" },
+          "diz": "Com flores do carvalho, da giesta e da ulmária, fazem uma donzela e a batizam com o nome de Blodeuwedd.",
+          "quem": "Contos galeses, traduzidos por Charlotte Guest.", "repare": "O \"batismo\" já mostra o verniz cristão da história." }
+      ] },
+
+    { "tipo": "numero", "valor": 1500, "antes": "cerca de", "unidade": "anos",
+      "texto": "separam os celtas antigos do Livro Vermelho de Hergest, manuscrito galês do século XIV [[fonte:mabinogion-guest-1849, Introdução (edição de 1906)]]." },
+
+    { "tipo": "abas", "rotulo": "Compare", "titulo": "O carvalho em duas fontes", "inicial": 0,
+      "lead": "O carvalho aparece num autor antigo e num conto medieval. Toque e compare quem fala.",
+      "abas": [
+        { "nome": "Plínio", "texto": "Para os druidas, diz Plínio, nada é mais sagrado que o visco e o carvalho onde ele nasce [[fonte:plinio-historia-natural, XVI.249-251]].",
+          "extra": "É autor antigo, mas estrangeiro, e não diz ter visto o rito [[fonte:plinio-historia-natural, XVI.249-251]]." },
+        { "nome": "Mabinogion", "texto": "No conto de Math, filho de Mathonwy, flores do carvalho entram na donzela feita de flores, Blodeuwedd [[fonte:mabinogion-guest-1849, Math, filho de Mathonwy (edição de 1906, p. 74)]].",
+          "extra": "É texto medieval e fala em batismo. Não prova crença antiga no carvalho [[fonte:mabinogion-guest-1849, Math, filho de Mathonwy (edição de 1906, p. 74)]]." },
+        { "nome": "Arqueologia", "texto": "Raimund Karl diz que o estudo dos celtas dificilmente pode se apoiar nos autores clássicos e se baseia principalmente na arqueologia [[fonte:karl-celtas-antiguidade, Abstract]].",
+          "extra": "Se nem os autores antigos bastam, um conto medieval basta menos ainda. Essa é a regra do Ogma, a partir do que Karl diz." }
+      ] },
+
+    { "tipo": "quiz", "rotulo": "De onde vem?", "titulo": "Adivinhe o texto",
+      "perguntas": [
+        { "frase": "Um ramo de macieira de Emain eu trago.", "opcoes": ["Mabinogion", "Viagem de Bran", "César"], "certa": "Viagem de Bran",
+          "porque": "É a Viagem de Bran, poema irlandês medieval [[fonte:imram-brain-meyer-1895, § 3 (Meyer, p. 4)]]." },
+        { "frase": "Quem não vier, tu mesma virás.", "opcoes": ["Táin Bó Cúailnge", "Plínio", "Glossário de Cormac"], "certa": "Táin Bó Cúailnge",
+          "porque": "É o druida da rainha Medb, na Táin Bó Cúailnge. Narrativa medieval, não prova da prática antiga [[fonte:tain-bo-cuailnge-dunn-1914, A Predição (Dunn, pp. 12-13)]]." },
+        { "frase": "Já temos um campeão, Ogma, filho de Ethliu.", "opcoes": ["Livro das Invasões", "Mabinogion", "Segunda Batalha de Mag Tuired"], "certa": "Segunda Batalha de Mag Tuired",
+          "porque": "É o porteiro da corte, na Segunda Batalha de Mag Tuired [[fonte:cath-maige-tuired-stokes-1891, § 59 (Revue Celtique 12, p. 77)]]." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "Glossário de Cormac", "titulo": "Os dois fogos",
+      "citacao": "Belltaine, \"1º de maio\", isto é, bil-tene, \"fogo de sorte\": dois fogos que os druidas faziam com grandes encantamentos, e levavam o gado a esses fogos como proteção contra as doenças de cada ano.",
+      "paragrafos": [ "Quem explica a palavra é um glossarista medieval, não alguém que viu o rito [[fonte:sanas-chormaic-stokes-1868, Belltaine (Stokes, p. 19)]].",
+                      "É tradição, e não prova o rito na Antiguidade [[fonte:sanas-chormaic-stokes-1868, Belltaine (Stokes, p. 19)]]." ],
+      "nota": "Explicação de um glossário irlandês medieval, editado por Whitley Stokes em 1868." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "Janela ou espelho?", "botao": "Ver o que se diz hoje", "voltar": "Voltar para a ideia antiga",
+      "antes": { "rotulo": "A ideia antiga", "texto": "A Irlanda antiga seria uma \"janela para a Idade do Ferro\", com costumes pagãos que sobreviveram inalterados por milênios [[fonte:tacla-johnston-estudos-celticos, p. 615 (Irlanda)]]." },
+      "agora": { "rotulo": "Estudiosos hoje", "texto": "Tacla e Johnston dizem que os estudiosos não acreditam mais nisso [[fonte:tacla-johnston-estudos-celticos, p. 615 (Irlanda)]]. Para as autoras, os textos irlandeses medievais não podem ser lidos como retrato direto dos celtas da Idade do Ferro." } },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "A Irlanda antes dos manuscritos",
+      "lead": "Objetos e pedras achados na Irlanda. Escolha um na tira e veja a ficha. Nenhuma ficha liga a peça a um texto medieval.",
+      "pecas": ["commons-trompa-loughnashade", "commons-pedra-turoe", "commons-pedra-ogam-tullaherin", "commons-barco-broighter"] },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["beltaine", "tuatha-de-danann", "manannan", "ogma", "ogam", "druida", "carvalho", "visco"] }
+  ]
+}

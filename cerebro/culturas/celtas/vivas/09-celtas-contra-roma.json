@@ -1,0 +1,81 @@
+{
+  "id": "09-celtas-contra-roma",
+  "titulo": "Celtas contra Roma",
+  "resumo": "Télamon, o duelo de Torquato e o fim dos druidas, contados por quem estava do lado de Roma.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "commons-grande-torque-snettisham",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-grande-torque-snettisham",
+      "frase": "Dos celtas em guerra com Roma, só temos o relato de quem lutava do outro lado.",
+      "fatos": [ { "n": "225 a.C.", "rotulo": "batalha de Télamon, na Itália" }, { "n": "1", "rotulo": "colar que virou sobrenome romano" }, { "n": "2", "rotulo": "imperadores apontados como quem acabou com os druidas" } ],
+      "legenda": "Grande Torque de Snettisham, enterrado por volta de 100 a.C., hoje no Museu Britânico. Não é o colar de nenhuma das histórias desta aula." },
+
+    { "tipo": "tempo", "rotulo": "Linha do tempo", "titulo": "Três séculos de choque, contados por Roma",
+      "lead": "Toque em cada data. Repare que quem escreve quase sempre vem bem depois do que conta.",
+      "marcos": [
+        { "quando": "225 a.C.", "titulo": "Télamon", "texto": "Celtas e romanos se enfrentam em Télamon, na Itália. Do lado celta, os gesatas, vindos dos Alpes [[fonte:polibio-historias, II.28.3-8]]." },
+        { "quando": "séc. II a.C.", "titulo": "Políbio escreve", "texto": "O grego Políbio conta a batalha, cerca de setenta anos depois dela [[fonte:polibio-historias, II.28.3-8]]." },
+        { "quando": "c. 50 a.C.", "titulo": "César na Gália", "texto": "César escreve a Guerra da Gália, dividindo a região em três povos: belgas, aquitanos e celtas [[fonte:cesar-guerra-galica, I.1]]." },
+        { "quando": "c. 27 a.C. – 17 d.C.", "titulo": "Lívio e o duelo", "texto": "Lívio conta o duelo de Tito Mânlio com um gaulês, mais de três séculos depois do fato [[fonte:tito-livio-ab-urbe-condita, VII.10.7-13]]." },
+        { "quando": "41–54 d.C.", "titulo": "Cláudio", "texto": "Segundo Suetônio, o imperador Cláudio aboliu de vez a religião dos druidas na Gália [[fonte:suetonio-claudio, Cláudio 25.5]]." },
+        { "quando": "c. 77 d.C.", "titulo": "Plínio discorda", "texto": "Plínio atribui a supressão dos druidas ao principado de Tibério, e diz que a Britânia ainda praticava essa \"arte\" [[fonte:plinio-historia-natural, XXX.13]]." },
+        { "quando": "c. 115 d.C.", "titulo": "Tácito e Mona", "texto": "Tácito narra o ataque romano à ilha de Mona e o corte dos bosques sagrados [[fonte:tacito-anais, XIV.29]] [[fonte:tacito-anais, XIV.30]]." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "Télamon, 225 a.C.", "titulo": "O barulho",
+      "citacao": "Era incontável o número de tocadores de trompa e de trombeta, e, como o exército inteiro cantava junto o grito de guerra, levantava-se um clamor tão grande que pareciam soltar a voz não só as trombetas e as tropas, mas também os lugares vizinhos, ecoando.",
+      "paragrafos": [ "Políbio conta que os gesatas tiraram a roupa e se puseram nus, só com as armas, na frente do exército. Ínsubres e boios lutavam de bragas e capas leves [[fonte:polibio-historias, II.28.3-8]]. Nas primeiras fileiras, todos usavam colares e braceletes de ouro [[fonte:polibio-historias, II.29.5-8]].",
+                      "No corpo a corpo, o cônsul romano Caio caiu, e a cabeça dele foi levada aos reis dos celtas [[fonte:polibio-historias, II.28.10]]." ],
+      "nota": "Relato de Políbio, grego, contado do lado romano, cerca de setenta anos depois da batalha." },
+
+    { "tipo": "repare",
+      "texto": "Por que os gesatas lutaram nus? Políbio dá dois motivos: amor à glória e os espinheiros, que prenderiam as roupas. Os motivos são explicação dele, não dos gesatas [[fonte:polibio-historias, II.28.3-8]]." },
+
+    { "tipo": "numero", "valor": 70, "antes": "cerca de", "unidade": "anos",
+      "texto": "separam Télamon do texto de Políbio, a única fonte da batalha no Ogma [[fonte:polibio-historias, II.28.3-8]]. E ele ainda diz \"reis\", no plural, para quem recebeu a cabeça do cônsul; a tradução inglesa mais conhecida troca por \"rei\" [[fonte:polibio-historias, II.28.10]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "Um duelo", "titulo": "Como Mânlio virou Torquato",
+      "lead": "Tito Lívio conta um duelo entre um romano e um gaulês. Passe as etapas como ele conta, e veja no fim o limite da história.",
+      "cartas": [
+        { "nome": "Os dois", "cita": { "fonte": "tito-livio-ab-urbe-condita", "lugar": "VII.10.7-13" }, "repare": "É assim que Lívio conta. Passe até o fim.",
+          "diz": "O gaulês tem corpo enorme, roupa de várias cores e armas pintadas e cinzeladas a ouro. O romano tem estatura média e armas mais práticas que vistosas." },
+        { "nome": "O colar", "cita": { "fonte": "tito-livio-ab-urbe-condita", "lugar": "VII.10.7-13" }, "repare": "É assim que Lívio conta. Passe até o fim.",
+          "diz": "Mânlio vence. Do caído, tira só um torque, um colar, e o põe, respingado de sangue, no próprio pescoço." },
+        { "nome": "Os dois exércitos", "cita": { "fonte": "tito-livio-ab-urbe-condita", "lugar": "VII.10.7-13" }, "repare": "É assim que Lívio conta. Passe até o fim.",
+          "diz": "Pavor e admiração deixam os gauleses parados. Os romanos saem do posto e levam o vencedor ao ditador, com louvores." },
+        { "nome": "O apelido", "cita": { "fonte": "tito-livio-ab-urbe-condita", "lugar": "VII.10.7-13" }, "repare": "É assim que Lívio conta. Passe até o fim.",
+          "diz": "Entre gracejos de soldado, em versos toscos, ouve-se o nome Torquato. Vira honra da família, até para os descendentes." },
+        { "nome": "O que Lívio admite", "final": true, "cita": { "fonte": "tito-livio-ab-urbe-condita", "lugar": "VII.10.7-13" }, "repare": "É tradição romana, não relato de testemunha.",
+          "diz": "O duelo aconteceu mais de três séculos antes de Lívio. Ele segue relatos mais velhos, e a história serve para explicar o nome de uma família romana." }
+      ] },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Télamon, em mapa animado",
+      "id": "inx2K3640Cw", "canal": "Kings and Generals", "inscritos": "4,23 mi", "duracao": "22 min", "idioma": "em inglês",
+      "nota": "Canal de documentários animados de história militar. Reconstrói a batalha com mapas; compare com o que Políbio diz e não diz." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "Jogaram fora essas roupas e se puseram nus, só com as armas.", "opcoes": ["César", "Políbio", "Lívio"], "certa": "Políbio",
+          "porque": "Políbio, sobre os gesatas em Télamon [[fonte:polibio-historias, II.28.3-8]]." },
+        { "frase": "Respingado de sangue, pôs em volta do próprio pescoço.", "opcoes": ["Lívio", "Tácito", "Políbio"], "certa": "Lívio",
+          "porque": "Lívio, sobre o torque que Tito Mânlio tirou do gaulês vencido [[fonte:tito-livio-ab-urbe-condita, VII.10.7-13]]." },
+        { "frase": "Aboliu por completo a religião dos druidas entre os gauleses.", "opcoes": ["Plínio", "Suetônio", "Tácito"], "certa": "Suetônio",
+          "porque": "Suetônio, sobre o imperador Cláudio [[fonte:suetonio-claudio, Cláudio 25.5]]." }
+      ] },
+
+    { "tipo": "curiosidade", "peca": "commons-torque-vix",
+      "texto": "Políbio chama os colares de ouro de Télamon de maniákai e não descreve a forma deles [[fonte:polibio-historias, II.29.5-8]]. Lívio usa torquis. A tradução inglesa mais conhecida dele diz \"chain\", corrente [[fonte:tito-livio-ab-urbe-condita, VII.10.7-13]]. Na foto, o torque do tesouro de Vix, sem ligação com essas histórias." },
+
+    { "tipo": "vira", "rotulo": "Quem acabou com os druidas?", "titulo": "Duas respostas romanas", "botao": "Ver o que diz Suetônio", "voltar": "Voltar para Plínio",
+      "antes": { "rotulo": "Plínio, c. 77 d.C.", "texto": "Foi o principado de Tibério que suprimiu os druidas na Gália. Na Britânia, eles continuavam [[fonte:plinio-historia-natural, XXX.13]]." },
+      "agora": { "rotulo": "Suetônio, c. 121 d.C.", "texto": "Foi Cláudio quem aboliu de vez a religião dos druidas na Gália. Sob Augusto, ela só era proibida aos cidadãos romanos [[fonte:suetonio-claudio, Cláudio 25.5]]. Os dois não batem, e nenhum dos dois trechos diz como a proibição foi feita." } },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "Colares de ouro e trompas de bronze",
+      "lead": "Torques e trompas reais, de lugares e séculos diferentes. Nenhum veio de Télamon.",
+      "pecas": [ "commons-grande-torque-snettisham", "commons-tesouro-snettisham", "met-464904-torque-204", "met-464946-torque-242", "commons-carnyx-tintignac", "commons-trompa-loughnashade", "commons-capacete-ciumesti" ] },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["gesatas", "torque", "galatas", "druida", "mona", "galia"] }
+  ]
+}

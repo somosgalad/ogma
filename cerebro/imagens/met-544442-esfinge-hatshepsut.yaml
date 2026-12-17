@@ -1,0 +1,13 @@
+id: met-544442-esfinge-hatshepsut
+titulo: "Esfinge de Hatshepsut"
+titulo_original: "Sphinx of Hatshepsut"  # nome como está no acervo do Met
+cultura: egipcios
+datacao: "c. 1473–1458 a.C. (Novo Império, Dinastia 18, reinado conjunto de Hatshepsut e Tutmés III)"
+acervo: "The Metropolitan Museum of Art, Nova York · Rogers Fund, 1931"
+link: https://www.metmuseum.org/art/collection/search/544442
+licenca: cc0
+reconstrucao_moderna: false
+imagem_url: https://images.metmuseum.org/CRDImages/eg/web-large/DP-24216-003.jpg
+licenca_conferida_em: https://collectionapi.metmuseum.org/public/collection/v1/objects/544442
+material: "Granito, pintura"
+fontes: [acervo-met-egito]

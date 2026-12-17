@@ -4,6 +4,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { aulaViva, curso } from "./lib/esquema-vivas.ts";
 
 // Ids só com letras minúsculas, números e hífen: viram endereço de página e são citados no texto,
 // então não podem ter acento nem espaço.
@@ -71,6 +72,8 @@ const imagens = defineCollection({
   }),
 });
 
+// Aula antiga em texto corrido (Markdown). Não tem mais página própria: aparece como "texto corrido" no fim
+// da aula viva que a aponta no campo aula_cerebro.
 // Uma aula: o texto fica no Markdown, com citações [[fonte:id, local]] em cada parágrafo.
 const aulas = defineCollection({
   loader: glob({
@@ -110,4 +113,25 @@ const culturas = defineCollection({
   }),
 });
 
-export const collections = { fontes, imagens, aulas, glossario, culturas };
+// Aula viva: uma lista de blocos (cartas, abas, quiz...) em JSON. Id = "<cultura>/<NN-nome>".
+// O esquema de cada tipo de bloco mora em src/lib/esquema-vivas.ts, junto com o que as travas usam.
+const vivas = defineCollection({
+  loader: glob({
+    pattern: "*/vivas/*.json",
+    base: "./cerebro/culturas",
+    generateId: ({ entry }) => entry.replace("/vivas/", "/").replace(/\.json$/, ""),
+  }),
+  schema: aulaViva,
+});
+
+// O curso de uma cultura: módulos, ordem das aulas, peça de destaque e vitrine. Id = nome da pasta.
+const cursos = defineCollection({
+  loader: glob({
+    pattern: "*/curso.json",
+    base: "./cerebro/culturas",
+    generateId: ({ entry }) => entry.split("/")[0],
+  }),
+  schema: curso,
+});
+
+export const collections = { fontes, imagens, aulas, glossario, culturas, vivas, cursos };

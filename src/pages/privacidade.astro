@@ -1,6 +1,9 @@
 ---
 // Política de privacidade. O Ogma não coleta dados: não há conta, formulário, cookie nem rastreio.
+// Ela tem de dizer tudo o que o navegador pede a terceiros: Cloudflare, acervos das fotos e YouTube (miniatura
+// ao abrir a aula, player só no clique). Mudou o que a página carrega de fora? Atualize aqui e a data.
 import Base from "../layouts/Base.astro";
+import "../styles/leitura.css"; // páginas de leitura na identidade "O fio"
 ---
 <Base titulo="Privacidade" descricao="O Ogma não coleta dados pessoais.">
   <div class="pagina">
@@ -14,13 +17,17 @@ import Base from "../layouts/Base.astro";
   <p>
     Nada. Não há cadastro, formulário, cookie, anúncio nem ferramenta de rastreio ou estatística.
   </p>
+  <p>
+    Se você apertar "Pausar movimento", o seu navegador guarda só essa escolha (pausado ou não), para lembrar
+    dela nas outras páginas. Ela fica no seu aparelho, não é enviada para nós nem para ninguém e some se você
+    limpar os dados do site no navegador.
+  </p>
 
   <h2>Hospedagem</h2>
   <p>
     As páginas são entregues pela Cloudflare, que, como qualquer serviço de hospedagem, recebe dados técnicos
     da conexão (como o endereço IP) para entregar a página e proteger contra ataques, em servidores que podem
-    ficar fora do Brasil. Esses dados não chegam até nós. Política da Cloudflare:
-    <a href="https://www.cloudflare.com/pt-br/privacypolicy/">cloudflare.com/privacypolicy</a>.
+    ficar fora do Brasil. Esses dados não chegam até nós. Política da Cloudflare: <a href="https://www.cloudflare.com/pt-br/privacypolicy/">cloudflare.com/privacypolicy</a>.
   </p>
 
   <h2>Imagens das peças</h2>
@@ -28,9 +35,16 @@ import Base from "../layouts/Base.astro";
     As fotos das peças são carregadas direto dos acervos onde estão publicadas: Wikimedia Commons (Fundação
     Wikimedia) e Metropolitan Museum of Art, nos Estados Unidos. Ao abrir uma página com foto, o seu navegador
     pede a imagem a esses sites, que recebem dados técnicos da conexão (como o endereço IP). O Ogma não envia a
-    eles nenhum outro dado. Políticas:
-    <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/pt-br">Wikimedia</a> e
-    <a href="https://www.metmuseum.org/information/privacy-policy">Met</a>.
+    eles nenhum outro dado. Políticas: <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/pt-br">Wikimedia</a> e <a href="https://www.metmuseum.org/information/privacy-policy">Met</a>.
+  </p>
+
+  <h2>Vídeos das aulas</h2>
+  <p>
+    Algumas aulas mostram um vídeo do YouTube (Google). Ao abrir uma aula com vídeo, o seu navegador carrega a
+    miniatura dele do endereço i.ytimg.com, do YouTube, que recebe dados técnicos da conexão (como o endereço IP).
+    O vídeo em si só é carregado se você clicar nele: o player vem de youtube-nocookie.com, o modo de privacidade
+    aprimorada do YouTube, e a partir daí vale a política do Google. Os servidores podem ficar fora do Brasil.
+    Política do Google: <a href="https://policies.google.com/privacy?hl=pt-BR">policies.google.com/privacy</a>.
   </p>
 
   <h2>Links para outros sites</h2>
@@ -41,7 +55,7 @@ import Base from "../layouts/Base.astro";
   <h2>Contato</h2>
   <p>Dúvidas sobre privacidade: WhatsApp <a href="https://wa.me/5586998384919">(86) 99838-4919</a>.</p>
 
-  <p><small>Última atualização: 8 de dezembro de 2026 (imagens dos acervos).</small></p>
+  <p><small>Última atualização: 17 de dezembro de 2026 (vídeos do YouTube nas aulas e escolha de pausar o movimento).</small></p>
   </div>
   </div>
 </Base>

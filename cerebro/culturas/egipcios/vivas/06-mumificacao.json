@@ -1,0 +1,77 @@
+{
+  "id": "06-mumificacao",
+  "titulo": "A mumificação",
+  "resumo": "Como um grego contou a mumificação, com tabela de preços, e o que o estudo das próprias múmias confirma e corrige.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "met-544709-mascara-khonsu",
+  "blocos": [
+    { "tipo": "abertura", "peca": "met-544709-mascara-khonsu",
+      "frase": "Os egípcios não deixaram nenhum manual de mumificação. A receita mais detalhada vem de um grego, com tabela de preços.",
+      "fatos": [ { "n": "0", "rotulo": "textos egípcios que expliquem o processo" }, { "n": "3", "rotulo": "preços, segundo Heródoto" }, { "n": "70", "rotulo": "dias no natrão" } ],
+      "legenda": "Máscara de múmia de Khonsu, de madeira pintada e cartonagem, do tempo de Ramsés II (c. 1290–1224 a.C.) [[fonte:acervo-met-egito, Met 544709]]." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "Os três preços", "titulo": "Heródoto no balcão do embalsamador",
+      "lead": "Heródoto escreveu por volta de 430 a.C. e contou a mumificação como um serviço com três preços [[fonte:herodoto-historias, II.86]]. Passe as etapas como ele conta.",
+      "cartas": [
+        { "nome": "O mostruário", "cita": { "fonte": "herodoto-historias", "lugar": "II.86" }, "repare": "É assim que Heródoto conta. Passe até o fim.",
+          "diz": "Há gente que vive só desse ofício. Quando chega um morto, mostram à família modelos de madeira pintados e perguntam qual dos três modos ela quer. Combinado o preço, a família vai embora." },
+        { "nome": "O mais caro: a cabeça e o ventre", "cita": { "fonte": "herodoto-historias", "lugar": "II.86" }, "repare": "Heródoto não diz o nome do deus ligado ao modo mais caro: acha que não é piedoso dizer.",
+          "diz": "Com um ferro curvo, tiram o cérebro pelas narinas. Com uma pedra etíope afiada, cortam o flanco, tiram tudo do ventre, lavam com vinho de palma e enchem de mirra e cássia." },
+        { "nome": "O mais caro: 70 dias", "cita": { "fonte": "herodoto-historias", "lugar": "II.86" }, "repare": "Mais de 70 dias, diz ele, não é permitido.",
+          "diz": "O corpo fica 70 dias coberto de natrão. Depois é lavado, enrolado em faixas de linho fino com goma e posto, de pé, numa caixa de madeira em forma de gente." },
+        { "nome": "O do meio: óleo de cedro", "cita": { "fonte": "herodoto-historias", "lugar": "II.87-88" }, "repare": "Sem corte nenhum.",
+          "diz": "Injetam óleo de cedro no ventre sem abrir o corpo e deixam no natrão pelos dias marcados. No último dia o óleo sai e leva as vísceras dissolvidas. Sobram pele e ossos." },
+        { "nome": "O mais barato", "cita": { "fonte": "herodoto-historias", "lugar": "II.87-88" }, "repare": "É o modo dos que tinham menos recursos.",
+          "diz": "Lavam o ventre com um purgante, deixam o corpo 70 dias no natrão e o devolvem para ser levado." },
+        { "nome": "Quem está contando", "final": true, "cita": { "fonte": "ikram-mumificacao-2010", "lugar": "PDF p. 5 (de onde vem o que sabemos)" }, "repare": "Uma descrição detalhada não quer dizer que é a regra de todas as épocas.",
+          "diz": "Heródoto é um grego olhando de fora. A egiptóloga Salima Ikram lembra que os egípcios não deixaram texto que explique o processo e trata Heródoto como fonte secundária." }
+      ] },
+
+    { "tipo": "numero", "valor": 70, "unidade": "dias",
+      "texto": "é o prazo que Heródoto dá para o corpo no natrão [[fonte:herodoto-historias, II.86]]. Para Ikram, os 70 dias somavam duas fases: 40 de secagem e 30 de preparação final, com óleos, orações e faixas. Ela liga o número ao tempo em que a estrela Sírius some do céu [[fonte:ikram-mumificacao-2010, PDF p. 4 (órgãos, cérebro, 70 dias)]]." },
+
+    { "tipo": "abas", "rotulo": "Duas versões", "titulo": "Heródoto e Diodoro", "inicial": 0,
+      "lead": "Uns quatro séculos depois de Heródoto, o grego Diodoro também descreveu o processo. Ikram diz que ele dá uma visão menos detalhada [[fonte:ikram-mumificacao-2010, PDF p. 5 (de onde vem o que sabemos)]]. Toque em cada um.",
+      "abas": [
+        { "nome": "Heródoto", "texto": "Cérebro pelas narinas, corte no flanco, ventre cheio de mirra e 70 dias no natrão [[fonte:herodoto-historias, II.86]].",
+          "extra": "Ele fala de três preços e de um ofício pago, combinado com a família [[fonte:herodoto-historias, II.87-88]]." },
+        { "nome": "Diodoro", "texto": "Um \"escriba\" marca no flanco esquerdo onde cortar. O \"cortador\" corta com uma pedra etíope e foge correndo, perseguido a pedradas e maldições, porque ferir o corpo de alguém do mesmo povo era odioso [[fonte:diodoro-biblioteca-historica, I.91.4-6]].",
+          "extra": "Os embalsamadores, ao contrário, eram honrados e entravam nos templos como puros. Tiravam tudo do tronco, menos os rins e o coração [[fonte:diodoro-biblioteca-historica, I.91.4-6]]." },
+        { "nome": "Onde discordam", "texto": "Heródoto fala em 70 dias no natrão [[fonte:herodoto-historias, II.86]]. Diodoro fala em mais de 30 dias com óleo de cedro, depois mirra e canela [[fonte:diodoro-biblioteca-historica, I.91.4-6]].",
+          "extra": "Diodoro garante que o corpo voltava tão inteiro que até os pelos das pálpebras ficavam e o rosto era reconhecível [[fonte:diodoro-biblioteca-historica, I.91.4-6]]." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "Heródoto escreve λίτρον, o natrão. A tradução inglesa de Godley diz \"saltpetre\", salitre, que é outra substância [[fonte:herodoto-historias, II.86]]. Natrão é um sal natural, mistura de carbonato e bicarbonato de sódio, que secava o corpo [[fonte:ikram-mumificacao-2010, PDF p. 3 (natrão)]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Olhar dentro sem desenrolar",
+      "id": "mQrbFxgDi9I", "canal": "The British Museum", "inscritos": "804 mil", "duracao": "9 min", "idioma": "em inglês",
+      "nota": "Canal do Museu Britânico, série Curator's Corner, com gente do próprio museu. O tema é a tomografia de múmias, um dos métodos que Ikram lista para estudá-las [[fonte:ikram-mumificacao-2010, PDF p. 5 (o que as múmias contam)]]." },
+
+    { "tipo": "curiosidade",
+      "texto": "A palavra \"múmia\" vem de mum, betume em persa e árabe. Os árabes acharam, por engano, que o escuro das múmias era betume. Por causa disso, a partir do século XII, se não antes, múmia em pó foi vendida como remédio, inclusive na Europa [[fonte:ikram-mumificacao-2010, PDF p. 4 (a palavra múmia)]]." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Heródoto ou Diodoro?",
+      "perguntas": [
+        { "frase": "Mais que isso não é permitido.", "opcoes": ["Heródoto", "Diodoro", "Ikram"], "certa": "Heródoto",
+          "porque": "É Heródoto, falando dos 70 dias no natrão do modo mais caro [[fonte:herodoto-historias, II.86]]." },
+        { "frase": "Até os pelos das pálpebras e das sobrancelhas permanecem.", "opcoes": ["Heródoto", "Diodoro", "Ikram"], "certa": "Diodoro",
+          "porque": "É Diodoro, elogiando o corpo que os embalsamadores devolviam à família [[fonte:diodoro-biblioteca-historica, I.91.4-6]]." },
+        { "frase": "Do morto sobram só a pele e os ossos.", "opcoes": ["Heródoto", "Diodoro", "Ikram"], "certa": "Heródoto",
+          "porque": "É Heródoto, sobre o modo do meio, com óleo de cedro injetado [[fonte:herodoto-historias, II.87-88]]." }
+      ] },
+
+    { "tipo": "galeria", "rotulo": "As peças", "titulo": "Vasos e máscaras",
+      "lead": "Na mumificação \"clássica\", os órgãos internos eram retirados e preservados à parte [[fonte:ikram-mumificacao-2010, PDF p. 4 (órgãos, cérebro, 70 dias)]]. Para Ikram, o amarelo e o ouro das máscaras lembravam que o morto virava divino, porque a carne dos deuses era de ouro [[fonte:ikram-mumificacao-2010, PDF p. 4 (ouro nas máscaras)]].",
+      "pecas": [ "met-550773-vaso-canopico-imseti", "met-552595-vaso-canopico-qebehsenuef", "met-544709-mascara-khonsu", "met-547257-mascara-mulher-romana", "met-552246-mascara-mumia-crocodilo" ],
+      "depois": "A máscara de crocodilo lembra que os egípcios também mumificavam animais: de estimação, sagrados, oferendas e comida [[fonte:ikram-mumificacao-2010, PDF p. 5 (animais)]]. Os nomes dos vasos aparecem, em outra grafia (Mestha e Qebhsennuf), entre os quatro \"filhos de Hórus\" do papiro de Ani; a ligação das grafias é leitura nossa [[fonte:budge-livro-dos-mortos-1895, p. 259 (a sentença e Ani diante de Osíris)]]." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que a arqueologia confirma e corrige", "botao": "Ver o que dizem as múmias", "voltar": "Voltar para os gregos",
+      "antes": { "rotulo": "Heródoto, c. 430 a.C.", "texto": "Três modos, conforme o preço. No mais caro, o cérebro sai pelas narinas com um ferro curvo, e o corpo fica 70 dias no natrão [[fonte:herodoto-historias, II.86]] [[fonte:herodoto-historias, II.87-88]]." },
+      "agora": { "rotulo": "Ikram, 2010", "texto": "Confirma: na 18ª dinastia era comum tirar o cérebro pela narina esquerda [[fonte:ikram-mumificacao-2010, PDF p. 4 (cérebro)]], e o natrão secava o corpo [[fonte:ikram-mumificacao-2010, PDF p. 3 (natrão)]]. Corrige: havia vários métodos ao mesmo tempo, conforme a oficina, o custo e o gosto do morto [[fonte:ikram-mumificacao-2010, PDF p. 3 (vários métodos ao mesmo tempo)]], e os 70 dias somavam secagem e preparação final [[fonte:ikram-mumificacao-2010, PDF p. 4 (órgãos, cérebro, 70 dias)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": [ "mumificacao", "natrao", "vaso-canopico", "ka", "osiris" ] }
+  ]
+}
