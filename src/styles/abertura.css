@@ -54,7 +54,10 @@
 .entrada__nome { font-size: clamp(88px, 16vw, 248px); margin: 0 0 0 -0.04em; }
 .entrada__frase { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; max-width: 32ch; margin: 56px 0 0; font-stretch: 92%; }
 .entrada__desce { position: absolute; left: 0; bottom: 40px; display: inline-flex; align-items: center; gap: 12px; color: var(--gelo); }
-.entrada__desce i { display: block; width: 1.5px; height: 40px; background: var(--sinal); transform-origin: top; animation: pender 2.4s ease-in-out infinite; }
+.entrada__desce i { display: block; width: 1.5px; height: 40px; background: var(--sinal); transform-origin: top; }
+/* o risco que pende só corre com o script (que também liga o botão "Pausar movimento", WCAG 2.2.2) */
+.ligado .entrada__desce i { animation: pender 2.4s ease-in-out infinite; }
+.parado .ligado .entrada__desce i { animation-play-state: paused; }
 @keyframes pender { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
 
 /* a gravação: haste, depois as letras uma a uma, depois o resto */

@@ -113,6 +113,19 @@ main:focus-visible { outline: none; }
 
 /* ——— barra do topo ——— */
 .barra { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; height: 72px; padding: 0 40px; background: rgba(49, 60, 69, 0.97); border-bottom: 1px solid var(--risco); }
+/* ——— "Pausar movimento" (src/components/PausarMovimento.astro): fixo no canto, discreto, na régua do fio:
+   letra de máquina, contorno de risco e dois traços de ogam no lugar do ícone de pausa ——— */
+.pausa { position: fixed; right: 20px; bottom: 20px; z-index: 25; display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: var(--canto);
+  background: rgba(38, 47, 54, 0.92); box-shadow: inset 0 0 0 1px var(--risco); font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--nevoa); transition: color 0.2s, box-shadow 0.2s; }
+.pausa:hover { color: var(--gelo); box-shadow: inset 0 0 0 1px var(--sinal); }
+.pausa__icone { display: inline-flex; gap: 3px; }
+.pausa__icone i { width: 2px; height: 12px; border-radius: 1px; background: var(--sinal); }
+/* pausado: no lugar dos dois traços, a ponta de "seguir" (recorte, sem imagem) */
+.parado .pausa__icone { width: 10px; height: 12px; background: var(--sinal); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.parado .pausa__icone i { display: none; }
+/* o botão fica por cima do pé da página: o que recebe foco lá embaixo para acima dele (WCAG 2.4.11) */
+.com-movimento { scroll-padding-bottom: 72px; }
+
 .menu { display: flex; gap: 6px; justify-self: center; }
 .menu a { position: relative; padding: 10px 14px; font-stretch: var(--estreito); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; color: var(--nevoa); border-radius: 8px; transition: color 0.2s; white-space: nowrap; }
 .menu a:hover, .menu a[aria-current] { color: var(--gelo); }

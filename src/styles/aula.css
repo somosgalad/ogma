@@ -35,7 +35,9 @@ html { scroll-behavior: smooth; }
 .abre__peca .lamina { aspect-ratio: 4 / 5; }
 .abre__peca figcaption { line-height: 1.5; max-width: 52ch; }
 .abre__descer { position: absolute; left: 56px; bottom: 32px; display: flex; gap: 10px; color: var(--gelo); }
-.abre__descer span { animation: boia 2.4s ease-in-out infinite; }
+/* o que corre sem fim só liga com o botão "Pausar movimento" na página (WCAG 2.2.2); sem script, fica parado */
+.com-movimento .abre__descer span { animation: boia 2.4s ease-in-out infinite; }
+.parado .abre__descer span { animation-play-state: paused; }
 @keyframes boia { 50% { transform: translateY(5px); } }
 .abre .lamina__varre { --altura: 700px; animation: varrer 2.4s var(--mola) 0.6s; }
 
@@ -265,7 +267,9 @@ html { scroll-behavior: smooth; }
 
 /* ——— cena: escura, luz de tocha lenta (só transform e opacity) ——— */
 .mona { position: relative; margin: 128px -40px 0; padding: 120px 72px; border-radius: 24px; overflow: hidden; background: var(--fundo-fundo); isolation: isolate; }
-.mona__luz { position: absolute; inset: -20%; z-index: -1; background: radial-gradient(circle at 78% 70%, rgba(217, 167, 82, 0.28), transparent 38%), radial-gradient(circle at 62% 82%, rgba(217, 167, 82, 0.16), transparent 30%); animation: tocha 6s ease-in-out infinite alternate; }
+.mona__luz { position: absolute; inset: -20%; z-index: -1; background: radial-gradient(circle at 78% 70%, rgba(217, 167, 82, 0.28), transparent 38%), radial-gradient(circle at 62% 82%, rgba(217, 167, 82, 0.16), transparent 30%); }
+.com-movimento .mona__luz { animation: tocha 6s ease-in-out infinite alternate; }
+.parado .mona__luz { animation-play-state: paused; } /* depois da regra acima: o atalho "animation" zeraria a pausa */
 @keyframes tocha { 50% { transform: translate(-1.5%, 1%) scale(1.03); opacity: 0.85; } }
 .mona h2 { font-size: clamp(52px, 11vw, 180px); margin: 14px 0 32px; }
 .mona h2.titulo--medio { font-size: clamp(44px, 8.5vw, 150px); }

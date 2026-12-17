@@ -22,6 +22,8 @@
 .faixa__linha { display: flex; width: max-content; animation: correr 150s linear infinite; }
 .faixa__linha:nth-child(2) { animation-duration: 230s; animation-direction: reverse; }
 .faixa.parada .faixa__linha { animation-play-state: paused; } /* fora da tela, não gasta nada */
+/* "Pausar movimento" (WCAG 2.2.2): para o que corre sozinho; o que segue a rolagem e o mouse continua */
+.parado .ligado :is(.faixa__linha, .entrada__pulso) { animation-play-state: paused; }
 .faixa__corre { display: flex; flex-shrink: 0; }
 .faixa__corre > span { white-space: nowrap; padding-right: 28px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: var(--nevoa); }
 .faixa__corre b { margin-left: 28px; font-weight: 400; color: var(--sinal); }

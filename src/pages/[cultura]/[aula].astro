@@ -9,6 +9,7 @@ import Abertura from "../../components/aula/Abertura.astro";
 import Bloco from "../../components/aula/Bloco.astro";
 import Fim from "../../components/aula/Fim.astro";
 import Gaveta from "../../components/aula/Gaveta.astro";
+import PausarMovimento from "../../components/PausarMovimento.astro";
 import Base from "../../layouts/Base.astro";
 import { slugAula, textoCorridoEmHtml } from "../../lib/cerebro.ts";
 import { criarContexto } from "../../lib/contexto.ts";
@@ -69,6 +70,8 @@ const rotuloBarra = `${curso.data.cultura} · Módulo ${aqui.modulo.n} · Aula $
     <a class="t-rotulo barra__sair" href={`/${cultura}`}>Todas as aulas</a>
   </Fragment>
 
+  {/* A luz da tocha e o "Descer" correm sem fim: o botão para os dois (WCAG 2.2.2) */}
+  <PausarMovimento />
   <article class="aula-viva" data-pagefind-body data-pagefind-meta={`tipo:Aula`}>
     {abertura.tipo === "abertura" && <Abertura b={abertura} aula={aula} modulo={aqui.modulo} ctx={ctx} />}
     <div class="corpo" id="inicio">

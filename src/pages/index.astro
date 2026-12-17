@@ -8,6 +8,7 @@
 // Sem JavaScript (ou com "reduzir movimento") tudo aparece pronto e parado: o script só acrescenta o movimento.
 import { getCollection } from "astro:content";
 import Certeza from "../components/Certeza.astro";
+import PausarMovimento from "../components/PausarMovimento.astro";
 import Base from "../layouts/Base.astro";
 import { obraLadoALado, obras, trechosDa } from "../lib/cerebro.ts";
 import { ogam } from "../lib/ogam.ts";
@@ -50,6 +51,8 @@ const faixas = [faixa.slice(0, metade), faixa.slice(metade)];
 ---
 <Base titulo="Ogma" descricao="Os celtas, estudados pelas fontes. Cada frase diz de onde veio.">
   <div class="inicio" id="inicio-raiz">
+    {/* Primeiro no Tab: quem precisa parar as faixas e o pulso acha o botão antes de tudo (WCAG 2.2.2) */}
+    <PausarMovimento />
     {/* grade técnica de fundo, fixa e bem apagada (uma camada só, sem repintar ao rolar) */}
     <div class="inicio__grade" aria-hidden="true"></div>
 
