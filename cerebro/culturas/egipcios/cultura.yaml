@@ -1,0 +1,9 @@
+# Resumo provisório, como o dos celtas: período e regiões só entram com fonte fichada.
+# Enquanto o texto disser "a definir" ou "em preparação", o site não mostra estes campos
+# (a página da cultura usa a chamada do curso.json, que não afirma fato).
+id: egipcios
+nome: Egípcios
+periodo: a definir, com fontes
+regioes:
+  - a definir, com fontes
+resumo: Página em preparação. O resumo dos egípcios entra quando as fontes dele forem fichadas; as aulas já trazem fonte em cada frase.

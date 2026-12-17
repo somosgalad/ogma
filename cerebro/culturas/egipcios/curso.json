@@ -5,8 +5,7 @@
   "regiao": "África",
   "chamada": "O rio, a escrita, os deuses e a eternidade, contados pelas próprias peças e por quem viu o Egito de fora. Cada frase traz a fonte ao lado.",
   "destaque": "met-544442-esfinge-hatshepsut",
-  "atual": "",
-  "aula_pecas": "eg-09-cotidiano",
+  "aula_pecas": "09-cotidiano",
   "pecas": [
     "commons-pedra-de-roseta",
     "met-544709-mascara-khonsu",
@@ -22,7 +21,7 @@
       "descricao": "O rio que fez o Egito e o que os antigos diziam dele.",
       "aulas": [
         {
-          "id": "eg-01-dadiva-do-nilo",
+          "id": "01-dadiva-do-nilo",
           "titulo": "A dádiva do Nilo"
         }
       ]
@@ -33,11 +32,11 @@
       "descricao": "Hieróglifos, demótico e como foram decifrados.",
       "aulas": [
         {
-          "id": "eg-02-hieroglifos",
+          "id": "02-hieroglifos",
           "titulo": "Hieróglifos"
         },
         {
-          "id": "eg-03-pedra-de-roseta",
+          "id": "03-pedra-de-roseta",
           "titulo": "A Pedra de Roseta e Champollion"
         }
       ]
@@ -48,11 +47,11 @@
       "descricao": "Ísis, Osíris e os animais sagrados.",
       "aulas": [
         {
-          "id": "eg-04-isis-e-osiris",
+          "id": "04-isis-e-osiris",
           "titulo": "Ísis e Osíris"
         },
         {
-          "id": "eg-05-animais-sagrados",
+          "id": "05-animais-sagrados",
           "titulo": "Os animais sagrados"
         }
       ]
@@ -63,11 +62,11 @@
       "descricao": "O corpo preparado para durar e o julgamento do coração.",
       "aulas": [
         {
-          "id": "eg-06-mumificacao",
+          "id": "06-mumificacao",
           "titulo": "A mumificação"
         },
         {
-          "id": "eg-07-pesagem-do-coracao",
+          "id": "07-pesagem-do-coracao",
           "titulo": "A pesagem do coração"
         }
       ]
@@ -78,7 +77,7 @@
       "descricao": "Os reis e as tumbas que viraram montanha.",
       "aulas": [
         {
-          "id": "eg-08-piramides",
+          "id": "08-piramides",
           "titulo": "As pirâmides"
         }
       ]
@@ -89,7 +88,7 @@
       "descricao": "O que as peças contam da vida de todo dia.",
       "aulas": [
         {
-          "id": "eg-09-cotidiano",
+          "id": "09-cotidiano",
           "titulo": "A vida de todo dia"
         }
       ]
@@ -100,7 +99,7 @@
       "descricao": "O Egito nos olhos de gregos e romanos.",
       "aulas": [
         {
-          "id": "eg-10-egito-dos-gregos",
+          "id": "10-egito-dos-gregos",
           "titulo": "O Egito dos gregos"
         }
       ]
