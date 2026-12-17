@@ -8,7 +8,9 @@ const $ = (s, r = document) => r.querySelector(s);
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 const idAula = params.get('a') || '02-druidas';
-const carrega = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+const busca = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); });
+// tenta de novo uma vez: o servidor simples da prévia às vezes derruba um pedido quando chegam muitos juntos
+const carrega = (u) => busca(u).catch(() => new Promise((ok) => setTimeout(ok, 300)).then(() => busca(u)));
 const [CURSO, AULA, FONTES, IMAGENS, GLOSSARIO] = await Promise.all([
   carrega('curso.json'), carrega(`aulas/${idAula}.json`), carrega('dados/fontes.json'), carrega('dados/imagens.json'), carrega('dados/glossario.json'),
 ]);

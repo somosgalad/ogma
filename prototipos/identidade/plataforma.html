@@ -76,7 +76,7 @@
   .secao-cabeca { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid var(--risco); }
   .secao-cabeca h2 { font-size: 40px; margin: 0; }
   .aulas { list-style: none; margin: 0 0 96px; padding: 0; }
-  .aula { position: relative; display: grid; grid-template-columns: 48px 1.1fr 1fr 130px; gap: 28px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--risco); cursor: pointer; }
+  .aula { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1fr) 130px; /* minmax(0,…): o ogam longo não empurra a coluna da descrição */ gap: 28px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--risco); cursor: pointer; }
   .aula__n { font-family: var(--mono); font-size: 13px; color: var(--nevoa); }
   .aula__nome { font-stretch: var(--largo); font-weight: 700; font-size: 26px; line-height: 1.05; transition: transform .35s var(--mola); }
   .aula__codigo { display: block; font-family: "Ogam"; font-size: 18px; color: var(--risco); margin-top: 8px; transition: color .3s; white-space: nowrap; overflow: hidden; }
@@ -155,7 +155,10 @@ import { ogam, escreverOgam, decifrar } from './ogam.js';
 escreverOgam();
 decifrar(document.getElementById('titulo-cultura'));
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const carrega = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+// tenta de novo uma vez: o servidor simples da prévia às vezes derruba um pedido quando chegam muitos juntos,
+// e a aula aparecia como "Em preparo" sem estar. 404 (aula que não existe) não repete.
+const busca = (u) => fetch(u).then((r) => (r.ok ? r.json() : r.status === 404 ? null : Promise.reject(r.status)));
+const carrega = (u) => busca(u).catch(() => new Promise((ok) => setTimeout(ok, 300)).then(() => busca(u))).catch(() => null);
 const [CURSO, IMAGENS] = await Promise.all([carrega('curso.json'), carrega('dados/imagens.json')]);
 const todas = CURSO.modulos.flatMap((m) => m.aulas.map((a) => ({ ...a, modulo: m })));
 const dados = await Promise.all(todas.map((a) => carrega(`aulas/${a.id}.json`)));
@@ -164,7 +167,7 @@ todas.forEach((a, i) => {
   a.pronta = !!d;
   if (d) { a.titulo = d.titulo; a.resumo = d.resumo; a.min = d.minutos; a.foto = IMAGENS[d.peca_capa]?.url; a.citas = (JSON.stringify(d).match(/\[\[fonte:|"cita":/g) || []).length; }
 });
-// demonstração do progresso: a 1ª aula lida, a 2ª é onde a pessoa parou
+// demonstração do progresso: quem segue a trilha leu o módulo I e parou em Druidas (1ª aula do módulo II)
 const ATUAL = '02-druidas';
 const iAtual = todas.findIndex((a) => a.id === ATUAL);
 todas.forEach((a, i) => { a.n = i + 1; a.estado = i < iAtual ? 'lida' : i === iAtual ? 'atual' : ''; });
