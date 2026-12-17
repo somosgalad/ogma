@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ogma · identidade visual</title>
+<link rel="stylesheet" href="ogma.css">
+<style>
+  /* só desta folha de identidade */
+  .folha { max-width: 1240px; margin: 0 auto; padding: 56px 40px 120px; }
+  .topo { display: flex; justify-content: space-between; align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--risco); }
+  .bloco { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 56px 0; border-bottom: 1px solid var(--risco); }
+  .bloco > .t-rotulo { padding-top: 6px; }
+  .bloco p { margin: 0; color: var(--nevoa); max-width: 60ch; line-height: 1.6; font-size: 17px; }
+
+  /* abertura: a ideia em uma frase, com o fio passando */
+  .ideia { position: relative; padding: 96px 0 72px; }
+  .ideia h1 { font-size: clamp(64px, 11vw, 168px); margin: 0; }
+  .ideia .linha { position: relative; height: 80px; margin-top: 28px; }
+  .ideia svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ideia p { font-size: 22px; color: var(--gelo); max-width: 30ch; line-height: 1.35; margin: 32px 0 0; font-stretch: 90%; }
+
+  /* marca */
+  .marcas { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+  .marcas > div { background: var(--placa); border-radius: var(--canto); min-height: 220px; display: grid; place-items: center; position: relative; }
+  .marcas > div:nth-child(2) { background: var(--gelo); color: var(--fundo-fundo); }
+  .marcas > div:nth-child(2) .marca__fio { color: #4f7f9f; }
+  .marcas > div:nth-child(3) { background: var(--fundo-fundo); }
+  .marcas .legenda { position: absolute; left: 16px; bottom: 12px; }
+  .marcas > div:nth-child(2) .legenda { color: #56636c; }
+  .icone { width: 84px; height: 84px; border-radius: 22px; background: var(--fundo); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--risco); }
+
+  /* cores */
+  .cores { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr .7fr; gap: 10px; height: 200px; }
+  .cor { border-radius: var(--canto); padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+  .cor b { font-stretch: var(--estreito); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+  .cor .t-dado { color: inherit; opacity: .75; }
+
+  /* letras */
+  .letras { display: grid; gap: 28px; }
+  .letras .amostra { display: grid; grid-template-columns: 180px 1fr; align-items: baseline; gap: 24px; }
+
+  /* elementos */
+  .elementos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .elemento { background: var(--placa); border-radius: var(--canto); padding: 20px; display: flex; flex-direction: column; gap: 18px; min-height: 240px; }
+  .elemento .t-rotulo { color: var(--gelo); }
+  .elemento p { font-size: 14px; }
+  .lamina-demo { height: 150px; }
+
+  .regras { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: r; }
+  .regras li { display: grid; grid-template-columns: 40px 1fr; font-size: 17px; line-height: 1.5; color: var(--gelo); }
+  .regras li::before { counter-increment: r; content: counter(r, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--sinal); padding-top: 5px; }
+
+  .ir { margin-top: 40px; }
+  .og { font-size: 1.8em; color: var(--sinal); vertical-align: -.2em; }
+  @keyframes crescer { from { opacity: 0; transform: scaleY(0); } }
+  @media (max-width: 860px) {
+    .folha { padding: 32px 20px 80px; }
+    .bloco { grid-template-columns: 1fr; gap: 20px; }
+    .marcas, .elementos { grid-template-columns: 1fr; }
+    .cores { grid-template-columns: 1fr 1fr; height: auto; } .cor { min-height: 110px; }
+    .letras .amostra { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<main class="folha">
+  <header class="topo">
+    <span class="marca"><span class="marca__nome" style="font-size:22px">OGMA</span><span class="marca__fio" style="font-size:22px" data-ogam="ogma"></span></span>
+    <span class="t-rotulo">Identidade visual · versão 1 · 16/12/2026</span>
+  </header>
+
+  <section class="ideia">
+    <span class="t-rotulo">A ideia</span>
+    <h1 class="t-gigante">O fio.</h1>
+    <div class="linha">
+      <svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+        <line class="fio-linha fio-desenha" style="--comp:1000" x1="0" y1="40" x2="1000" y2="40"/>
+        <g id="riscos-ideia"></g>
+      </svg>
+    </div>
+    <p>Ogam é escrita feita de marcas ao longo de uma linha. O Ogma inteiro é construído em cima dessa linha.</p>
+  </section>
+
+  <section class="bloco">
+    <span class="t-rotulo">01 · Marca</span>
+    <div>
+      <div class="marcas">
+        <div><span class="marca"><span class="marca__nome" style="font-size:72px">OGMA</span><span class="marca__fio" style="font-size:72px" data-ogam="ogma"></span></span><span class="legenda t-dado">principal, sobre ardósia</span></div>
+        <div><span class="marca"><span class="marca__nome" style="font-size:44px">OGMA</span><span class="marca__fio" style="font-size:44px" data-ogam="ogma"></span></span><span class="legenda t-dado">sobre gelo</span></div>
+        <div><div class="icone"><span class="t-ogam" style="font-size:120px;line-height:0;color:var(--sinal)" data-ogam="o"></span></div><span class="legenda t-dado">ícone: a letra O do ogam</span></div>
+      </div>
+      <p style="margin-top:20px">O nome em letra larga e, embaixo, o mesmo nome escrito em ogam: <span class="t-ogam og">ᚑ</span> O · <span class="t-ogam og">ᚌ</span> G · <span class="t-ogam og">ᚋ</span> M · <span class="t-ogam og">ᚐ</span> A. As marcas cruzam a linha como numa pedra de verdade.</p>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <span class="t-rotulo">02 · Cores</span>
+    <div>
+      <div class="cores">
+        <div class="cor" style="background:var(--fundo);box-shadow:inset 0 0 0 1px var(--risco)"><b>Ardósia</b><span class="t-dado">#313C45 · fundo</span></div>
+        <div class="cor" style="background:var(--placa)"><b>Placa</b><span class="t-dado">#3A4651 · superfícies</span></div>
+        <div class="cor" style="background:var(--gelo);color:var(--fundo-fundo)"><b>Gelo</b><span class="t-dado">#EEF3F5 · texto</span></div>
+        <div class="cor" style="background:var(--sinal);color:var(--fundo-fundo)"><b>Sinal</b><span class="t-dado">#9CC3DC · o que se toca</span></div>
+        <div class="cor" style="background:var(--bronze);color:#231a0b"><b>Bronze</b><span class="t-dado">#D9A752 · destaque</span></div>
+      </div>
+      <p style="margin-top:20px">Tom médio e frio, o mesmo mundo da capa 3D. O bronze é o único quente: aparece uma vez por tela, no que importa agora (continuar a aula, a peça em destaque).</p>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <span class="t-rotulo">03 · Letras</span>
+    <div class="letras">
+      <div class="amostra"><span class="t-dado">Archivo largo 800</span><span class="t-gigante" style="font-size:72px">Druidas</span></div>
+      <div class="amostra"><span class="t-dado">Archivo largo 700</span><span class="t-titulo" style="font-size:32px">Formação e ensino oral</span></div>
+      <div class="amostra"><span class="t-dado">Archivo 400</span><span style="font-size:18px;line-height:1.6;max-width:56ch">Para César, os druidas eram isentos de guerra e de tributos, e por isso muitos iam para a instrução por vontade própria.</span></div>
+      <div class="amostra"><span class="t-dado">Archivo estreito</span><span class="t-rotulo" style="font-size:14px;color:var(--gelo)">Aula 02 · 10 fontes · 37 citações</span></div>
+      <div class="amostra"><span class="t-dado">Mono</span><span class="t-dado" style="font-size:15px;color:var(--gelo)">César, Guerra das Gálias VI.14 · latim · ed. Oxford 1914</span></div>
+      <div class="amostra"><span class="t-dado">Ogam</span><span class="t-ogam" style="font-size:40px;color:var(--sinal)" data-ogam="druidas"></span></div>
+      <p>Uma família só, a Archivo, que estica e aperta: larga para os nomes, estreita para rótulos. Assim a página tem contraste sem misturar estilos.</p>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <span class="t-rotulo">04 · Elementos</span>
+    <div class="elementos">
+      <div class="elemento">
+        <span class="t-rotulo">Trilha da cultura</span>
+        <svg viewBox="0 0 300 60" aria-hidden="true" style="width:100%">
+          <line class="fio-linha" x1="0" y1="30" x2="300" y2="30"/>
+          <g stroke-width="3" stroke-linecap="round">
+            <line x1="25" y1="14" x2="25" y2="46" stroke="#9cc3dc"/><line x1="75" y1="14" x2="75" y2="46" stroke="#9cc3dc"/>
+            <line x1="125" y1="6" x2="125" y2="54" stroke="#d9a752"/>
+            <line x1="175" y1="18" x2="175" y2="42" stroke="#55636e"/><line x1="225" y1="18" x2="225" y2="42" stroke="#55636e"/><line x1="275" y1="18" x2="275" y2="42" stroke="#55636e"/>
+          </g>
+        </svg>
+        <p>Cada aula é uma marca no fio. Lidas em sinal, a atual em bronze, as próximas apagadas.</p>
+      </div>
+      <div class="elemento">
+        <span class="t-rotulo">Certeza da fonte</span>
+        <div style="display:grid;gap:10px">
+          <span class="certeza t-dado" data-n="3"><span class="certeza__riscos"><i></i><i></i><i></i></span>atestado</span>
+          <span class="certeza t-dado" data-n="2"><span class="certeza__riscos"><i></i><i></i><i></i></span>hipótese</span>
+          <span class="certeza t-dado" data-n="1"><span class="certeza__riscos"><i></i><i></i><i></i></span>tradição</span>
+        </div>
+        <p>Três riscos, dois ou um, como letras de ogam. Mostra o quanto confiar em cada frase.</p>
+      </div>
+      <div class="elemento">
+        <span class="t-rotulo">Lâmina</span>
+        <div class="lamina lamina-demo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/British_Museum_Battersea_Shield.jpg/960px-British_Museum_Battersea_Shield.jpg" alt="Escudo de Battersea" loading="lazy"><span class="lamina__varre"></span></div>
+        <p>A peça aparece fria, como amostra. Ao passar o mouse, uma linha de leitura desce e ela ganha a cor real.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <span class="t-rotulo">05 · Regras</span>
+    <div>
+      <ol class="regras">
+        <li>Toda tela tem o fio. Ele organiza, não enfeita.</li>
+        <li>Um bronze por tela. Se tudo é destaque, nada é.</li>
+        <li>Nome grande e largo, o resto pequeno e estreito. Nada no meio-termo.</li>
+        <li>Peça sempre real e com fonte. Sem ilustração inventada.</li>
+        <li>Movimento leve: a linha se desenha, a lâmina ganha cor. Nada de 3D por dentro; o 3D fica na capa.</li>
+      </ol>
+      <a class="botao botao--destaque ir" href="plataforma.html">Ver aplicado na plataforma <span class="seta">→</span></a>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { escreverOgam } from './ogam.js';
+  escreverOgam();
+  // riscos da abertura: OGMA em ogam desenhado à mão no fio (O = 2 riscos cruzando, G = 2 diagonais, M = 1 diagonal, A = 1 cruzando)
+  const g = document.getElementById('riscos-ideia');
+  const riscos = [[180, 'x'], [194, 'x'], [400, '/'], [414, '/'], [620, '/'], [840, 'x']];
+  riscos.forEach(([x, t], i) => {
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    const [x1, y1, x2, y2] = t === '/' ? [x - 10, 62, x + 10, 18] : t === '|' ? [x, 40, x, 8] : [x, 16, x, 64];
+    Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v));
+    l.setAttribute('stroke', i === 0 ? '#d9a752' : '#9cc3dc'); l.setAttribute('stroke-width', 3); l.setAttribute('stroke-linecap', 'round');
+    l.style.cssText = `transform-origin:${x}px 40px;animation:crescer .5s cubic-bezier(.2,.8,.2,1) ${0.6 + i * 0.08}s both`;
+    g.appendChild(l);
+  });
+</script>
+</body>
+</html>

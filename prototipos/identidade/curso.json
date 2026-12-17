@@ -1,0 +1,22 @@
+{
+  "cultura": "Os celtas",
+  "modulos": [
+    { "n": "I", "titulo": "Quem eram", "descricao": "O nome, os lugares e o que a arqueologia mostra antes de Roma.",
+      "aulas": [ { "id": "01-quem-foram-os-celtas", "titulo": "Quem foram os celtas" },
+                 { "id": "07-antes-de-roma", "titulo": "Antes de Roma: Hallstatt e o vinho grego" },
+                 { "id": "08-celtas-pela-europa", "titulo": "Celtas pela Europa" } ] },
+    { "n": "II", "titulo": "Crenças", "descricao": "Os sábios, os deuses e os ritos, como os antigos contam.",
+      "aulas": [ { "id": "02-druidas", "titulo": "Druidas" },
+                 { "id": "03-deuses-e-sacrificios", "titulo": "Deuses e sacrifícios" } ] },
+    { "n": "III", "titulo": "Guerra e Roma", "descricao": "Banquete, batalha e o choque com Roma.",
+      "aulas": [ { "id": "04-guerra-e-cotidiano", "titulo": "Guerra e cotidiano" },
+                 { "id": "09-celtas-contra-roma", "titulo": "Celtas contra Roma" } ] },
+    { "n": "IV", "titulo": "Escrita e memória", "descricao": "Um povo que decorava em vez de escrever, e o alfabeto das pedras.",
+      "aulas": [ { "id": "05-escrita-e-memoria", "titulo": "Escrita e memória" } ] },
+    { "n": "V", "titulo": "Histórias medievais", "descricao": "O que a Irlanda e Gales escreveram séculos depois, e como ler.",
+      "aulas": [ { "id": "06-o-que-e-tradicao-medieval", "titulo": "O que é tradição medieval" },
+                 { "id": "10-herois-e-deuses-medievais", "titulo": "Heróis e deuses das histórias medievais" } ] },
+    { "n": "VI", "titulo": "Arte e objetos", "descricao": "Ouro, bronze e pedra: o que sobrou nas mãos dos arqueólogos.",
+      "aulas": [ { "id": "11-arte-em-objetos", "titulo": "A arte em objetos" } ] }
+  ]
+}

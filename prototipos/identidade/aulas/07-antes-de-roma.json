@@ -1,0 +1,70 @@
+{
+  "id": "07-antes-de-roma",
+  "titulo": "Antes de Roma: Hallstatt e o vinho grego",
+  "resumo": "Ouro em túmulos, vasos importados e quase nenhuma palavra escrita: o que dá para saber dos celtas antes dos romanos.",
+  "minutos": 7,
+  "aula_cerebro": null,
+  "peca_capa": "commons-sapatos-ouro-hochdorf",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-sapatos-ouro-hochdorf",
+      "frase": "Antes de César, quase ninguém escreveu sobre eles. O que sobrou está debaixo da terra.",
+      "fatos": [ { "n": "c. 530 a.C.", "rotulo": "o ouro dos sapatos de Hochdorf" }, { "n": "c. 430 a.C.", "rotulo": "Heródoto escreve \"Keltoi\"" }, { "n": "2", "rotulo": "origens dos vasos importados: Massália e Etrúria" } ],
+      "legenda": "Ornamentos de ouro dos sapatos do túmulo de Hochdorf, na Alemanha. Placas finas de ouro em relevo, de por volta de 530 a.C., segundo a ficha." },
+
+    { "tipo": "repare",
+      "texto": "Esses povos quase não escreviam. Karl lembra que foram, na maior parte, iletrados até por volta do século I a.C./d.C., e que por isso o estudo deles se apoia sobretudo na arqueologia [[fonte:karl-celtas-antiguidade, Abstract]]. Para os séculos antes de Roma, então, quem fala são os objetos." },
+
+    { "tipo": "tempo", "rotulo": "Linha do tempo", "titulo": "Do vaso ao nome",
+      "lead": "Toque nos marcos. As datas são as das fichas das peças e da fonte.",
+      "marcos": [
+        { "quando": "séc. VII a.C.", "titulo": "Vaso de Sopron", "texto": "Cerâmica achada em Sopron, na Hungria. Tem um detalhe com uma figura com lira. Hoje está no Museu de História Natural de Viena." },
+        { "quando": "c. 530 a.C.", "titulo": "Túmulo de Hochdorf", "texto": "Placas finas de ouro em relevo enfeitavam os sapatos de quem foi enterrado num túmulo principesco em Hochdorf an der Enz, na Alemanha." },
+        { "quando": "c. 450 a.C.", "titulo": "Jarros de Basse-Yutz", "texto": "Jarros da Idade do Ferro, hoje no Museu Britânico, em Londres." },
+        { "quando": "c. 450–400 a.C.", "titulo": "Espada do túmulo 994", "texto": "Uma espada no estilo de La Tène, enterrada no túmulo 994 do cemitério de Hallstatt, na Áustria." },
+        { "quando": "c. 430 a.C.", "titulo": "O nome no papel", "texto": "Heródoto escreve que o Danúbio nasce entre os celtas, que vivem além das Colunas de Héracles [[fonte:herodoto-historias, II.33]]. Não diz nada da cultura nem da língua deles." }
+      ] },
+
+    { "tipo": "abas", "rotulo": "O vinho", "titulo": "Vinho grego, banquete celta",
+      "lead": "Adriene Tacla estuda o contato entre os chefes celtas e os mercadores de Massália. Toque em cada pergunta.",
+      "abas": [
+        { "nome": "Quem escolhia?", "texto": "Para Tacla, apoiada em Dietler, eram os chefes celtas que escolhiam o que importar. A procura por objetos de Massália e da Etrúria era \"muito específica\" e seguia o uso político deles [[fonte:tacla-hallstatt-bens-prestigio, p. 21 (demanda)]].", "extra": "É hipótese de estudiosa, não fato provado." },
+        { "nome": "O que mudou?", "texto": "Eles não copiaram o simpósio grego. Adotaram o vinho e os serviços de bebida e os puseram dentro do seu próprio jeito de beber [[fonte:tacla-hallstatt-bens-prestigio, p. 22]].", "extra": "Também é leitura da autora, a partir de Dietler." },
+        { "nome": "E em troca?", "texto": "\"Não há como afirmar categoricamente que produtos eram fornecidos pelos celtas\" [[fonte:tacla-hallstatt-bens-prestigio, p. 21]].", "extra": "Nenhum vestígio mostra o que os celtas davam. As ideias sobre isso vêm de textos gregos e romanos bem posteriores [[fonte:tacla-hallstatt-bens-prestigio, p. 21]]." }
+      ],
+      "depois": "Repare: o comércio só aparece de um lado. Os vasos de fora ficaram. O pagamento sumiu." },
+
+    { "tipo": "numero", "valor": 100, "antes": "c.", "unidade": "anos",
+      "texto": "separam o ouro de Hochdorf, de por volta de 530 a.C. segundo a ficha, do primeiro texto do Ogma que escreve o nome \"Keltoi\": Heródoto, por volta de 430 a.C. [[fonte:herodoto-historias, II.33]]. Um século de túmulos ricos antes de uma linha escrita sobre eles." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Hallstatt e La Tène num mapa",
+      "id": "S_QizTMIr-0", "canal": "Kings and Generals", "inscritos": "4,23 mi", "duracao": "21 min", "idioma": "em inglês",
+      "nota": "Canal grande de história, com mapas animados. O vídeo trata das origens dos celtas e das culturas de Hallstatt e La Tène. É narrativa geral: confira o que ele diz com as fontes desta aula." },
+
+    { "tipo": "galeria", "rotulo": "Peças", "titulo": "O que saiu da terra",
+      "lead": "Escolha uma peça na tira. A ficha traz só o que o museu informa: data, material e onde está. Três delas (Vix, Strettweg e Glauberg) não têm data na ficha.",
+      "pecas": ["commons-sapatos-ouro-hochdorf", "commons-torque-vix", "commons-jarros-basse-yutz", "commons-carro-culto-strettweg", "commons-guerreiro-glauberg", "commons-punhais-hallstatt-d", "commons-espada-hallstatt-994", "commons-vaso-sopron-lirista", "commons-vaso-zoomorfico-frogg", "met-466236-fibula-cavalo", "met-476552-colar-ouro"] },
+
+    { "tipo": "quiz", "rotulo": "Teste", "titulo": "Você pegou?",
+      "perguntas": [
+        { "frase": "Segundo Tacla, os celtas de Hallstatt copiaram o simpósio grego?", "aspas": false,
+          "opcoes": ["Sim, do jeito grego", "Não: pegaram o vinho e os vasos para o banquete deles", "Não bebiam vinho"], "certa": "Não: pegaram o vinho e os vasos para o banquete deles",
+          "porque": "Para ela, adotaram a bebida e os serviços de bebida, não o costume grego [[fonte:tacla-hallstatt-bens-prestigio, p. 22]]." },
+        { "frase": "O que a arqueologia mostra do que os celtas davam em troca aos mercadores?", "aspas": false,
+          "opcoes": ["Lingotes de sal", "Nada que permita afirmar", "Peles e âmbar"], "certa": "Nada que permita afirmar",
+          "porque": "Tacla diz que não há como afirmar que produtos os celtas forneciam [[fonte:tacla-hallstatt-bens-prestigio, p. 21]]." },
+        { "frase": "Onde Heródoto diz que nasce o rio Istro, o Danúbio?", "aspas": false,
+          "opcoes": ["Entre os celtas", "Na Grécia", "Na Itália"], "certa": "Entre os celtas",
+          "porque": "É o que ele escreve, por volta de 430 a.C., com informação de segunda mão [[fonte:herodoto-historias, II.33]]." }
+      ] },
+
+    { "tipo": "curiosidade", "peca": "commons-espada-hallstatt-994",
+      "texto": "Esta espada saiu do túmulo 994 de Hallstatt, na Áustria, e é de c. 450–400 a.C. Segundo a página da foto, ela traz gravados cavaleiros e soldados a pé. Hoje está no Museu de Hallstatt." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "Um grego disse uma coisa. A arqueologia lê outra", "botao": "Ver a leitura de hoje", "voltar": "Voltar para Políbio",
+      "antes": { "rotulo": "Políbio, séc. II a.C.", "texto": "Sobre os celtas do vale do Pó: vida simples, guerra e lavoura, riqueza em rebanhos e ouro, e nenhuma \"ciência nem arte\" [[fonte:polibio-historias, II.17.9-12]]. O \"sem arte\" é juízo dele." },
+      "agora": { "rotulo": "Arqueologia hoje", "texto": "Para Tacla, chefes celtas escolhiam vasos de Massália e da Etrúria conforme o uso político [[fonte:tacla-hallstatt-bens-prestigio, p. 21 (demanda)]] e encaixavam o vinho no próprio banquete [[fonte:tacla-hallstatt-bens-prestigio, p. 22]]. É hipótese, mas mostra gente fazendo escolhas, não só \"vida simples\"." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["celtas", "torque"] }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula · Ogma</title>
+<link rel="stylesheet" href="ogma.css">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<header class="barra">
+  <a href="plataforma.html" class="marca" aria-label="Ogma, início"><span class="marca__nome">OGMA</span><span class="marca__fio" data-ogam="ogma"></span></a>
+  <div class="barra__aula"><span class="t-rotulo" id="barra-rotulo">Os celtas</span><div class="barra__progresso"><span id="progresso"></span></div></div>
+  <a class="t-rotulo barra__sair" href="plataforma.html">Todas as aulas</a>
+</header>
+<main id="aula"><p class="carregando t-dado">Carregando a aula…</p></main>
+<aside class="gaveta" id="gaveta" aria-hidden="true" aria-labelledby="gaveta-titulo">
+  <button class="gaveta__fechar" aria-label="Fechar">✕</button>
+  <div id="gaveta-conteudo"></div>
+</aside>
+<script type="module" src="aula.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "id": "02-druidas",
+  "titulo": "Druidas",
+  "resumo": "O que os autores antigos dizem sobre a formação, as funções e o ensino oral dos druidas, e como terminou em Mona.",
+  "minutos": 8,
+  "aula_cerebro": "02-druidas",
+  "peca_capa": "commons-cabeca-msecke-zehrovice",
+  "aprofundar": { "id": "KFW6ksILu40", "titulo": "Druids: Myth, Magic, and the Truth", "canal": "Free Documentary - History", "inscritos": "1,14 mi", "duracao": "52 min", "idioma": "em inglês" },
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-cabeca-msecke-zehrovice",
+      "frase": "Os sábios dos celtas não deixaram uma linha escrita. Tudo o que sabemos vem de quem os olhava de fora.",
+      "fatos": [ { "n": "0", "rotulo": "textos escritos por druidas" }, { "n": "7", "rotulo": "autores antigos falam deles" }, { "n": "~400", "rotulo": "anos entre o 1º e o último" } ],
+      "legenda": "Cabeça de pedra de Mšecké Žehrovice. Na internet ela aparece como \"cabeça de druida\", mas nenhuma fonte diz quem ela retrata." },
+
+    { "tipo": "baralho", "rotulo": "Quem fala", "titulo": "Sete vozes, nenhuma delas druida",
+      "lead": "César chega a dizer que os druidas não consideravam lícito pôr a doutrina por escrito [[fonte:cesar-guerra-galica, VI.14]]. Então só sobra ouvir os outros. Passe as cartas e veja quem fala, quando e de onde.",
+      "cartas": [
+        { "nome": "César", "ano": "c. 50 a.C.", "de": -58, "ate": -50, "cita": { "fonte": "cesar-guerra-galica", "lugar": "VI.13" },
+          "diz": "Os druidas cuidavam das coisas divinas e dos sacrifícios, e decidiam quase todas as disputas, de crimes a heranças.",
+          "quem": "General romano que conquistou a Gália, escrevendo para o público de Roma.", "repare": "Ele é um conquistador descrevendo povos que combatia." },
+        { "nome": "Diodoro", "ano": "séc. I a.C.", "de": -100, "ate": -1, "cita": { "fonte": "diodoro-biblioteca-historica", "lugar": "V.31.2-5" },
+          "diz": "Chama os druidas de \"filósofos e teólogos\" muito honrados, e diz que ninguém fazia sacrifício sem um filósofo.",
+          "quem": "Grego da Sicília, autor de uma história universal em 40 livros.", "repare": "\"Filósofo\" e \"teólogo\" são palavras gregas: ele traduz os druidas para o que o leitor grego entendia." },
+        { "nome": "Estrabão", "ano": "séc. I a.C. – I d.C.", "de": -60, "ate": 20, "cita": { "fonte": "estrabao-geografia", "lugar": "IV.4.4" },
+          "diz": "Separa três classes honradas, bardos, vates e druidas, e diz que os druidas julgavam até casos de homicídio.",
+          "quem": "Geógrafo grego do tempo de Augusto e Tibério.", "repare": "Ele se apoia em autores anteriores, como Posidônio. Não é testemunha." },
+        { "nome": "Mela", "ano": "c. 43 d.C.", "de": 43, "cita": { "fonte": "pomponio-mela-corografia", "lugar": "III.15" },
+          "diz": "Os druidas ensinavam aos mais nobres, em segredo, por vinte anos, em cavernas ou bosques escondidos.",
+          "quem": "Autor da Hispânia que descreveu o mundo conhecido em latim.", "repare": "Ele concorda com César em dois pontos: os vinte anos e a alma imortal." },
+        { "nome": "Plínio", "ano": "c. 77 d.C.", "de": 77, "cita": { "fonte": "plinio-historia-natural", "lugar": "XVI.249-251" },
+          "diz": "Descreve o rito do visco no carvalho, com foice de ouro e dois touros brancos.",
+          "quem": "Romano autor de uma enciclopédia em 37 livros sobre natureza, medicina e magia.", "repare": "Ele escreve de segunda mão e não diz ter visto o rito." },
+        { "nome": "Tácito", "ano": "c. 115 d.C.", "de": 115, "cita": { "fonte": "tacito-anais", "lugar": "XIV.30" },
+          "diz": "Conta o ataque romano à ilha de Mona, com druidas de mãos erguidas ao céu lançando maldições.",
+          "quem": "Historiador romano, cronista do Império de Augusto a Nero.", "repare": "É o relato do lado que venceu e destruiu os bosques." },
+        { "nome": "Amiano", "ano": "séc. IV d.C.", "de": 300, "ate": 399, "cita": { "fonte": "amiano-historias", "lugar": "XV.9.8" },
+          "diz": "Liga os druidas a confrarias e à imortalidade da alma, \"como determinou a autoridade de Pitágoras\".",
+          "quem": "Oficial romano do século IV, que cita um autor mais antigo, Timágenes.", "repare": "Escreve uns quatro séculos depois de César e compara os druidas a filósofos gregos." }
+      ] },
+
+    { "tipo": "abas", "rotulo": "O que faziam", "titulo": "Juízes, sacerdotes, conselheiros", "inicial": 2,
+      "lead": "Estrabão separa três classes honradas entre os gauleses [[fonte:estrabao-geografia, IV.4.4]]. Toque em cada uma.",
+      "abas": [
+        { "nome": "Bardos", "texto": "Cantores de hinos e poetas.", "extra": "Diodoro acrescenta que cantavam ao som de instrumentos parecidos com liras, exaltando uns e insultando outros [[fonte:diodoro-biblioteca-historica, V.31.2-5]]." },
+        { "nome": "Vates", "texto": "Cuidavam dos sacrifícios e estudavam a natureza.", "extra": "Diodoro fala de adivinhos que liam o futuro pelo voo das aves e pelo sacrifício de animais [[fonte:diodoro-biblioteca-historica, V.31.2-5]]." },
+        { "nome": "Druidas", "texto": "Estudavam a natureza e também a filosofia moral. Confiava-se a eles julgar questões particulares e públicas, e sobretudo os homicídios.", "extra": "Estrabão e Diodoro contam que eles chegavam a parar exércitos em formação de batalha [[fonte:estrabao-geografia, IV.4.4]] [[fonte:diodoro-biblioteca-historica, V.31.2-5]]." }
+      ],
+      "depois": "Segundo César, quem não aceitava a decisão de um druida era proibido de participar dos sacrifícios. Era a pena mais grave entre eles [[fonte:cesar-guerra-galica, VI.13]]." },
+
+    { "tipo": "numero", "valor": 20, "unidade": "anos",
+      "texto": "de estudo, só de memória. César diz que alguns ficavam vinte anos na formação, decorando um grande número de versos [[fonte:cesar-guerra-galica, VI.14]]. Quase um século depois, Pompônio Mela repete o mesmo prazo e acrescenta onde: em cavernas ou em bosques escondidos [[fonte:pomponio-mela-corografia, III.15]]." },
+
+    { "tipo": "repare",
+      "texto": "César dá dois motivos para os druidas não escreverem: não espalhar a doutrina e não enfraquecer a memória dos alunos. Os motivos são suposição dele. Os druidas nunca explicaram nada a ele [[fonte:cesar-guerra-galica, VI.14]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "O que dá para saber de verdade",
+      "id": "39jpILKe64w", "canal": "ReligionForBreakfast", "inscritos": "1,29 mi", "duracao": "11 min",
+      "nota": "Canal de Andrew M. Henry, pesquisador de estudos da religião. O vídeo faz a mesma pergunta desta aula: o que dá para saber de verdade sobre eles." },
+
+    { "tipo": "curiosidade",
+      "texto": "Plínio também conta que os druidas davam valor a um \"ovo\" feito por serpentes, que traria vitória em processos e acesso a reis. Ele mesmo desconfia, chama aquilo de fraude dos \"Magos\" e diz ter visto um desses ovos, mas não o ritual [[fonte:plinio-historia-natural, XXIX.52-54]]." },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe o autor",
+      "perguntas": [
+        { "frase": "Como se encantassem feras.", "opcoes": ["César", "Diodoro", "Tácito"], "certa": "Diodoro",
+          "porque": "Diodoro conta que druidas e bardos avançavam para o meio dos soldados prontos para a batalha e os faziam parar [[fonte:diodoro-biblioteca-historica, V.31.2-5]]." },
+        { "frase": "Religiosidade em coisas frívolas.", "opcoes": ["Mela", "Estrabão", "Plínio"], "certa": "Plínio",
+          "porque": "Plínio fecha a descrição do rito do visco desdenhando dele. Ele mesmo não viu o que descreve [[fonte:plinio-historia-natural, XVI.249-251]]." },
+        { "frase": "Não consideram lícito pôr isso por escrito.", "opcoes": ["César", "Amiano", "Diodoro"], "certa": "César",
+          "porque": "É César, falando da formação dos druidas. Por isso não existe nenhum texto escrito por eles [[fonte:cesar-guerra-galica, VI.14]]." }
+      ] },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "Uma cena", "titulo": "O rito do visco",
+      "lead": "Plínio, o Velho, descreve um ritual no carvalho. Passe as etapas como ele conta, e veja no fim o que ele mesmo admite.",
+      "cartas": [
+        { "nome": "O carvalho", "cita": { "fonte": "plinio-historia-natural", "lugar": "XVI.249-251" }, "repare": "É assim que Plínio conta. Passe até o fim.",
+          "diz": "Nada é mais sagrado para os druidas do que o visco e a árvore onde ele nasce, contanto que seja um carvalho. Para eles, o que nasce ali foi mandado do céu." },
+        { "nome": "A sexta lua", "cita": { "fonte": "plinio-historia-natural", "lugar": "XVI.249-251" }, "repare": "É assim que Plínio conta. Passe até o fim.",
+          "diz": "O visco é raríssimo. Quando acham, o buscam de preferência na sexta lua, que para eles marca o começo dos meses e dos anos." },
+        { "nome": "Os touros", "cita": { "fonte": "plinio-historia-natural", "lugar": "XVI.249-251" }, "repare": "É assim que Plínio conta. Passe até o fim.",
+          "diz": "Preparam sacrifício e banquete debaixo da árvore e trazem dois touros brancos, com os chifres amarrados pela primeira vez." },
+        { "nome": "A foice de ouro", "cita": { "fonte": "plinio-historia-natural", "lugar": "XVI.249-251" }, "repare": "É assim que Plínio conta. Passe até o fim.",
+          "diz": "Um sacerdote de roupa branca sobe na árvore e corta o visco com uma foice de ouro. Embaixo, ele é recebido num manto branco." },
+        { "nome": "O pedido", "cita": { "fonte": "plinio-historia-natural", "lugar": "XVI.249-251" }, "repare": "É assim que Plínio conta. Passe até o fim.",
+          "diz": "Sacrificam os touros pedindo que o deus torne o presente favorável. Acreditam que o visco, bebido, dá fertilidade a animais estéreis e serve contra todos os venenos." },
+        { "nome": "O que Plínio admite", "final": true, "cita": { "fonte": "plinio-historia-natural", "lugar": "XVI.249-251" }, "repare": "Uma descrição detalhada não quer dizer que alguém viu.",
+          "diz": "Ele não diz ter visto nada disso, escreve de segunda mão e fecha chamando tudo de \"religiosidade em coisas frívolas\". Leia a cena sabendo disso." }
+      ] },
+
+    { "tipo": "cena", "rotulo": "A ilha de Mona", "titulo": "A praia",
+      "citacao": "Os druidas, em volta, lançando preces terríveis com as mãos erguidas ao céu, assustaram os soldados pela novidade do espetáculo.",
+      "paragrafos": [ "Tácito descreve o ataque romano à ilha de Mona: druidas na praia e mulheres com tochas, correndo entre as fileiras. Os soldados travaram, depois avançaram, venceram e derrubaram os bosques [[fonte:tacito-anais, XIV.30]].",
+                      "Plínio dá outra notícia sobre o fim: o principado de Tibério suprimiu os druidas na Gália, e a Britânia ainda praticava essa \"arte\" no tempo dele [[fonte:plinio-historia-natural, XXX.13]]." ],
+      "nota": "É o relato do lado vencedor, escrito por Tácito por volta de 115 d.C." },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que César disse, o que se discute hoje", "botao": "Ver o que se discute hoje", "voltar": "Voltar para César",
+      "antes": { "rotulo": "César, c. 50 a.C.", "texto": "A Gália tem duas ordens de prestígio: os druidas, que cuidam das coisas divinas e julgam, e os cavaleiros [[fonte:cesar-guerra-galica, VI.13]]." },
+      "agora": { "rotulo": "Estudiosos hoje", "texto": "Essa divisão em ordens pode ser o modelo romano projetado sobre os gauleses, e não a realidade deles [[fonte:gatt-portela-bello-gallico, PDF p. 9]]. E há um único druida identificado nas fontes sobre a Grã-Bretanha e a Gália [[fonte:olivieri-diviciaco, p. 43]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["druida", "bardo", "vate", "visco", "carvalho", "bosque-sagrado", "mona", "transmigracao-das-almas"] }
+  ]
+}
