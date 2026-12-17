@@ -1,0 +1,94 @@
+{
+  "id": "12-letras-do-ogam",
+  "titulo": "As letras do ogam",
+  "resumo": "Os 20 sinais do ogam em quatro grupos de um a cinco traços, os nomes das letras e a tradição medieval que liga cada letra a uma árvore.",
+  "minutos": 8,
+  "aula_cerebro": null,
+  "peca_capa": "commons-pedra-ogam-llywel",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-pedra-ogam-llywel",
+      "frase": "Traços curtos na quina de uma pedra, contados de um a cinco. Séculos depois, os livros irlandeses ainda sabiam lê-los e deram uma árvore a cada letra.",
+      "fatos": [ { "n": "~400", "rotulo": "textos em ogam conhecidos" }, { "n": "20", "rotulo": "letras principais" }, { "n": "4", "rotulo": "grupos de cinco letras" } ],
+      "legenda": "Pedra de Llywel, no País de Gales, hoje no Museu Britânico. Tem inscrição em ogam e em letras latinas. A página do arquivo a data entre os séculos V e VIII." },
+
+    { "tipo": "abas", "rotulo": "Os grupos", "titulo": "Cinco letras em cada grupo", "inicial": 0,
+      "lead": "As letras do ogam são arrumadas em quatro grupos, chamados aicmí. Cada grupo tem um tipo próprio de traço, que aparece de uma a cinco vezes [[fonte:stifter-ogam-2020, PDF p. 10 (quatro grupos)]]. Toque em cada grupo.",
+      "abas": [
+        { "nome": "B", "texto": "ᚁ Beith (b) · ᚂ Luis (l) · ᚃ Fern (f) · ᚄ Sail (s) · ᚅ Nin (n). Nomes como Stifter os lista [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]]; a letra de cada um, como o Tratado do Ogam dá [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, árvores da floresta (Calder, pp. 275-277)]].",
+          "extra": "O manual medieval diz que os traços deste grupo ficam à direita da linha [[fonte:auraicept-na-neces-calder-1917, Primer, os sinais de cada grupo (Calder, p. 75)]]." },
+        { "nome": "H", "texto": "ᚆ Úath (h) · ᚇ Dair (d) · ᚈ Tinne (t) · ᚉ Coll (c) · ᚊ Ceirt (q) [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]] [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, árvores da floresta (Calder, pp. 275-277)]].",
+          "extra": "Segundo o manual medieval, os traços deste grupo ficam do outro lado, à esquerda da linha [[fonte:auraicept-na-neces-calder-1917, Primer, os sinais de cada grupo (Calder, p. 75)]]. Stifter põe ponto de interrogação no valor de Úath: o \"h\" é o que a tradição medieval diz [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]]." },
+        { "nome": "M", "texto": "ᚋ Muin (m) · ᚌ Gort (g) · ᚍ nGétal (ng) · ᚎ Straif (str) · ᚏ Ruis (r). Nomes em Stifter [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]]; letras no Tratado do Ogam [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, árvores da floresta (Calder, pp. 275-277)]] [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, ruis e ailm (Calder, p. 281)]].",
+          "extra": "O manual medieval diz que estes traços atravessam a linha [[fonte:auraicept-na-neces-calder-1917, Primer, os sinais de cada grupo (Calder, p. 75)]]. Para nGétal e Straif, Stifter marca o som com dúvida (Gʷ? e St?) [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]]." },
+        { "nome": "A", "texto": "ᚐ Ailm (a) · ᚑ Onn (o) · ᚒ Úr (u) · ᚓ Edad (e) · ᚔ Idad (i) [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]]. É o grupo das vogais: elas são entalhes, e todas as consoantes são traços [[fonte:stifter-ogam-2020, PDF p. 10 (vogais em entalhes)]].",
+          "extra": "O manual medieval chama este grupo de \"através da linha\" [[fonte:auraicept-na-neces-calder-1917, Primer, os sinais de cada grupo (Calder, p. 75)]]." }
+      ],
+      "depois": "Depois da fase clássica, entraram letras a mais, as forfeda. Elas são raras nas pedras e mais próprias dos manuscritos medievais [[fonte:stifter-ogam-2020, PDF p. 11 (forfeda)]]. O padrão Unicode de hoje separa assim: 20 letras principais e 6 suplementares [[fonte:unicode-padrao-ogam, §8.15 Ogham, Structure]]." },
+
+    { "tipo": "numero", "valor": 5, "unidade": "traços",
+      "texto": "no máximo, numa letra. O manual medieval dá o exemplo: b tem um traço só, n tem cinco [[fonte:auraicept-na-neces-calder-1917, Primer, de um a cinco traços (Calder, p. 75)]]. O Tratado do Ogam conta do mesmo jeito: b cinco, h cinco, m cinco, a cinco, \"além dos ditongos\" [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, quatro divisões (Calder, pp. 274-275)]]." },
+
+    { "tipo": "repare",
+      "texto": "Em irlandês, a palavra para \"letra\", fid, também quer dizer \"árvore, madeira\" [[fonte:stifter-ogam-2020, PDF p. 10 (fid, letra e árvore)]]. Daí a fama de \"alfabeto das árvores\". Mas Stifter avisa: nem todos os nomes são de árvore, vários são duvidosos e só aparecem ligados ao ogam. A preferência por árvores pode ser mais acaso do que plano [[fonte:stifter-ogam-2020, PDF p. 11 (árvores por acaso?)]]." },
+
+    { "tipo": "baralho", "rotulo": "Tradição medieval", "titulo": "Uma letra, duas árvores",
+      "lead": "O mesmo livro medieval traz duas listas de árvores: uma no manual de gramática (o Primer) e outra no Tratado do Ogam. Os próprios letrados admitiam que algumas dessas árvores já não eram conhecidas [[fonte:auraicept-na-neces-calder-1917, Primer, nomes de árvores (Calder, p. 89)]]. Passe as cartas e compare.",
+      "cartas": [
+        { "nome": "ᚁ Beith", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Primer, beithe e a bétula (Calder, p. 91)" },
+          "diz": "As duas listas concordam: é a bétula. O Primer acrescenta que a primeira mensagem em ogam foi escrita em bétula e levada a Lug.",
+          "quem": "Primer e Tratado do Ogam, Livro de Ballymote, século XIV.", "repare": "O Tratado usa a mesma história para explicar por que o alfabeto começa com b [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, a bétula primeiro (Calder, p. 275)]]." },
+        { "nome": "ᚂ Luis", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Primer, luis a tinne (Calder, p. 91)" },
+          "diz": "No Primer, luis é a sorveira. No Tratado do Ogam, é o olmo [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, árvores da floresta (Calder, pp. 275-277)]].",
+          "quem": "Duas partes do mesmo livro.", "repare": "Hoje, Stifter traduz \"sorveira?\", com ponto de interrogação [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]]." },
+        { "nome": "ᚇ Dair", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Primer, luis a tinne (Calder, p. 91)" },
+          "diz": "As duas listas dizem carvalho [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, árvores da floresta (Calder, pp. 275-277)]].",
+          "quem": "Primer e Tratado do Ogam.", "repare": "É um dos poucos nomes que Stifter traduz sem dúvida: \"oak\", carvalho [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]]." },
+        { "nome": "ᚊ Ceirt", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Primer, queirt a ido (Calder, p. 93)" },
+          "diz": "No Primer, é a macieira. No Tratado, é o azevinho, ou a sorveira, ou o álamo-tremedor: três árvores para uma letra [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, árvores da floresta (Calder, pp. 275-277)]].",
+          "quem": "Duas partes do mesmo livro.", "repare": "Três respostas para uma letra só, no mesmo tratado." },
+        { "nome": "ᚌ Gort", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Primer, queirt a ido (Calder, p. 93)" },
+          "diz": "No Primer, gort é a hera. No Tratado, gort é \"campo de trigo\", e a árvore é o abeto [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, árvores da floresta (Calder, pp. 275-277)]].",
+          "quem": "Duas partes do mesmo livro.", "repare": "\"Campo de trigo\" nem é árvore. É o que Stifter quer dizer com \"nem todos os nomes são de árvore\"." },
+        { "nome": "ᚒ Úr", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Primer, queirt a ido (Calder, p. 93)" },
+          "diz": "No Primer, úr é a urze. No Tratado, é o espinheiro [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, árvores da floresta (Calder, pp. 275-277)]].",
+          "quem": "Duas partes do mesmo livro.", "repare": "Mesmo livro, duas respostas para a mesma letra." },
+        { "nome": "ᚏ Ruis", "cita": { "fonte": "auraicept-na-neces-calder-1917", "lugar": "Tratado do Ogam, ruis e ailm (Calder, p. 281)" },
+          "diz": "O Tratado explica a letra com um enigma: \"o mais intenso dos rubores\" é ruis, o sabugueiro, r. O Primer também diz sabugueiro [[fonte:auraicept-na-neces-calder-1917, Primer, queirt a ido (Calder, p. 93)]].",
+          "quem": "O \"ogam das palavras\" do Tratado, com uma frase-enigma para cada letra.", "repare": "É um enigma de letrado medieval: explica o nome, não a origem da letra." }
+      ] },
+
+    { "tipo": "curiosidade",
+      "texto": "O Tratado do Ogam lista dezenas de variantes do alfabeto. Uma é o \"ogam do pé\": os dedos da mão em volta da canela fazem as letras. À direita da canela, o grupo B; à esquerda, o H; atravessados, o M; bem retos, o A. Um dedo para a primeira letra do grupo, até cinco para a quinta [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, ogam do pé (Calder, p. 297)]]. É o mesmo sistema das pedras, de 1 a 5, virado jogo de mão." },
+
+    { "tipo": "quiz", "rotulo": "Que letra é esta?", "titulo": "Leia os traços",
+      "perguntas": [
+        { "frase": "ᚁ  (um traço só, do lado do grupo B)", "aspas": false, "opcoes": ["Beith", "Nin", "Ailm"], "certa": "Beith",
+          "porque": "Um traço no grupo B é b, Beith. O manual medieval dá esse exemplo: \"b tem um só\" [[fonte:auraicept-na-neces-calder-1917, Primer, de um a cinco traços (Calder, p. 75)]]." },
+        { "frase": "ᚅ  (cinco traços, do lado do grupo B)", "aspas": false, "opcoes": ["Sail", "Nin", "Coll"], "certa": "Nin",
+          "porque": "Cinco traços no grupo B é n, Nin, a quinta letra do grupo: \"n tem cinco\" [[fonte:auraicept-na-neces-calder-1917, Primer, de um a cinco traços (Calder, p. 75)]]." },
+        { "frase": "ᚐ  (um entalhe curto na linha)", "aspas": false, "opcoes": ["Muin", "Úath", "Ailm"], "certa": "Ailm",
+          "porque": "Entalhe é vogal, e um entalhe só é a primeira vogal, a de Ailm [[fonte:stifter-ogam-2020, PDF p. 10 (vogais em entalhes)]] [[fonte:stifter-ogam-2020, PDF p. 11 (os nomes das letras)]]." },
+        { "frase": "Nas pedras, que palavras aparecem quase sempre?", "aspas": false, "opcoes": ["Nomes de árvores", "Nomes de homens", "Orações"], "certa": "Nomes de homens",
+          "porque": "As inscrições são quase só nomes de pessoas, quase todos masculinos, no caso que indica \"de Fulano\" [[fonte:stifter-ogam-2020, PDF p. 7 (o que as pedras dizem)]]. As árvores são dos manuais medievais." }
+      ] },
+
+    { "tipo": "tempo", "rotulo": "Linha do tempo", "titulo": "Das pedras ao computador",
+      "marcos": [
+        { "quando": "séc. IV–V", "titulo": "As pedras mais antigas", "texto": "A opinião comum é que as pedras mais antigas que restam são do começo do século V, talvez do fim do IV [[fonte:stifter-ogam-2020, PDF pp. 3-4 (datação)]]." },
+        { "quando": "séc. V–VII", "titulo": "A fase clássica", "texto": "É a fase clássica do ogam [[fonte:stifter-ogam-2020, PDF pp. 3-4 (datação)]]. Os textos correm pelas quinas da pedra, subindo a partir de baixo, à esquerda [[fonte:stifter-ogam-2020, PDF p. 9 (nas quinas)]]." },
+        { "quando": "séc. IX", "titulo": "Um recado na margem", "texto": "Na margem de uma gramática latina, um escriba escreve em ogam latheirt, \"ressaca enorme\" [[fonte:unicode-padrao-ogam, §8.15 Ogham, Forfeda (latheirt)]]." },
+        { "quando": "séc. XIV", "titulo": "O Livro de Ballymote", "texto": "É deste manuscrito a cópia do Tratado do Ogam editada por Calder [[fonte:auraicept-na-neces-calder-1917, Lista de manuscritos (Calder, introdução)]]. O tratado sobrevive em cópias dos séculos XIV a XVII [[fonte:stifter-ogam-2020, PDF p. 4 (In Lebor Ogaim)]]." },
+        { "quando": "hoje", "titulo": "No computador", "texto": "O padrão Unicode dá a cada letra um código, com nomes na grafia do irlandês moderno: Beith, Luis, Fearn, Sail, Nion e as outras [[fonte:unicode-padrao-ogam, NamesList 18.0.0, bloco 1680–169F]]. A leitura nunca precisou ser decifrada: os letrados irlandeses a passaram adiante sem interrupção [[fonte:stifter-ogam-2020, PDF p. 4 (a leitura nunca se perdeu)]]." }
+      ] },
+
+    { "tipo": "vira", "rotulo": "Tradição × pedras", "titulo": "O que contam os livros, o que mostram as pedras", "botao": "Ver o que as pedras mostram", "voltar": "Voltar para os livros",
+      "antes": { "rotulo": "Tradição medieval, manuscrito do séc. XIV", "texto": "Ogma inventou o ogam no tempo do rei Bres [[fonte:auraicept-na-neces-calder-1917, Tratado do Ogam, Livro de Ballymote fol. 308b (Calder, p. 273)]]. A primeira mensagem foi escrita em bétula para Lug [[fonte:auraicept-na-neces-calder-1917, Primer, beithe e a bétula (Calder, p. 91)]], e as letras têm nomes de árvores [[fonte:auraicept-na-neces-calder-1917, Primer, nomes de árvores (Calder, p. 89)]]. Nas histórias, o ogam é gravado em galhos [[fonte:tain-bo-cuailnge-dunn-1914, Cú Chulainn no vau (Dunn, pp. 36-37)]]." },
+      "agora": { "rotulo": "As pedras e os estudos de hoje", "texto": "Fora as ficções literárias, não há prova confiável de onde nem quando o ogam foi inventado [[fonte:stifter-ogam-2020, PDF p. 10 (quem inventou)]]. As pedras trazem quase só nomes de homens, como \"de Conmac, descendente de Corb\" [[fonte:stifter-ogam-2020, PDF p. 7 (o que as pedras dizem)]]. E nenhum achado confirmou ainda o ogam em varas de madeira [[fonte:stifter-ogam-2020, PDF p. 9 (galhos de madeira)]]." } },
+
+    { "tipo": "repare",
+      "texto": "Fora das pedras pictas, o ogam é coisa irlandesa e medieval. Usá-lo como \"escrita celta\" em sítios antigos do continente não tem base histórica [[fonte:stifter-ogam-2020, PDF p. 3 (ogam no continente)]]. É a avaliação de um especialista de hoje." },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["ogam", "aicme", "fid", "forfeda", "ogma"] }
+  ]
+}

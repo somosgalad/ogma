@@ -1,0 +1,85 @@
+{
+  "id": "15-tempo-sagrado",
+  "titulo": "O tempo sagrado: Coligny e as festas",
+  "resumo": "Uma placa de bronze gaulesa com cinco anos de meses, o que César e Plínio dizem do tempo e as quatro festas que os textos irlandeses contam séculos depois.",
+  "minutos": 8,
+  "aula_cerebro": null,
+  "peca_capa": "commons-calendario-coligny",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-calendario-coligny",
+      "frase": "Uma placa de bronze com cinco anos de meses, gravada na língua dos gauleses. Não é lenda: é objeto de museu.",
+      "fatos": [ { "n": "1897", "rotulo": "ano do achado, num trabalho no campo" }, { "n": "5", "rotulo": "anos de meses gravados na placa" }, { "n": "600", "rotulo": "palavras em celta, segundo o museu" } ],
+      "legenda": "Detalhe do calendário de Coligny, no museu Lugdunum, em Lyon. Segundo o museu, os dias não têm nome: cada um tem só um furo para um pino que marcava a data [[fonte:lugdunum-calendrier-coligny, Comment compter le temps dans l'Antiquité ?]]." },
+
+    { "tipo": "numero", "valor": 150, "unidade": "fragmentos",
+      "texto": "de bronze. É o que sobrou do calendário, segundo o museu que o guarda. Foram achados em 1897, em Coligny, no Ain, na França, durante trabalhos agrícolas [[fonte:lugdunum-calendrier-coligny, L'histoire de l'œuvre]]. Em 1920, Georges Dottin contava 149 pedaços e dizia que a placa fora remontada pelos estudiosos Dissard e Espérandieu [[fonte:dottin-langue-gauloise-1920, p. 172]]." },
+
+    { "tipo": "baralho", "rotulo": "Os meses", "titulo": "Doze nomes e um mês a mais",
+      "lead": "O museu lista doze nomes de mês, cada um com 29 ou 30 dias [[fonte:lugdunum-calendrier-coligny, Comment compter le temps dans l'Antiquité ?]]. Passe as cartas. Os nomes estão gravados na placa; o que eles querem dizer é palpite.",
+      "cartas": [
+        { "nome": "Samon", "cita": { "fonte": "charriere-calendrier-coligny-1963", "lugar": "p. 31" },
+          "diz": "Mês de 30 dias, o primeiro da lista de Charrière. Dottin compara o nome ao irlandês samain, \"fim do verão, 1º de novembro\" [[fonte:dottin-langue-gauloise-1920, p. 284 (samoni)]].",
+          "repare": "Parecença de palavras não prova que o mês gaulês e a festa irlandesa fossem a mesma coisa." },
+        { "nome": "Duman", "cita": { "fonte": "charriere-calendrier-coligny-1963", "lugar": "p. 31" },
+          "diz": "Mês de 29 dias. Na placa, vem acompanhado da abreviação ANM [[fonte:dottin-langue-gauloise-1920, p. 227 (anm)]].",
+          "repare": "Nenhuma fonte fichada diz o que o nome quer dizer." },
+        { "nome": "Riuros", "cita": { "fonte": "charriere-calendrier-coligny-1963", "lugar": "p. 31" },
+          "diz": "Mês de 30 dias. Dottin pensa no irlandês réud, \"geada\", mas dá também outra explicação, com ponto de interrogação [[fonte:dottin-langue-gauloise-1920, p. 282 (riuros)]].",
+          "repare": "Quando o estudioso dá duas saídas, nenhuma é certa." },
+        { "nome": "Giamon", "cita": { "fonte": "charriere-calendrier-coligny-1963", "lugar": "p. 31" },
+          "diz": "Mês de 29 dias. Dottin aproxima o nome de palavras galesas e bretãs para \"inverno\" [[fonte:dottin-langue-gauloise-1920, p. 259 (giamoni)]].",
+          "repare": "A placa não traduz nada: a ligação com o inverno é comparação." },
+        { "nome": "Cantlos", "cita": { "fonte": "dottin-langue-gauloise-1920", "lugar": "p. 241 (cantlos)" },
+          "diz": "Nome de mês que a placa abrevia de vários jeitos: cantlos, cantl, cant. Dottin o compara ao irlandês cétal, \"canto\".",
+          "repare": "É hipótese de um estudioso de 1920." },
+        { "nome": "O mês a mais", "final": true, "cita": { "fonte": "lugdunum-calendrier-coligny", "lugar": "Comment compter le temps dans l'Antiquité ?" },
+          "diz": "Os meses seguem as fases da Lua, mas de tempos em tempos entra um mês a mais para acertar o passo com o ano do sol. Por isso, alguns anos da placa têm 12 meses e outros 13 [[fonte:charriere-calendrier-coligny-1963, p. 31]].",
+          "repare": "Isso está gravado na placa: é a parte mais segura desta aula." }
+      ] },
+
+    { "tipo": "repare",
+      "texto": "Até a grafia muda. O museu escreve anacan, ocron e qutios [[fonte:lugdunum-calendrier-coligny, Comment compter le temps dans l'Antiquité ?]]; Charrière escreve Anagan, Ogron e Cutios [[fonte:charriere-calendrier-coligny-1963, p. 31]]. Dottin avisa que as abreviações são muitas e que alguns sinais depois dos dias têm valor desconhecido [[fonte:dottin-langue-gauloise-1920, p. 173]]." },
+
+    { "tipo": "abas", "rotulo": "Na placa", "titulo": "Três palavras sem tradução certa", "inicial": 0,
+      "lead": "Estas palavras estão gravadas no bronze. O sentido que aparece em cada aba é leitura de estudioso, com ponto de interrogação.",
+      "abas": [
+        { "nome": "MAT", "texto": "Vem depois do nome de alguns meses.", "extra": "Dottin lê como abreviação de matu, \"completo\", e põe ponto de interrogação [[fonte:dottin-langue-gauloise-1920, p. 270 (mat)]]." },
+        { "nome": "ANM", "texto": "Aparece junto de seis meses: Dumann, Anagantios, Giamon, Equos, Elembiv e Cantlos.", "extra": "Dottin lê como anmat, \"mau\", também com ponto de interrogação [[fonte:dottin-langue-gauloise-1920, p. 227 (anm)]]." },
+        { "nome": "ATENOUX", "texto": "Na leitura de Dottin, é o nome da segunda metade de cada mês.", "extra": "Dottin compara ao irlandês athnugud, \"renovação\": de novo, comparação, não tradução [[fonte:dottin-langue-gauloise-1920, p. 229 (atenoux)]]." }
+      ],
+      "depois": "Quem lê MAT como mês bom e ANM como mês ruim está seguindo esse palpite. As próprias leituras de Dottin vêm com ponto de interrogação [[fonte:dottin-langue-gauloise-1920, p. 270 (mat)]]." },
+
+    { "tipo": "curiosidade",
+      "texto": "O calendário não saiu sozinho da terra. Em 1897 apareceram 550 pedaços de bronze: 150 eram do calendário e 400 de uma estátua de Marte [[fonte:lugdunum-calendrier-coligny, L'histoire de l'œuvre]]." },
+
+    { "tipo": "vira", "rotulo": "Dois romanos", "titulo": "O que os antigos contaram, o que a placa mostra", "botao": "Ver a placa", "voltar": "Voltar a César e Plínio",
+      "antes": { "rotulo": "César e Plínio", "texto": "César diz que os gauleses mediam o tempo por noites, não por dias, e que o dia seguia a noite [[fonte:cesar-guerra-galica, VI.18]]. Plínio diz que o visco era colhido no sexto dia da lua, que para eles marcava o começo dos meses, dos anos e de um \"século\" de trinta anos [[fonte:plinio-historia-natural, XVI.249-251]]." },
+      "agora": { "rotulo": "A placa de Coligny", "texto": "O bronze confirma meses que seguem a Lua [[fonte:lugdunum-calendrier-coligny, Comment compter le temps dans l'Antiquité ?]]. Ligar a placa a César e Plínio é leitura dos estudiosos, como Charrière em 1963 [[fonte:charriere-calendrier-coligny-1963, p. 31 (as fontes antigas)]]." } },
+
+    { "tipo": "quiz", "rotulo": "Quem disse?", "titulo": "Adivinhe a fonte",
+      "perguntas": [
+        { "frase": "Não pelo número de dias, mas de noites.", "opcoes": ["Plínio", "César", "Dottin"], "certa": "César",
+          "porque": "É César, no livro VI da Guerra da Gália. Ele escreve de fora, como conquistador [[fonte:cesar-guerra-galica, VI.18]]." },
+        { "frase": "A sexta lua, que marca o começo dos meses e dos anos.", "opcoes": ["César", "Corte de Emer", "Plínio"], "certa": "Plínio",
+          "porque": "Plínio, contando o rito do visco. Ele não diz ter visto o rito [[fonte:plinio-historia-natural, XVI.249-251]]." },
+        { "frase": "O tempo em que as ovelhas saem e são ordenhadas.", "opcoes": ["Corte de Emer", "Plínio", "Museu Lugdunum"], "certa": "Corte de Emer",
+          "porque": "É o conto irlandês da Corte de Emer, explicando o nome Oimelc. Texto medieval: segundo Meyer, os manuscritos são de c. 1050 e de 1300 [[fonte:tochmarc-emire-meyer-1888, p. 232]] [[fonte:tochmarc-emire-meyer-1888, p. 68 (introdução de Meyer)]]." }
+      ] },
+
+    { "tipo": "abas", "rotulo": "As festas", "titulo": "Quatro marcos do ano irlandês", "inicial": 0,
+      "lead": "Estas festas vêm de textos irlandeses medievais. Meyer traduziu a Corte de Emer de manuscritos de c. 1050 e de 1300, mais de mil anos depois de César [[fonte:tochmarc-emire-meyer-1888, p. 68 (introdução de Meyer)]]. É tradição, não relato antigo.",
+      "abas": [
+        { "nome": "Samhain", "texto": "O fim do verão. A Corte de Emer diz que o ano tinha antes só duas metades: verão a partir de Beltaine e inverno de Samuin até Beltaine [[fonte:tochmarc-emire-meyer-1888, p. 232]].", "extra": "O tradutor do glossário de Cormac, no século XIX, explica samuin como 1º de novembro [[fonte:sanas-chormaic-stokes-1868, Gamuin (Stokes, p. 85)]]." },
+        { "nome": "Imbolc", "texto": "O começo da primavera, que o conto chama Oimolc [[fonte:tochmarc-emire-meyer-1888, p. 232]].", "extra": "O glossário de Cormac explica óimelc como \"leite de ovelha\": o tempo em que as ovelhas dão leite [[fonte:sanas-chormaic-stokes-1868, Ói (Stokes, p. 127)]]." },
+        { "nome": "Beltaine", "texto": "O 1º de maio, início do verão [[fonte:tochmarc-emire-meyer-1888, p. 232]].", "extra": "O conto dá duas explicações para o nome: \"fogo favorável\", dos dois fogos dos druidas, ou Bel, \"nome de um ídolo\" [[fonte:tochmarc-emire-meyer-1888, p. 232]]." },
+        { "nome": "Lughnasa", "texto": "O começo do outono. O conto o chama Brón Trogain, o dia de Lammas [[fonte:tochmarc-emire-meyer-1888, p. 232]].", "extra": "O glossário de Cormac explica Lugnasad como festa ou feira de Lugh; Stokes e O'Donovan, no século XIX, a põem em 1º de agosto, com a feira em Tailtin [[fonte:sanas-chormaic-stokes-1868, Lugnasad (Stokes, p. 99)]]." }
+      ],
+      "depois": "Repare em Beltaine: o conto dá duas origens para o mesmo nome. O próprio texto medieval já explicava por palpite [[fonte:tochmarc-emire-meyer-1888, p. 232]]." },
+
+    { "tipo": "repare",
+      "texto": "É tentador juntar o mês Samon da placa à festa irlandesa de Samhain. Dottin compara as duas palavras, mas comparação não é prova [[fonte:dottin-langue-gauloise-1920, p. 284 (samoni)]]. E a placa não fala de festa nenhuma: só de meses e dias [[fonte:lugdunum-calendrier-coligny, Comment compter le temps dans l'Antiquité ?]]." },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["calendario-de-coligny", "mat-anm", "atenoux", "samhain", "imbolc", "beltaine", "lughnasa", "druida"] }
+  ]
+}

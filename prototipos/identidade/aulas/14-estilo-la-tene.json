@@ -1,0 +1,111 @@
+{
+  "id": "14-estilo-la-tene",
+  "titulo": "O estilo La Tène",
+  "resumo": "Como a arte celta desenha: o sítio suíço que deu o nome, os estilos que os estudiosos propõem, a palmeta que virou rosto e a arte das ilhas depois.",
+  "minutos": 10,
+  "aula_cerebro": null,
+  "peca_capa": "commons-capacete-amfreville",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-capacete-amfreville",
+      "frase": "Antes de virar nome de estilo, La Tène era um trecho de margem de lago na Suíça.",
+      "fatos": [ { "n": "150", "rotulo": "anos da descoberta do sítio, festejados em 2007" }, { "n": "4", "rotulo": "estilos na divisão de Jacobsthal" }, { "n": "4000+", "rotulo": "objetos do sítio ainda em estudo" } ],
+      "legenda": "Capacete de Amfreville. Bronze, ferro, ouro e esmalte, séc. IV a.C. segundo a página da foto. Museu de Arqueologia Nacional, Saint-Germain-en-Laye." },
+
+    { "tipo": "baralho", "rotulo": "O nome", "titulo": "De um lago a um estilo",
+      "lead": "Os celtas não chamavam a própria arte de \"La Tène\". O nome é dos arqueólogos. Passe as cartas e veja de onde ele vem.",
+      "cartas": [
+        { "nome": "O lugar", "cita": { "fonte": "kaenel-suica-antiga-2009", "lugar": "§5 (sítio)" },
+          "diz": "O sítio de La Tène fica na margem do rio Thielle, na ponta leste do lago de Neuchâtel, na Suíça. A descoberta fez 150 anos em 2007.",
+          "quem": "Gilbert Kaenel, arqueólogo suíço, em aulas no Collège de France, 2009.", "repare": "Ele põe La Tène ao lado de Alésia e Bibracte entre os sítios que definiram a Idade do Ferro final." },
+        { "nome": "O que era ali", "cita": { "fonte": "kaenel-suica-antiga-2009", "lugar": "§5 (santuário)" },
+          "diz": "Hoje o sítio é lido como um lugar sagrado, onde se expunham troféus de guerra no fim do séc. III a.C., com enfeites e objetos de casa. São mais de 4000 peças.",
+          "quem": "Kaenel, resumindo a pesquisa atual.", "repare": "É leitura de hoje, e o inventário ainda está em andamento." },
+        { "nome": "Quatro estilos", "cita": { "fonte": "schwappach-estilo-inicial-1973", "lugar": "p. 711" },
+          "diz": "Paul Jacobsthal, num livro de 1944, separou a arte de La Tène em quatro estilos: inicial, Waldalgesheim, espadas húngaras e plástico.",
+          "quem": "Frank Schwappach, 1973, resumindo Jacobsthal.", "repare": "Em 1973 essa divisão ainda era a base de todos os estudos." },
+        { "nome": "Rever a divisão", "final": true, "cita": { "fonte": "schwappach-estilo-inicial-1973", "lugar": "p. 711 (revisão)" },
+          "diz": "O próprio Schwappach pede para mudar pontos de Jacobsthal, sobretudo no estilo inicial do séc. V e do começo do IV a.C.",
+          "quem": "Schwappach, 1973.", "repare": "Os estilos são caixas que os estudiosos criaram para organizar as peças. Não são nomes da época." }
+      ] },
+
+    { "tipo": "tempo", "rotulo": "Linha do tempo", "titulo": "Os estilos, um depois do outro",
+      "lead": "As datas são as que os estudiosos propõem. Toque nos marcos.",
+      "marcos": [
+        { "quando": "séc. V a.C.", "titulo": "Estilo inicial", "texto": "Kruta chama de \"Primeiro Estilo\" a arte que surge depois da arte geométrica, com forte traço orientalizante [[fonte:kruta-rinceau-1974, p. 21]]. Rostos e animais aparecem em fíbulas e jarros [[fonte:kruta-fibula-mascaras-1989, p. 7]]." },
+        { "quando": "séc. IV a.C.", "titulo": "Waldalgesheim", "texto": "Surge um estilo vegetal novo. Jacobsthal o batizou com o nome de um túmulo rico em Waldalgesheim, na Alemanha [[fonte:kruta-rinceau-1974, p. 21 (Waldalgesheim)]]. Também se diz estilo vegetal contínuo [[fonte:szabo-armamento-decorado-1996, p. 527]]." },
+        { "quando": "c. 310–280 a.C.", "titulo": "Estilo das espadas", "texto": "Szabó data dessa época o nascimento do estilo das espadas húngaras, nas bainhas decoradas do Danúbio [[fonte:szabo-armamento-decorado-1996, p. 539]]. Para Jacobsthal, ele saiu do estilo de Waldalgesheim [[fonte:szabo-armamento-decorado-1996, p. 529]]." },
+        { "quando": "séc. III a.C.", "titulo": "Estilo plástico", "texto": "Kruta fala de pesquisas plásticas e gráficas que ele chama de maneiristas [[fonte:kruta-rinceau-1974, p. 21 (maneirismo)]]. Numa mesma tumba, uma fíbula de estilo plástico estava junto de uma bainha do estilo das espadas [[fonte:szabo-armamento-decorado-1996, p. 539 (estilo plástico)]]." },
+        { "quando": "Idade do Ferro, nas ilhas", "titulo": "Arte insular", "texto": "Na Grã-Bretanha e na Irlanda, a arte mais antiga nesse estilo recebeu influência do continente [[fonte:megaw-arte-insular-1991, p. 283]]. Uma das escolas britânicas é chamada Torrs-Witham-Wandsworth [[fonte:megaw-arte-insular-1991, p. 283 (Torrs-Witham-Wandsworth)]]." },
+        { "quando": "séc. VII d.C.", "titulo": "Na cruz cristã", "texto": "Faria aponta trísceles no crucifixo irlandês de Athlone, já cristão [[fonte:faria-motivos-insulares-2017, p. 213 (Athlone)]]." }
+      ],
+      "depois": "Os estilos não se trocam como páginas. A fíbula de estilo plástico e a bainha do estilo das espadas foram enterradas juntas." },
+
+    { "tipo": "numero", "valor": 60, "antes": "c.", "unidade": "fíbulas",
+      "texto": "com máscaras eram conhecidas em 1989 [[fonte:kruta-fibula-mascaras-1989, p. 7 (contagem)]]. São broches com rostos humanos, quase sempre junto de cabeças de animais ou de monstros, típicos da fase inicial [[fonte:kruta-fibula-mascaras-1989, p. 7]]. As fíbulas com figuras são quase todas do séc. V a.C. [[fonte:kruta-fibula-mascaras-1989, p. 7 (datação)]]." },
+
+    { "tipo": "galeria", "rotulo": "Ache o rosto", "titulo": "Rostos e bichos escondidos",
+      "lead": "Para Kruta, os rostos da fase inicial não somem no séc. IV a.C. Ficam escondidos entre as folhas, numa arte de alusões e subentendidos [[fonte:kruta-fibula-mascaras-1989, p. 8]]. Escolha uma peça e procure.",
+      "pecas": [ "commons-jarro-waldalgesheim", "commons-testeira-torrs", "commons-escudo-witham", "commons-capacete-agris-lamiot", "commons-gundestrup-serpente", "commons-cabeca-msecke-zehrovice" ],
+      "depois": "No jarro de Waldalgesheim, a alça junta um rosto de homem e uma cabeça de carneiro [[fonte:kruta-fibula-mascaras-1989, p. 17]]. Num dos chifres de Torrs há um rosto gravado de 11 mm [[fonte:megaw-arte-insular-1991, p. 284 (Fig. 1a)]]. A ficha do capacete de Agris fala de uma serpente com chifres no protetor da bochecha." },
+
+    { "tipo": "repare",
+      "texto": "Muitas cabeças da fase inicial têm dois lobos grandes em volta. Kruta lê esses lobos como a folha dupla do visco, e ele mesmo escreve que \"acreditou reconhecer\" isso [[fonte:kruta-fibula-mascaras-1989, p. 13-14]]. Para dizer que o visco era sagrado, ele se apoia em Plínio [[fonte:plinio-historia-natural, XVI.249-251]]. Nenhuma peça vem com legenda. É uma leitura de estudioso." },
+
+    { "tipo": "baralho", "rotulo": "Motivos", "titulo": "Do que é feito um desenho La Tène",
+      "lead": "Passe as cartas: cada motivo, de onde vem e o que os celtas fizeram com ele, segundo quem estudou.",
+      "cartas": [
+        { "nome": "Palmeta", "cita": { "fonte": "kruta-rinceau-1974", "lugar": "p. 23" },
+          "diz": "Numa peça de bronze da Boêmia, copiada de um desenho grego de palmeta entre gavinhas, o coração da palmeta foi trocado por uma máscara.",
+          "quem": "Venceslas Kruta, 1974.", "repare": "Uma folha grega virou rosto. É o \"rosto escondido\" nascendo." },
+        { "nome": "Gavinha", "peca": "commons-capacete-amfreville", "cita": { "fonte": "kruta-rinceau-1974", "lugar": "p. 26" },
+          "diz": "A gavinha vegetal não existe na arte celta do séc. V a.C. Por volta de meados do séc. IV a.C., ganha um peso maior do que tinha na arte grega da mesma época.",
+          "quem": "Kruta, 1974.", "repare": "Ele usa o capacete de Amfreville como exemplo de gavinhas ligadas num friso contínuo [[fonte:kruta-rinceau-1974, p. 27]]." },
+        { "nome": "A gavinha celta", "cita": { "fonte": "kruta-rinceau-1974", "lugar": "p. 28" },
+          "diz": "A forma clássica da gavinha quase não aparece. O que domina é uma variante \"tipicamente celta\": as flores se fundem à haste e viram inchaços triangulares.",
+          "quem": "Kruta, 1974.", "repare": "Ele escreve \"provavelmente\". É hipótese sobre como a forma nasceu." },
+        { "nome": "Tríscele e espiral", "cita": { "fonte": "szabo-armamento-decorado-1996", "lugar": "p. 546" },
+          "diz": "Nas bainhas de espada da bacia dos Cárpatos, espirais, laços em oito, trísceles e linhas onduladas enchem os vazios entre as hastes.",
+          "quem": "Miklós Szabó, 1996.", "repare": "Para ele, o desenho mais abstrato dessas bainhas não é sinal de decadência [[fonte:szabo-armamento-decorado-1996, p. 548]]." },
+        { "nome": "Dragões", "cita": { "fonte": "szabo-armamento-decorado-1996", "lugar": "p. 542" },
+          "diz": "Nas bainhas de Cernon-sur-Coole e de Drna, as cabeças de animais fantásticos funcionam como assinatura da oficina.",
+          "quem": "Szabó, 1996.", "repare": "\"Assinatura\" é leitura dele: ninguém assinou com letras." },
+        { "nome": "Nas ilhas, séculos depois", "final": true, "peca": "commons-espelho-desborough", "cita": { "fonte": "faria-motivos-insulares-2017", "lugar": "p. 212-213" },
+          "diz": "Semiespirais e trísceles, que já existiam no La Tène do continente, foram os motivos preferidos e desenvolvidos na arte insular da Irlanda nos séculos seguintes.",
+          "quem": "Beatriz Faria, nota de pesquisa de graduação, 2017, apoiada em Harding.", "repare": "É texto curto, de iniciante, e repete outro autor. Serve de pista, não de prova." }
+      ] },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Bichos escondidos num escudo",
+      "id": "lzEX6A1cXwA", "canal": "The British Museum", "inscritos": "804 mil", "duracao": "5 min", "idioma": "em inglês",
+      "nota": "Canal oficial do Museu Britânico, série DECODED, com Julia Farley, curadora da Idade do Ferro europeia. Segundo a descrição do vídeo, os redemoinhos do escudo de Witham são aves e animais, entre eles um javali. O escudo está na galeria acima." },
+
+    { "tipo": "abas", "rotulo": "Origem", "titulo": "De onde veio o estilo vegetal?", "inicial": 2,
+      "lead": "O estilo de Waldalgesheim tem nome de um túmulo na Renânia. Mas onde ele nasceu? Três respostas, todas de estudiosos.",
+      "abas": [
+        { "nome": "Um artista só", "texto": "Jope e Jacobsthal viam as joias de Waldalgesheim como obra de um só artista, inspirado num balde grego importado de Tarento.", "extra": "Driehaus achou o trabalho de várias oficinas no mesmo túmulo, e Kruta dá a teoria por refutada. O parentesco entre o balde e o torque continua sem explicação [[fonte:kruta-rinceau-1974, p. 22]]." },
+        { "nome": "Escolha celta", "texto": "Os artesãos lidavam com motivos gregos e etruscos com facilidade demais para serem copistas de ocasião [[fonte:kruta-rinceau-1974, p. 23 (modelos)]].", "extra": "Para Kruta, a gavinha entrou por escolha deliberada de quem conhecia bem o repertório greco-etrusco [[fonte:kruta-rinceau-1974, p. 30]]." },
+        { "nome": "Norte da Itália", "texto": "Kruta propõe que o estilo nasceu no norte da Itália ocupado pelos celtas, onde havia contato direto com gregos e etruscos [[fonte:kruta-rinceau-1974, p. 30 (Itália)]].", "extra": "Szabó, em 1996, vai pelo mesmo caminho [[fonte:szabo-armamento-decorado-1996, p. 529 (Itália)]]." }
+      ] },
+
+    { "tipo": "quiz", "rotulo": "Qual estilo?", "titulo": "Adivinhe o estilo",
+      "perguntas": [
+        { "aspas": false, "frase": "Broches com rostos humanos e cabeças de animais, quase todos do séc. V a.C.", "opcoes": ["Estilo inicial", "Estilo das espadas", "Arte insular"], "certa": "Estilo inicial",
+          "porque": "As fíbulas com máscaras são vistas como típicas da fase inicial da arte de La Tène [[fonte:kruta-fibula-mascaras-1989, p. 7]]." },
+        { "aspas": false, "frase": "Estilo vegetal do séc. IV a.C., com nome de um túmulo rico na Alemanha", "opcoes": ["Estilo plástico", "Waldalgesheim", "Estilo inicial"], "certa": "Waldalgesheim",
+          "porque": "Jacobsthal tirou o nome do achado mais espetacular, o de Waldalgesheim [[fonte:kruta-rinceau-1974, p. 21 (Waldalgesheim)]]." },
+        { "aspas": false, "frase": "Bainhas de espada decoradas que nascem por volta de 310–280 a.C. no Danúbio", "opcoes": ["Estilo das espadas", "Waldalgesheim", "Arte insular"], "certa": "Estilo das espadas",
+          "porque": "É a data que Szabó propõe para o nascimento do estilo das espadas húngaras [[fonte:szabo-armamento-decorado-1996, p. 539]]." },
+        { "aspas": false, "frase": "Placas de bainha de bronze, gravadas por inteiro, quase nunca vistas no continente", "opcoes": ["Estilo das espadas", "Estilo plástico", "Arte insular"], "certa": "Arte insular",
+          "porque": "São as bainhas do norte da Irlanda. No continente, as bainhas do estilo das espadas são de ferro [[fonte:megaw-arte-insular-1991, p. 284 (Irlanda)]]." }
+      ] },
+
+    { "tipo": "vira", "rotulo": "Hoje", "titulo": "O que veio do Mediterrâneo, o que é invenção celta", "botao": "Ver o que é invenção", "voltar": "Voltar ao Mediterrâneo",
+      "antes": { "rotulo": "Veio do Mediterrâneo", "texto": "Palmeta e gavinha vêm de modelos gregos e etruscos, que os artesãos celtas conheciam bem [[fonte:kruta-rinceau-1974, p. 23 (modelos)]]. Para Schwappach, as palmetas do estilo inicial aparecem sobretudo no Reno médio e no centro da França [[fonte:schwappach-estilo-inicial-1973, p. 711-712]]." },
+      "agora": { "rotulo": "Invenção celta, segundo Kruta", "texto": "A gavinha ganha um peso que não tinha na arte grega [[fonte:kruta-rinceau-1974, p. 26]], muda de forma numa variante \"tipicamente celta\" [[fonte:kruta-rinceau-1974, p. 28]] e o centro da palmeta vira rosto [[fonte:kruta-rinceau-1974, p. 23]]. Tudo isso é hipótese de estudioso." } },
+
+    { "tipo": "curiosidade", "peca": "commons-testeira-torrs",
+      "texto": "Os chifres da testeira de Torrs, na Escócia, não faziam parte da peça na origem: foram juntados depois. A testeira lembra os escudos de Witham e Wandsworth, e os chifres gravados lembram as bainhas do norte da Irlanda [[fonte:megaw-arte-insular-1991, p. 284]]." },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": [ "la-tene", "estilo-de-waldalgesheim", "palmeta", "triscele", "arte-insular", "visco", "torque" ] }
+  ]
+}

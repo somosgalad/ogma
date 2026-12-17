@@ -1,0 +1,83 @@
+{
+  "id": "13-o-outro-mundo",
+  "titulo": "O Outro Mundo",
+  "resumo": "Ilhas sem morte além do mar, um povo dentro dos montes e o reino galês de Annwfn, como as histórias medievais da Irlanda e de Gales os contam.",
+  "minutos": 9,
+  "aula_cerebro": null,
+  "peca_capa": "commons-barco-broighter",
+  "blocos": [
+    { "tipo": "abertura", "peca": "commons-barco-broighter",
+      "frase": "Uma ilha onde ninguém morre, um povo que mora dentro dos montes, um rei de outro mundo caçando num bosque de Gales. Tudo escrito na Idade Média, muitos séculos depois dos celtas antigos.",
+      "fatos": [ { "n": "3", "rotulo": "outros mundos nesta aula: o mar, o monte e Annwfn" }, { "n": "~1.000", "rotulo": "anos entre a Viagem de Bran e o poema de Oisín, segundo Nutt" }, { "n": "XVIII", "rotulo": "século do poema de Oisín na Terra da Juventude" } ],
+      "legenda": "Barco de ouro de Broighter, achado na Irlanda em 1896 (ilustração de 1902). A ficha da peça não a liga a nenhuma destas histórias." },
+
+    { "tipo": "baralho", "modo": "cena", "rotulo": "Uma viagem", "titulo": "A Viagem de Bran, do chamado à volta",
+      "lead": "O poema irlandês costuma ser chamado de immram, uma viagem por mar, mas uma lista medieval o chama de echtra, a aventura de um herói no outro mundo [[fonte:santos-narrativas-outro-mundo, p. 70 (Immram ou Echtra)]] [[fonte:santos-narrativas-outro-mundo, p. 71 (echtrae e immrama)]]. Passe as etapas como o poema conta.",
+      "cartas": [
+        { "nome": "A música", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§§ 1-2 (Meyer, pp. 2-4)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "Bran ouve uma música tão doce que dorme. Acorda com um ramo de prata ao lado. Depois, com as muralhas fechadas, uma mulher \"de terras desconhecidas\" aparece na casa real e canta cinquenta quadras." },
+        { "nome": "Sem morte", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§ 10 (Meyer, p. 6)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "Ela descreve a terra de onde vem pelo que falta nela: \"sem pesar, sem tristeza, sem morte, sem doença alguma, sem fraqueza\"." },
+        { "nome": "Mar ou planície", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§§ 33-34 (Meyer, pp. 16-18)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "No mar, Manannán canta que o mar claro onde Bran rema é, para ele, do seu carro, uma planície florida. É o mesmo lugar, visto com outros olhos." },
+        { "nome": "A Ilha da Alegria", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§ 61 (Meyer, pp. 28-30)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "Bran passa por uma ilha onde todos riem de boca aberta e não conversam. Um dos seus homens desce, fica igual aos outros e é deixado lá." },
+        { "nome": "A Terra das Mulheres", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§ 62 (Meyer, p. 30)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "A chefe das mulheres puxa o barco com um novelo que gruda na mão de Bran. Lá a comida nunca acaba. Parece um ano, mas são muitos anos." },
+        { "nome": "As cinzas", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§§ 64-65 (Meyer, pp. 32-34)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "Na volta, ninguém conhece Bran, só a \"Viagem de Bran\" das histórias antigas. Nechtan pula na praia e vira um monte de cinzas, como se estivesse enterrado havia séculos." },
+        { "nome": "O sumiço", "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§ 66 (Meyer, p. 34)" }, "repare": "É assim que o poema conta. Passe até o fim.",
+          "diz": "Bran não desembarca. Conta tudo, escreve as quadras em ogam e se despede. Daquela hora em diante, ninguém sabe das suas andanças." },
+        { "nome": "O que o poema mostra", "final": true, "cita": { "fonte": "imram-brain-meyer-1895", "lugar": "§ 26 (Meyer, p. 14)" }, "repare": "É um poema de ambiente cristão, não um texto pagão intacto.",
+          "diz": "No meio do canto da mulher do Outro Mundo entra o anúncio de \"um grande nascimento\": o filho de uma mulher cujo companheiro não será conhecido. É o nascimento de Cristo." }
+      ] },
+
+    { "tipo": "numero", "valor": 150, "unidade": "ilhas",
+      "texto": "no oceano a oeste da Irlanda, canta a mulher a Bran, cada uma duas ou três vezes maior que a Irlanda [[fonte:imram-brain-meyer-1895, § 25 (Meyer, p. 12)]]. No poema, o Outro Mundo fica além do mar, no rumo do pôr do sol." },
+
+    { "tipo": "abas", "rotulo": "Onde fica", "titulo": "Na planície, no monte, no reino de Annwfn", "inicial": 0,
+      "lead": "As histórias medievais dão muitos nomes ao outro mundo: Ilha da Alegria, Terra das Mulheres, Mag Mell, Terra Prometida, Tír na nÓg [[fonte:santos-narrativas-outro-mundo, pp. 73-74 (os nomes do outro mundo)]]. Toque em três deles.",
+      "abas": [
+        { "nome": "Mag Mell", "texto": "Na Viagem de Bran, Manannán fala de \"Mag Mell de muitas flores\", cheia de cavalos que Bran não vê [[fonte:imram-brain-meyer-1895, § 39 (Meyer, p. 20)]]. O editor Kuno Meyer anota que é o nome mais frequente do paraíso irlandês [[fonte:imram-brain-meyer-1895, § 34, nota de Meyer (p. 18)]].",
+          "extra": "No Leito de Doença de Cú Chulainn, Mag Mell é onde mora Labraid. Para chegar lá, atravessa-se um lago num barco de bronze até uma ilha com palácio [[fonte:leahy-heroic-romances-1905, O Leito de Doença de Cú Chulainn (Leahy, p. 62)]] [[fonte:leahy-heroic-romances-1905, O Leito de Doença de Cú Chulainn (Leahy, p. 62, a ilha)]]." },
+        { "nome": "Os síde", "texto": "Na história de Connla, a mulher do Outro Mundo diz que ela e os seus moram num grande síd, um monte, e por isso se chamam aes síde, \"povo do monte\" [[fonte:imram-brain-meyer-1895, Nutt, p. 145 (Echtra Condla)]].",
+          "extra": "O estudioso Alfred Nutt, em 1895, liga esse povo aos Túatha Dé Danann e às \"fadas\" do folclore irlandês [[fonte:imram-brain-meyer-1895, Nutt, pp. 174-175 (o monte oco)]]. Na Viagem de Bran, o filho de Manannán será querido \"de cada outeiro das fadas\" [[fonte:imram-brain-meyer-1895, § 52 (Meyer, p. 24)]]." },
+        { "nome": "Annwfn", "texto": "No conto galês de Pwyll, um caçador se apresenta: \"Arawn, um rei de Annwvyn, sou eu.\" Ele propõe trocar de lugar com Pwyll por um ano [[fonte:mabinogion-guest-1849, Pwyll, Príncipe de Dyved (edição de 1906, p. 14)]] [[fonte:mabinogion-guest-1849, Pwyll, Príncipe de Dyved (edição de 1906, pp. 14-15)]].",
+          "extra": "Annwfn é uma corte rica, com caça, música e banquete [[fonte:mabinogion-guest-1849, Pwyll, Príncipe de Dyved (edição de 1906, p. 16)]]. Depois do ano lá, Pwyll passa a se chamar \"Chefe de Annwvyn\" [[fonte:mabinogion-guest-1849, Pwyll, Chefe de Annwvyn (edição de 1906, p. 18)]]." }
+      ],
+      "depois": "Os textos misturam as imagens: a mulher que leva Connla pelo mar fala dos seus como aes síde, e as \"mulheres do monte\" do Leito de Doença também moram do outro lado da água [[fonte:imram-brain-meyer-1895, Nutt, p. 177 (mar e monte misturados)]]." },
+
+    { "tipo": "repare",
+      "texto": "Tudo isso é tradição medieval. A data mais antiga da Viagem de Bran, o século VII, é palpite do editor Kuno Meyer [[fonte:imram-brain-meyer-1895, Introdução (Meyer, p. xvi)]]. E estudiosos de hoje não leem mais esses textos como retrato direto dos celtas da Idade do Ferro [[fonte:tacla-johnston-estudos-celticos, p. 615 (Irlanda)]]." },
+
+    { "tipo": "video", "rotulo": "Assista", "titulo": "Oisín e a terra da juventude",
+      "id": "1nFcXcPldzY", "canal": "TED-Ed", "inscritos": "23,1 mi", "duracao": "4 min", "idioma": "em inglês",
+      "nota": "Canal educativo do TED. Pelo título, o vídeo reconta o mito de Oisín e da terra da juventude eterna. É reconto moderno, e a versão conhecida dessa história é um poema do século XVIII [[fonte:imram-brain-meyer-1895, Nutt, pp. 149-151 (Oisín na Terra da Juventude)]]." },
+
+    { "tipo": "quiz", "rotulo": "De onde vem?", "titulo": "Adivinhe o texto",
+      "perguntas": [
+        { "frase": "Pareceu-lhes um ano; eram muitos anos.", "opcoes": ["Viagem de Bran", "Mabinogion", "Leito de Doença de Cú Chulainn"], "certa": "Viagem de Bran",
+          "porque": "É a Terra das Mulheres, na Viagem de Bran: lá o tempo corre diferente [[fonte:imram-brain-meyer-1895, § 62 (Meyer, p. 30)]]." },
+        { "frase": "Arawn, um rei de Annwvyn, sou eu.", "opcoes": ["Viagem de Bran", "Mabinogion", "Leito de Doença de Cú Chulainn"], "certa": "Mabinogion",
+          "porque": "É o conto galês de Pwyll, no Mabinogion, na tradução de Charlotte Guest [[fonte:mabinogion-guest-1849, Pwyll, Príncipe de Dyved (edição de 1906, p. 14)]]." },
+        { "frase": "Em Mag Mell, a Planície do Deleite.", "opcoes": ["Viagem de Bran", "Mabinogion", "Leito de Doença de Cú Chulainn"], "certa": "Leito de Doença de Cú Chulainn",
+          "porque": "É Liban respondendo onde mora Labraid, no Leito de Doença de Cú Chulainn [[fonte:leahy-heroic-romances-1905, O Leito de Doença de Cú Chulainn (Leahy, p. 62)]]." }
+      ] },
+
+    { "tipo": "curiosidade",
+      "texto": "No Mabinogion, Pwyll reconhece que algo é estranho pelos cães: brancos, brilhantes, de orelhas vermelhas [[fonte:mabinogion-guest-1849, Pwyll, Príncipe de Dyved (edição de 1906, p. 13)]]. São os cães de Arawn, rei de Annwfn. Uma nota da edição de 1906 diz que Annwfn costuma ser traduzido como \"Inferno\", mas que \"Regiões Inferiores\" seria mais exato [[fonte:mabinogion-guest-1849, Notas, Annwvyn (edição de 1906, p. 289)]]." },
+
+    { "tipo": "cena", "rotulo": "Viagem de Bran", "titulo": "A volta",
+      "citacao": "Assim que tocou a terra da Irlanda, logo virou um monte de cinzas, como se tivesse estado na terra por muitas centenas de anos.",
+      "paragrafos": [ "Nechtan pula do barco ao chegar à Irlanda. Os anos que não sentiu na Terra das Mulheres caem de uma vez [[fonte:imram-brain-meyer-1895, §§ 64-65 (Meyer, pp. 32-34)]].",
+                      "O mesmo aviso volta, séculos depois, no poema de Oisín: se descer do cavalo, ele será \"um velho, murcho e cego\" [[fonte:imram-brain-meyer-1895, Nutt, p. 150 (o aviso de Niam)]]." ],
+      "nota": "Poema irlandês medieval, na tradução de Kuno Meyer (1895). Tradução para o português feita com IA." },
+
+    { "tipo": "vira", "rotulo": "Antigo e medieval", "titulo": "\"Outro mundo\" em Lucano não é o Outro Mundo de Bran", "botao": "Ver os textos medievais", "voltar": "Voltar para Lucano",
+      "antes": { "rotulo": "Lucano, c. 65 d.C.", "texto": "O poeta romano diz que, segundo os druidas, as almas não vão aos reinos dos mortos: o mesmo espírito rege os membros \"em outro mundo\" (orbe alio), e a morte é o meio de uma longa vida. Ele mesmo duvida: \"se é verdade o que cantais\" [[fonte:lucano-farsalia, I.444-462]]." },
+      "agora": { "rotulo": "Textos medievais", "texto": "Nas histórias irlandesas, entra-se vivo no outro mundo, sem esperar a morte [[fonte:santos-narrativas-outro-mundo, p. 74 (sem morrer)]]. Bran vai e volta de barco [[fonte:imram-brain-meyer-1895, §§ 64-65 (Meyer, pp. 32-34)]]. São textos muito mais tardios, que não servem como retrato da crença antiga [[fonte:tacla-johnston-estudos-celticos, p. 615 (Irlanda)]]." } },
+
+    { "tipo": "termos", "rotulo": "Palavras da aula", "titulo": "Vire as cartas",
+      "termos": ["outro-mundo", "mag-mell", "side", "tir-na-nog", "annwfn", "manannan", "tuatha-de-danann"] }
+  ]
+}
