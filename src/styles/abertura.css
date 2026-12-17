@@ -23,7 +23,11 @@
 .fio-lateral a span { position: absolute; left: 28px; top: -4px; white-space: nowrap; padding: 3px 8px; border-radius: 6px; background: var(--fundo); box-shadow: inset 0 0 0 1px var(--risco);
   font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--nevoa); opacity: 0; transform: translateX(-6px); transition: opacity 0.25s, transform 0.3s var(--mola); pointer-events: none; }
 .fio-lateral a[aria-current] i { background: var(--sinal); transform: scaleX(1.6); }
+.fio-lateral a span b { font-weight: 500; }
+.fio-lateral a span em { font-style: normal; }
+/* estação atual: só o número, numa etiqueta pequena que cabe no espaço antes do texto */
 .fio-lateral a[aria-current] span, .fio-lateral a:hover span, .fio-lateral a:focus-visible span { opacity: 1; transform: none; color: var(--gelo); }
+.fio-lateral a[aria-current]:not(:hover, :focus-visible) span em { display: none; }
 @keyframes encher { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 /* Melhoria: onde o navegador liga a animação à rolagem pelo CSS, nem precisa do script */
 @supports (animation-timeline: scroll()) {

@@ -48,12 +48,13 @@ const letras = [..."OGMA"];
     {/* grade técnica de fundo, fixa e bem apagada (uma camada só, sem repintar ao rolar) */}
     <div class="inicio__grade" aria-hidden="true"></div>
 
-    {/* O fio lateral: um risco por estação; a linha enche conforme a rolagem. Também serve de atalho. */}
+    {/* O fio lateral: um risco por estação; a linha enche conforme a rolagem. Também serve de atalho.
+        Na estação atual aparece só o número (não cobre o texto); o nome inteiro, no mouse ou no foco. */}
     <nav class="fio-lateral" aria-label="Trechos da página">
       <span class="fio-lateral__trilho" aria-hidden="true"><span class="fio-lateral__cheio" id="fio-cheio"></span></span>
       <ol>
         {estacoes.map((e, i) => (
-          <li><a href={`#${e.id}`} data-estacao={e.id}><i aria-hidden="true"></i><span>{dois(i)} · {e.nome}</span></a></li>
+          <li><a href={`#${e.id}`} data-estacao={e.id}><i aria-hidden="true"></i><span><b>{dois(i)}</b><em> · {e.nome}</em></span></a></li>
         ))}
       </ol>
     </nav>
