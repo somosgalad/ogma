@@ -299,7 +299,8 @@ html { scroll-behavior: smooth; }
 /* ligado: o lado de hoje começa apagado e desfocado (o desfoque troca de uma vez; só opacidade e posição animam) */
 .vira.ligado .vira__lado--hoje { opacity: 0.25; filter: blur(4px); transform: translateX(-12px); }
 .vira.ligado.virado .vira__lado--hoje { opacity: 1; filter: none; transform: none; }
-.vira.ligado.virado .vira__lado--antes { opacity: 0.45; }
+/* 0,65 mantém o texto de antes em 4,8:1 (WCAG 1.4.3); ele recua, mas continua legível */
+.vira.ligado.virado .vira__lado--antes { opacity: 0.65; }
 .vira__botao { grid-column: 1 / -1; justify-self: start; }
 
 /* ——— fim ——— */

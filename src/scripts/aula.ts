@@ -274,7 +274,11 @@ for (const lista of todos(".termos")) {
       frente.setAttribute("aria-expanded", String(virado));
       frente.inert = virado;
       verso.inert = !virado;
-      (virado ? voltar : frente).focus({ preventScroll: true });
+      // O foco vai para o lado que ficou de frente e a página rola só o necessário para ele aparecer
+      // (antes o preventScroll deixava o "Voltar" fora da janela, WCAG 2.4.11).
+      const alvo = virado ? voltar : frente;
+      alvo.focus({ preventScroll: true });
+      alvo.scrollIntoView({ block: "nearest" });
     };
     verso.inert = true;
     frente.addEventListener("click", () => virar(true));
@@ -286,11 +290,15 @@ for (const lista of todos(".termos")) {
 for (const raiz of todos("[data-vira]")) {
   const botao = raiz.querySelector<HTMLButtonElement>(".vira__botao");
   const rotulo = botao?.querySelector("span");
-  if (!botao || !rotulo) continue;
+  const hoje = raiz.querySelector<HTMLElement>(".vira__lado--hoje");
+  if (!botao || !rotulo || !hoje) continue;
   raiz.classList.add("ligado");
   botao.hidden = false;
+  // O lado de hoje começa apagado: inerte, o Tab não cai num link que não se lê (como nos termos que viram).
+  hoje.inert = true;
   botao.addEventListener("click", () => {
     const virado = raiz.classList.toggle("virado");
+    hoje.inert = !virado;
     botao.setAttribute("aria-pressed", String(virado));
     rotulo.textContent = (virado ? botao.dataset.voltar : botao.dataset.ir) ?? "";
   });
