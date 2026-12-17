@@ -4,6 +4,7 @@
 // Com "reduzir movimento" ligado no aparelho, nada se mexe: a página fica no estado final, já completa.
 import { contar, prepararContagem } from "./contar.ts";
 import { decifrar } from "./decifrar.ts";
+import { ligarEfeitos } from "./abertura-efeitos.ts";
 
 const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const raiz = document.getElementById("inicio-raiz");
@@ -38,6 +39,7 @@ for (const link of todos<HTMLAnchorElement>(".abre-cita")) {
 
 if (raiz && !reduzir) {
   raiz.classList.add("ligado");
+  ligarEfeitos(raiz); // parallax, faixas, lente, lupa e o "Ogma" que vira ogam
   for (const el of todos(".numero-vivo")) prepararContagem(el);
 
   // ═══ entrada: a haste atravessa, as letras se gravam e o nome decifra ═══

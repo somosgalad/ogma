@@ -13,6 +13,7 @@ import { obraLadoALado, obras, trechosDa } from "../lib/cerebro.ts";
 import { ogam } from "../lib/ogam.ts";
 import { trechoGaveta } from "../lib/vivas.ts";
 import "../styles/abertura.css";
+import "../styles/abertura-efeitos.css";
 
 const fontes = await getCollection("fontes");
 const imagens = new Map((await getCollection("imagens")).map((i) => [i.data.id, i.data]));
@@ -42,11 +43,18 @@ const estacoes = [
 ];
 const dois = (n: number) => String(n).padStart(2, "0");
 const letras = [..."OGMA"];
+// Faixa que corre entre as estações (versão "rolar"): os títulos reais das fontes do cérebro, nada inventado.
+const faixa = fontes.map((f) => `${f.data.titulo}${f.data.autores?.[0] ? ` · ${f.data.autores[0]}` : ""}`);
+const metade = Math.ceil(faixa.length / 2);
+const faixas = [faixa.slice(0, metade), faixa.slice(metade)];
 ---
 <Base titulo="Ogma" descricao="Os celtas, estudados pelas fontes. Cada frase diz de onde veio.">
   <div class="inicio" id="inicio-raiz">
     {/* grade técnica de fundo, fixa e bem apagada (uma camada só, sem repintar ao rolar) */}
     <div class="inicio__grade" aria-hidden="true"></div>
+
+    {/* Lente: um círculo que acende a grade de fundo embaixo do mouse (só com mouse de verdade) */}
+    <div class="lente" aria-hidden="true"><div class="lente__grade"></div></div>
 
     {/* O fio lateral: um risco por estação; a linha enche conforme a rolagem. Também serve de atalho.
         Na estação atual aparece só o número (não cobre o texto); o nome inteiro, no mouse ou no foco. */}
@@ -64,7 +72,7 @@ const letras = [..."OGMA"];
       <span class="canto canto--sd t-dado" aria-hidden="true">{imagens.size} peças · {vivas.length} aulas</span>
       {/* A haste do ogam atravessa a tela e as quatro letras (O, G, M, A) se gravam uma a uma */}
       <div class="entrada__pedra" aria-hidden="true">
-        <span class="entrada__haste"></span>
+        <span class="entrada__haste"><span class="entrada__pulso"></span></span>
         <span class="entrada__letras">
           {letras.map((l) => <span class="entrada__letra"><b class="t-ogam">{ogam(l.toLowerCase())}</b><small class="t-dado">{l}</small></span>)}
         </span>
@@ -74,7 +82,19 @@ const letras = [..."OGMA"];
       <a class="entrada__desce t-rotulo" href="#pedra"><i aria-hidden="true"></i>Role para entrar</a>
     </section>
 
+    {/* Duas faixas com os títulos das fontes, correndo em sentidos opostos */}
+    <div class="faixa" aria-hidden="true">
+      {faixas.map((linha) => (
+        <div class="faixa__linha">
+          {[0, 1].map(() => (
+            <span class="faixa__corre">{linha.map((t) => <span>{t}<b class="t-ogam">᚛᚜</b></span>)}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+
     <section class="estacao" id="pedra" data-nome="O que não se escrevia">
+      <span class="estacao__num" aria-hidden="true">01</span>
       <div class="estacao__texto">
         <span class="t-rotulo">Estação 01 de 04 · fonte antiga</span>
         <h2 class="estacao__titulo t-titulo" data-texto="O que não se escrevia">O que não se escrevia</h2>
@@ -104,6 +124,7 @@ const letras = [..."OGMA"];
     </section>
 
     <section class="estacao estacao--dir" id="torque" data-nome="Torque de Snettisham">
+      <span class="estacao__num" aria-hidden="true">02</span>
       <div class="estacao__texto">
         <span class="t-rotulo">Estação 02 de 04 · peça</span>
         <h2 class="estacao__titulo t-titulo" data-texto="O Grande Torque de Snettisham">O Grande Torque de Snettisham</h2>
@@ -125,6 +146,7 @@ const letras = [..."OGMA"];
     </section>
 
     <section class="estacao" id="escudo" data-nome="Escudo de Battersea">
+      <span class="estacao__num" aria-hidden="true">03</span>
       <div class="estacao__texto">
         <span class="t-rotulo">Estação 03 de 04 · peça</span>
         <h2 class="estacao__titulo t-titulo" data-texto="O Escudo de Battersea">O Escudo de Battersea</h2>
@@ -145,6 +167,7 @@ const letras = [..."OGMA"];
     </section>
 
     <section class="estacao estacao--dir" id="livro" data-nome="A biblioteca">
+      <span class="estacao__num" aria-hidden="true">04</span>
       <div class="estacao__texto">
         <span class="t-rotulo">Estação 04 de 04 · biblioteca</span>
         <h2 class="estacao__titulo t-titulo" data-texto="A biblioteca">A biblioteca</h2>
