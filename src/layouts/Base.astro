@@ -84,13 +84,14 @@ const menu = [
       // No celular o menu rola de lado: a seção atual aparece já à vista, não escondida à direita.
       document.querySelector(".menu [aria-current]")?.scrollIntoView({ inline: "nearest", block: "nearest" });
 
-      // Atalho "/" leva à busca do topo (como em muitos sites de documentação). Não atrapalha quem está
-      // digitando num campo, nem quem usa Ctrl/Cmd.
+      // Atalho "/" leva à busca do topo (como em muitos sites de documentação). Só vale com o foco "solto"
+      // na página (no body, ou no conteúdo depois do "Pular para o conteúdo"): num campo, botão, link ou
+      // controle a tecla é de quem está lá (WCAG 2.1.4). Nem com Ctrl/Cmd.
       const busca = document.getElementById("busca-topo");
       document.addEventListener("keydown", (e) => {
-        const alvo = e.target as HTMLElement;
+        const alvo = e.target;
         if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || !busca) return;
-        if (alvo.closest("input, textarea, select, [contenteditable]")) return;
+        if (alvo !== document.body && alvo !== document.documentElement && alvo !== document.getElementById("conteudo")) return;
         e.preventDefault();
         busca.focus();
       });
