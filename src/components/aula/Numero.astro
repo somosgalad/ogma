@@ -1,0 +1,20 @@
+---
+// Um número gigante que conta até o valor quando aparece na tela. No HTML o valor já vem escrito
+// (quem lê sem JavaScript, ou com leitor de tela, recebe o número certo); o script só faz a contagem.
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "numero" }>;
+  ctx: Contexto;
+}
+const { b, ctx } = Astro.props;
+// Até 40 riscos no fio de cima: eles acendem junto com a contagem.
+const riscos = Math.min(Math.max(b.valor, 0), 40);
+---
+<section class="numero" data-numero data-valor={b.valor}>
+  <div class="numero__fio" aria-hidden="true"><span>{Array.from({ length: riscos }, () => <i></i>)}</span></div>
+  <b class="t-gigante">{b.antes}<span class="contador">{b.valor.toLocaleString("pt-BR")}</span>{b.unidade && ` ${b.unidade}`}</b>
+  {/* espaço de propósito: sem ele a busca (Pagefind) junta o número e o texto ("0textos") */}{" "}
+  <p set:html={ctx.txt(b.texto)} />
+</section>

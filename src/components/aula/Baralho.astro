@@ -1,0 +1,88 @@
+---
+// Baralho: cartas que passam uma por vez (setas, teclado, arrastar). Modo "cena" = passo a passo numerado,
+// com a última carta em bronze mostrando o limite da fonte.
+// Sem JavaScript, as cartas aparecem todas, uma embaixo da outra, cada uma com o seu "Repare".
+// O script da aula empilha as cartas, mostra as setas e o fio de riscos que marca em qual carta se está.
+import { ogam } from "../../lib/ogam.ts";
+import { citaHtml } from "../../lib/vivas.ts";
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+import Pe from "./Pe.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "baralho" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+const cena = b.modo === "cena";
+// Nome curto da obra no pé da carta: "Guerra da Gália (livro VI)" → "Guerra da Gália".
+const obra = (fonte: string) =>
+  (ctx.fonte(fonte)?.titulo ?? "").replace(/\s*\(.*$/, "").replace(/,\s*livro.*$/i, "");
+// No modo cena, o "Repare" das cartas do meio se chama "Cena"; só a última volta a ser "Repare".
+const nomeDoRepare = (final?: boolean) => (cena && !final ? "Cena" : "Repare");
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  <div class:list={["baralho", { "baralho--cena": cena }]} data-baralho>
+    <ol class="baralho__mesa">
+      {b.cartas.map((c, i) => {
+        const p = c.peca ? ctx.peca(c.peca) : undefined;
+        return (
+          <li class="carta" data-final={c.final ? "" : undefined}>
+            <div class="carta__lado">
+              {p && <img class="carta__foto" src={p.imagem_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+              {cena ? (
+                <>
+                  <span class="carta__passo" aria-hidden="true">{c.final ? "!" : i + 1}</span>
+                  {c.cita && <span class="t-dado">{ctx.autor(c.cita.fonte)} · {c.cita.lugar}</span>}
+                </>
+              ) : (
+                <>
+                  <span class="t-ogam" aria-hidden="true">{ogam(c.nome)}</span>
+                  <div>
+                    {c.ano && <span class="t-dado">{c.ano}</span>}
+                    <h3 class="carta__nome">{c.nome}</h3>
+                  </div>
+                </>
+              )}
+            </div>
+            <div class="carta__corpo">
+              {cena && <h3 class="carta__nome">{c.nome}</h3>}
+              <p class="carta__diz" set:html={ctx.txt(c.diz)} />
+              {c.quem && <p class="carta__quem" set:html={ctx.txt(c.quem)} />}
+              {c.de !== undefined && (
+                <div class="regua" data-de={c.de} data-ate={c.ate ?? c.de} aria-hidden="true">
+                  <span class="regua__zero"></span><span class="regua__faixa"></span>
+                  <span class="regua__marco regua__marco--a">500 a.C.</span><span class="regua__marco regua__marco--b">0</span>
+                  <span class="regua__marco regua__marco--c">500</span><span class="regua__marco regua__marco--d">1000 d.C.</span>
+                </div>
+              )}
+              {c.cita && (
+                <div class="carta__pe">
+                  <span class="t-dado">{obra(c.cita.fonte)} · {c.cita.lugar}</span>
+                  <Fragment set:html={citaHtml(c.cita.fonte, c.cita.lugar, "Ler o trecho")} />
+                </div>
+              )}
+              {c.repare && (
+                <p class="carta__repare"><b>{nomeDoRepare(c.final)}</b> <span set:html={ctx.txt(c.repare)} /></p>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    {/* Peças da versão com JavaScript: aparecem só quando o script liga o baralho */}
+    <div class="baralho__repare" aria-live="polite" hidden></div>
+    <div class="baralho__controles" hidden>
+      <button class="baralho__seta" type="button" data-dir="-1" aria-label="Carta anterior">←</button>
+      <button class="baralho__seta" type="button" data-dir="1" aria-label="Próxima carta">→</button>
+      <div class="baralho__fio">
+        {b.cartas.map((_, i) => <button type="button" aria-label={`Carta ${i + 1}`}></button>)}
+      </div>
+      <span class="baralho__legenda t-dado"></span>
+    </div>
+  </div>
+  <Pe depois={b.depois} ctx={ctx} />
+</section>

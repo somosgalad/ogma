@@ -1,0 +1,47 @@
+---
+// Quiz ("Quem disse?"). Sem JavaScript: todas as perguntas aparecem, com as opções e a resposta guardada num
+// "Ver a resposta" que abre no clique (o <details> do HTML faz isso sozinho).
+// Com JavaScript: uma pergunta por vez; tocar numa opção marca certa ou errada e mostra o porquê; no fim, o placar.
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "quiz" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  <div class="quiz" data-quiz>
+    <ol class="quiz__lista">
+      {b.perguntas.map((q, i) => (
+        <li class="quiz__pergunta" data-certa={q.certa}>
+          <p class:list={["quiz__frase", { "sem-aspas": q.aspas === false }]}>{q.frase}</p>
+          <div class="quiz__opcoes">
+            {/* Botões desligados no HTML: só funcionam quando o script da aula liga o quiz */}
+            {q.opcoes.map((o) => <button type="button" disabled>{o}</button>)}
+          </div>
+          <details class="quiz__gabarito">
+            <summary>Ver a resposta</summary>
+            <p>É <b>{q.certa}</b>. <span class="quiz__porque" set:html={ctx.txt(q.porque)} /></p>
+          </details>
+          <p class="quiz__resposta" aria-live="polite" hidden></p>
+          <div class="quiz__pe" hidden>
+            <span class="t-dado">{i + 1} de {b.perguntas.length}</span>
+            <button type="button" class="botao botao--fio quiz__seguir" hidden>
+              {i < b.perguntas.length - 1 ? "Próxima" : "Ver resultado"} <span class="seta" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="quiz__fim" hidden>
+      <p class="quiz__frase sem-aspas" data-placar></p>
+      <p class="quiz__resposta" data-comentario></p>
+      <div><button type="button" class="botao botao--fio quiz__denovo">Jogar de novo</button></div>
+    </div>
+  </div>
+</section>

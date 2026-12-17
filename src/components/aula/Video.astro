@@ -1,0 +1,26 @@
+---
+// Vídeo do YouTube de canal grande, com fachada (só carrega o YouTube no toque). Ver FachadaVideo.astro.
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+import FachadaVideo from "./FachadaVideo.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "video" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  <div class="video">
+    <FachadaVideo id={b.id} rotulo={`Tocar o vídeo ${b.titulo}, do canal ${b.canal}`} />
+    <div class="video__info">
+      <b>{b.titulo}</b>
+      <span class="t-dado">{b.canal} · {b.inscritos} de inscritos · {b.duracao} · {b.idioma ?? "em inglês, com legenda"}</span>
+      {b.nota && <p set:html={ctx.txt(b.nota)} />}
+    </div>
+  </div>
+  <p class="aviso t-dado">O vídeo só carrega do YouTube quando você toca nele. Os direitos são do canal; o Ogma só mostra.</p>
+</section>

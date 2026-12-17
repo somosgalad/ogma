@@ -1,0 +1,54 @@
+---
+// Galeria de peças reais. Sem JavaScript: uma lista de fotos, cada uma com a ficha (data, material, acervo).
+// Com JavaScript: a lista some e entra uma tira de miniaturas embaixo e a peça escolhida grande no "palco", com a ficha por cima.
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+import Pe from "./Pe.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "galeria" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+// Só peças que existem (as travas já garantem; o filtro é uma segunda rede).
+const pecas = b.pecas.flatMap((id) => {
+  const p = ctx.peca(id);
+  return p ? [{ id, ...p }] : [];
+});
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  <div class="galeria" data-galeria>
+    <div class="galeria__palco mira" hidden>
+      <span class="mira__canto" aria-hidden="true"></span>
+      <img alt="" decoding="async" referrerpolicy="no-referrer" />
+      <div class="galeria__ficha" aria-live="polite"></div>
+    </div>
+    {/* Tira de miniaturas da versão com JavaScript (as imagens só carregam quando a tira aparece) */}
+    <div class="galeria__tira" hidden>
+      {pecas.map((p) => (
+        <button class="lamina" type="button" data-peca={p.id} aria-label={p.titulo} aria-pressed="false">
+          <img src={p.imagem_url} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        </button>
+      ))}
+    </div>
+    <ul class="galeria__lista">
+      {pecas.map((p) => (
+        <li data-ficha={p.id}>
+          <figure>
+            <div class="lamina"><img src={p.imagem_url} alt={p.titulo} loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+            <figcaption class="galeria__dados">
+              <b>{p.titulo}</b>
+              {[p.datacao, p.material, p.acervo].filter(Boolean).map((x) => <span class="t-dado">{x}</span>)}
+              {p.reconstrucao_moderna && <span class="t-dado galeria__reconstrucao">reconstrução moderna</span>}
+              <a class="t-dado" href={`/pecas/${p.id}`}>Ficha da peça</a>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <Pe depois={b.depois} ctx={ctx} />
+</section>

@@ -1,46 +1,156 @@
 ---
-// Página de uma cultura: as aulas em ordem. O resumo da cultura (cultura.yaml) só aparece quando tiver
-// texto definitivo com fonte; enquanto for provisório, a página mostra só as aulas.
-import { getCollection } from "astro:content";
+// Página de uma cultura (/celtas, /egipcios): a capa, o seletor de culturas, o curso no "fio" (cada módulo um
+// trecho, cada aula um risco, com dica ao passar o mouse), os módulos com as aulas e a vitrine de peças.
+// Tudo sai do curso.json da cultura e das aulas vivas, no build (protótipo: prototipos/identidade/plataforma.html).
+// Não há conta nem progresso guardado: a página não finge que você "parou" numa aula.
+import { getCollection, getEntry } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { slugAula } from "../../lib/cerebro.ts";
+import { ogam } from "../../lib/ogam.ts";
+import { contarCitacoes, filaDoCurso, tamanhoDoTitulo } from "../../lib/vivas.ts";
+import "../../styles/cultura.css";
 
 export async function getStaticPaths() {
-  const culturas = await getCollection("culturas");
-  return culturas.map((c) => ({ params: { cultura: c.data.id }, props: { cultura: c.data } }));
+  const cursos = await getCollection("cursos");
+  return cursos.map((c) => ({ params: { cultura: c.id } }));
 }
 
-const { cultura } = Astro.props;
-const aulas = (await getCollection("aulas", (a) => a.data.cultura === cultura.id)).sort(
-  (a, b) => a.data.ordem - b.data.ordem,
-);
+const { cultura } = Astro.params;
+const curso = (await getEntry("cursos", cultura))?.data;
+if (!curso) throw new Error(`Curso não encontrado: ${cultura}`);
+const [ficha] = (await getCollection("culturas", (c) => c.data.id === cultura)).map((c) => c.data);
 // Texto marcado como provisório no próprio arquivo ("a definir", "em preparação") não vai para o site.
-const provisorio = /a definir|em preparação/i.test(cultura.resumo);
+const resumo = ficha && !/a definir|em preparação/i.test(ficha.resumo) ? ficha.resumo : null;
+
+const todosCursos = (await getCollection("cursos")).sort((a, b) => a.data.numero.localeCompare(b.data.numero));
+const vivas = new Map(
+  (await getCollection("vivas", (v) => v.id.startsWith(`${cultura}/`))).map((v) => [v.data.id, v.data]),
+);
+const imagens = new Map((await getCollection("imagens")).map((i) => [i.data.id, i.data]));
+
+// Cada aula do curso com o que a página mostra. Aula listada que ainda não tem arquivo aparece "Em preparo".
+const aulas = filaDoCurso(curso).map((a) => {
+  const v = vivas.get(a.id);
+  return {
+    ...a,
+    titulo: v?.titulo ?? a.titulo,
+    resumo: v?.resumo ?? null,
+    minutos: v?.minutos ?? 0,
+    citas: v ? contarCitacoes(v) : 0,
+    foto: v ? imagens.get(v.peca_capa)?.imagem_url : undefined,
+    href: v ? `/${cultura}/${slugAula(a.id)}` : null,
+  };
+});
+const primeira = aulas.find((a) => a.href);
+const minutos = aulas.reduce((s, a) => s + a.minutos, 0);
+const destaque = imagens.get(curso.destaque);
+const acervoCurto = (acervo?: string) => (acervo ?? "").split(/[·,]/)[0];
+const vitrine = curso.pecas.flatMap((id) => {
+  const p = imagens.get(id);
+  return p ? [{ id, ...p }] : [];
+});
 ---
-<Base titulo={cultura.nome} descricao={`Aulas sobre os ${cultura.nome.toLowerCase()}, com fonte em cada parágrafo.`}>
-  <div class="pagina">
-    <header class="cabeca">
-      <h1>{cultura.nome}</h1>
-      {provisorio ? (
-        <p class="resumo">{aulas.length} aulas para começar. Cada parágrafo aponta a fonte de onde veio.</p>
-      ) : (
-        <p class="resumo">{cultura.resumo}</p>
+<Base titulo={curso.cultura} descricao={curso.chamada}>
+  <div class="tela">
+    <section class="cultura">
+      <div class="cultura__grade" aria-hidden="true"></div>
+      <div>
+        <nav class="culturas" aria-label="Culturas">
+          {todosCursos.map((c) => (
+            <a href={`/${c.id}`} aria-current={c.id === cultura ? "page" : undefined}>{c.data.cultura}</a>
+          ))}
+        </nav>
+        <span class="t-rotulo">Cultura {curso.numero} · {curso.regiao} · {curso.modulos.length} módulos · {aulas.length} aulas</span>
+        <h1 class={`t-gigante decifra titulo--${tamanhoDoTitulo(curso.cultura)}`} data-texto={curso.cultura}>{curso.cultura}</h1>
+        <p class="chamada">{curso.chamada}</p>
+        {resumo && <p class="chamada">{resumo}</p>}
+        {primeira?.href && (
+          <div class="acoes">
+            <a class="botao botao--destaque" href={primeira.href}>Começar do início <span class="seta" aria-hidden="true">→</span></a>
+          </div>
+        )}
+      </div>
+      {destaque && (
+        <figure class="destaque">
+          <div class="lamina viva mira">
+            <span class="mira__canto" aria-hidden="true"></span>
+            <span class="selo" aria-hidden="true">Peça em destaque</span>
+            <img src={destaque.imagem_url} alt={destaque.titulo} decoding="async" referrerpolicy="no-referrer" />
+            <span class="lamina__varre" aria-hidden="true"></span>
+          </div>
+          <figcaption class="destaque__info">
+            <a href={`/pecas/${curso.destaque}`}><b>{destaque.titulo}</b></a>
+            <span class="t-dado">{acervoCurto(destaque.acervo)}</span>
+          </figcaption>
+        </figure>
       )}
-    </header>
-    <ol class="indice">
-      {aulas.map((a) => (
-        <li>
-          <a href={`/${cultura.id}/${slugAula(a.id)}`}>
-            <span class="num">{a.data.ordem}</span>
-            <span class="nome">{a.data.titulo}</span>
-            <span class="sobre">{a.data.resumo}</span>
-          </a>
-        </li>
+    </section>
+
+    <section class="trilha" aria-label="O curso no fio: módulos e aulas">
+      <div class="trilha__linha">
+        {curso.modulos.map((m) => (
+          <div class="trecho">
+            <span class="trecho__nome t-rotulo"><b>{m.n}</b> {m.titulo}</span>
+            <div class="trecho__riscos">
+              {aulas.filter((a) => a.modulo === m).map((a) => {
+                const rotulo = `Módulo ${m.n} · Aula ${String(a.n).padStart(2, "0")}`;
+                const meta = a.href ? `${a.citas} citações · ${a.minutos} min` : "";
+                return a.href ? (
+                  <a class="risco" href={a.href} aria-label={`Aula ${a.n}: ${a.titulo}`} data-rotulo={rotulo} data-titulo={a.titulo} data-resumo={a.resumo ?? "Em preparo."} data-meta={meta}><i></i></a>
+                ) : (
+                  <span class="risco" aria-disabled="true" role="img" aria-label={`Aula ${a.n}: ${a.titulo} (em preparo)`} data-rotulo={rotulo} data-titulo={a.titulo} data-resumo="Em preparo." data-meta=""><i></i></span>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="dica" id="dica" role="tooltip" hidden></div>
+    </section>
+
+    <div class="secao-cabeca"><h2 class="t-titulo">Módulos</h2><span class="t-dado">{aulas.length} aulas · {minutos} min no total</span></div>
+    <div class="modulos">
+      {curso.modulos.map((m) => (
+        <section class="modulo" aria-labelledby={`modulo-${m.n}`}>
+          <div class="modulo__cabeca">
+            <span class="modulo__n t-gigante" aria-hidden="true">{m.n}</span>
+            <div><h3 class="t-titulo" id={`modulo-${m.n}`}>{m.titulo}</h3><p>{m.descricao}</p></div>
+          </div>
+          <ol class="aulas">
+            {aulas.filter((a) => a.modulo === m).map((a) => {
+              const conteudo = (
+                <>
+                  <span class="aula__n">{String(a.n).padStart(2, "0")}</span>
+                  <div><span class="aula__nome">{a.titulo}</span><span class="aula__codigo" aria-hidden="true">{ogam(a.titulo)}</span></div>
+                  <p class="aula__resumo">{a.resumo ?? "Em preparo."}</p>
+                  <div class="aula__meta">{a.href && <span class="t-dado">{a.citas} citações · {a.minutos} min</span>}</div>
+                  {a.foto && <div class="aula__foto lamina viva" aria-hidden="true"><img src={a.foto} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>}
+                </>
+              );
+              return <li>{a.href ? <a class="aula" href={a.href}>{conteudo}</a> : <div class="aula" aria-disabled="true">{conteudo}</div>}</li>;
+            })}
+          </ol>
+        </section>
       ))}
-    </ol>
-    <p class="nota depois">
-      As fontes de todas as aulas estão na <a href="/biblioteca">biblioteca</a>, e as imagens das peças, em
-      <a href="/pecas">Peças</a>.
-    </p>
+    </div>
+
+    {vitrine.length > 0 && (
+      <>
+        <div class="secao-cabeca"><h2 class="t-titulo">Peças</h2><a class="t-rotulo" href="/pecas">Ver as {imagens.size} <span aria-hidden="true">→</span></a></div>
+        <div class="pecas">
+          {vitrine.map((p) => (
+            <a href={`/pecas/${p.id}`} class="lamina">
+              <img src={p.imagem_url} alt={p.titulo} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              <span class="lamina__varre" aria-hidden="true"></span>
+              <span class="peca__legenda"><b>{p.titulo}</b><span class="t-dado">{acervoCurto(p.acervo)}</span></span>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
   </div>
 </Base>
+
+<script>
+  import "../../scripts/cultura.ts";
+</script>

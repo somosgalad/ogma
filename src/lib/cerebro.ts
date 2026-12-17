@@ -99,15 +99,9 @@ export function trechosDa(fonte: string): Trecho[] {
   });
 }
 
-export interface CitacaoNumerada {
-  n: number;
-  fonte: string;
-  local: string | null;
-}
-
-// Troca cada [[fonte:id, local]] da aula por um número clicável. A mesma fonte no mesmo local ganha
-// o mesmo número em toda a aula. Sem JavaScript o número é um link comum para o trecho na biblioteca;
-// com JavaScript ele abre o painel ao lado (src/scripts/citacoes.ts).
+// Texto corrido de uma aula antiga (Markdown) dentro da aula viva. Cada [[fonte:id, local]] vira o que a
+// função "desenhar" devolver (na aula viva, o mesmo link de citação dos blocos, que abre a gaveta).
+// Os títulos "##" descem para <h3>, porque ali eles ficam abaixo do <h2> do fim da aula.
 // O texto do cérebro não pode trazer a marca interna (CITA7FIM) escrita à mão, nem citação malformada.
 function semMarcaManual(texto: string): void {
   if (/CITA\d+FIM/.test(texto)) throw new Error(`texto com a marca interna CITA…FIM: ${texto.slice(0, 80)}`);
@@ -124,26 +118,18 @@ function semMarcaEmTag(html: string, texto: string): string {
   return html;
 }
 
-export function aulaEmHtml(markdown: string): { html: string; citacoes: CitacaoNumerada[] } {
+export function textoCorridoEmHtml(markdown: string, desenhar: (c: Citacao) => string): string {
   semMarcaManual(markdown);
-  const numeros = new Map<string, CitacaoNumerada>();
-  // 1º passo: cada citação vira uma marca neutra (CITA7FIM), que o Markdown não mexe. O espaço antes dela sai,
-  // para o número ficar colado na palavra, como nota de rodapé.
-  const marcado = markdown.replace(/[ \t]*\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
-    const { fonte, local } = marcarCitacao(bruto);
-    const chave = `${fonte}|${local ?? ""}`;
-    if (!numeros.has(chave)) numeros.set(chave, { n: numeros.size + 1, fonte, local });
-    return `CITA${(numeros.get(chave) as CitacaoNumerada).n}FIM`;
+  const citacoes: Citacao[] = [];
+  // 1º passo: cada citação vira uma marca neutra (CITA7FIM), que o Markdown não mexe.
+  const marcado = markdown.replace(/\[\[\s*fonte:[^\]]*\]\]/g, (bruto) => {
+    citacoes.push(marcarCitacao(bruto));
+    return `CITA${citacoes.length - 1}FIM`;
   });
   // 2º passo: o Markdown vira HTML (com o HTML cru já desarmado) e só então as marcas viram os links.
-  const porNumero = new Map([...numeros.values()].map((c) => [c.n, c]));
-  const html = semMarcaEmTag(marked.parse(marcado, { async: false }), markdown).replace(/CITA(\d+)FIM/g, (_, n) => {
-    const { fonte, local } = porNumero.get(Number(n)) as CitacaoNumerada;
-    const href = `/biblioteca/${fonte}${local ? `#${ancora(local)}` : ""}`;
-    const chave = `${fonte}|${local ?? ""}`;
-    return `<a class="cita" href="${escapar(href)}" data-cita="${escapar(chave)}" aria-label="Fonte ${n}">${n}</a>`;
-  });
-  return { html, citacoes: [...numeros.values()] };
+  return semMarcaEmTag(marked.parse(marcado, { async: false }), markdown)
+    .replace(/<(\/?)h2>/g, "<$1h3>")
+    .replace(/CITA(\d+)FIM/g, (_, i) => desenhar(citacoes[Number(i)]));
 }
 
 // Definição do glossário: a citação aparece por extenso entre parênteses, "(Autor, local)", com link para o

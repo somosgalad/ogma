@@ -1,0 +1,19 @@
+---
+// Texto curto (no máximo 2 parágrafos: texto corrido longo fica na aula em Markdown).
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+import Pe from "./Pe.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "texto" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  {b.paragrafos.map((p) => <p class="paragrafo" set:html={ctx.txt(p)} />)}
+  <Pe depois={b.depois} ctx={ctx} />
+</section>

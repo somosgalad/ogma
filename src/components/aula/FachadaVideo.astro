@@ -1,0 +1,15 @@
+---
+// Fachada do vídeo: só a capa (miniatura do i.ytimg.com) e um botão de tocar. O YouTube de verdade
+// (youtube-nocookie, num iframe) só carrega quando a pessoa toca: sem cookie antes disso e a página fica leve.
+// Sem JavaScript, a capa é um link comum para o vídeo no YouTube.
+interface Props {
+  id: string; // já conferido pelo esquema: 11 caracteres [A-Za-z0-9_-]
+  rotulo: string; // o que o leitor de tela diz: "Tocar o vídeo X, do canal Y"
+}
+const { id, rotulo } = Astro.props;
+---
+<a class="video__capa" href={`https://www.youtube.com/watch?v=${id}`} data-video={id} aria-label={rotulo}>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+  <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></span>
+  <span class="mira__canto" aria-hidden="true"></span>
+</a>

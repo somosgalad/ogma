@@ -1,0 +1,58 @@
+---
+// Fim da aula: o fio de todas as aulas do curso (lidas antes, esta em bronze), a próxima aula, o vídeo para
+// aprofundar e a aula antiga em texto corrido, para quem prefere ler direto com todas as citações.
+import { slugAula } from "../../lib/cerebro.ts";
+import type { Video } from "../../lib/esquema-vivas.ts";
+import type { AulaNoCurso } from "../../lib/vivas.ts";
+import FachadaVideo from "./FachadaVideo.astro";
+
+interface Props {
+  cultura: { id: string; nome: string }; // nome como "Os celtas"
+  fila: AulaNoCurso[];
+  pos: number; // índice desta aula na fila
+  prontas: Set<string>; // ids das aulas que já existem (as outras ainda não têm página)
+  aprofundar?: Video;
+  corrido: string | null; // HTML do texto corrido, já com as citações
+}
+const { cultura, fila, pos, prontas, aprofundar, corrido } = Astro.props;
+// A próxima aula que já existe (uma aula do curso ainda sem arquivo é pulada).
+const proxima = fila.slice(pos + 1).find((a) => prontas.has(a.id));
+---
+<section class="fim" aria-labelledby="fim-titulo" data-pagefind-ignore>
+  <h2 class="t-rotulo" id="fim-titulo">Aula concluída</h2>
+  <div class="fim__fio" aria-hidden="true">
+    {fila.map((_, i) => <i class:list={[{ agora: i === pos, lida: i < pos }]}></i>)}
+  </div>
+  {proxima ? (
+    <a class="fim__proxima" href={`/${cultura.id}/${slugAula(proxima.id)}`}>
+      <span class="t-dado">Próxima · Módulo {proxima.modulo.n} · {proxima.modulo.titulo}</span>
+      <b class="t-titulo">{proxima.titulo}</b>
+      <span class="botao botao--destaque" aria-hidden="true">Continuar <span class="seta">→</span></span>
+    </a>
+  ) : (
+    <a class="fim__proxima" href={`/${cultura.id}`}>
+      <span class="t-dado">Você chegou ao fim de {cultura.nome}</span>
+      <b class="t-titulo">Voltar ao início</b>
+      <span class="botao botao--destaque" aria-hidden="true">Início <span class="seta">→</span></span>
+    </a>
+  )}
+  {aprofundar && (
+    <details class="fim__aprofundar">
+      <summary>Para aprofundar: {aprofundar.titulo} ({aprofundar.duracao})</summary>
+      <div class="video video--pequeno">
+        <FachadaVideo id={aprofundar.id} rotulo={`Tocar ${aprofundar.titulo}`} />
+        <div class="video__info">
+          <b>{aprofundar.titulo}</b>
+          <span class="t-dado">{aprofundar.canal} · {aprofundar.inscritos} de inscritos · {aprofundar.duracao} · {aprofundar.idioma ?? "em inglês"}</span>
+        </div>
+      </div>
+    </details>
+  )}
+</section>
+{corrido && (
+  /* O texto corrido é conteúdo da aula: fica fora do data-pagefind-ignore para a busca achar as frases dele */
+  <details class="fim__aprofundar fim__corrido" id="corrido">
+    <summary>Ler a aula em texto corrido, com todas as citações</summary>
+    <div class="texto-corrido" set:html={corrido} />
+  </details>
+)}

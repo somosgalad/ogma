@@ -1,0 +1,38 @@
+---
+// Abas: 2 a 4 opções lado a lado (ex.: bardos, vates, druidas). Sem JavaScript, cada aba é uma seção com
+// título, uma embaixo da outra. Com JavaScript, viram botões (role="tab") e só a escolhida aparece.
+import { ogam } from "../../lib/ogam.ts";
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Cabeca from "./Cabeca.astro";
+import Pe from "./Pe.astro";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "abas" }>;
+  numero: number;
+  id: string; // prefixo único na página, para ligar cada botão ao seu painel (aria-controls)
+  ctx: Contexto;
+}
+const { b, numero, id, ctx } = Astro.props;
+const inicial = Math.min(b.inicial ?? 0, b.abas.length - 1);
+---
+<section class="bloco">
+  <Cabeca b={b} numero={numero} ctx={ctx} />
+  <div class="abas" data-abas data-inicial={inicial}>
+    <div class="classes" role="tablist" data-n={b.abas.length} hidden>
+      {b.abas.map((a, i) => (
+        <button role="tab" type="button" id={`${id}-aba-${i}`} aria-controls={`${id}-painel-${i}`} aria-selected={String(i === inicial)}>
+          <span class="t-ogam" aria-hidden="true">{ogam(a.nome)}</span><b>{a.nome}</b>
+        </button>
+      ))}
+    </div>
+    {b.abas.map((a, i) => (
+      <section class="classe-painel" id={`${id}-painel-${i}`} aria-labelledby={`${id}-aba-${i}`}>
+        <h3 class="classe-painel__nome">{a.nome}</h3>
+        <p set:html={ctx.txt(a.texto)} />
+        {a.extra ? <p class="classe-painel__extra" set:html={ctx.txt(a.extra)} /> : <span></span>}
+      </section>
+    ))}
+  </div>
+  <Pe depois={b.depois} ctx={ctx} />
+</section>

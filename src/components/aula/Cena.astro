@@ -1,0 +1,23 @@
+---
+// Cena: momento imersivo escuro, com uma luz de tocha lenta ao fundo (no máximo uma por aula).
+import type { Contexto } from "../../lib/contexto.ts";
+import { tamanhoDoTitulo } from "../../lib/vivas.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+
+interface Props {
+  b: Extract<Bloco, { tipo: "cena" }>;
+  numero: number;
+  ctx: Contexto;
+}
+const { b, numero, ctx } = Astro.props;
+---
+<section class="mona">
+  <div class="mona__luz" aria-hidden="true"></div>
+  <div class="mona__texto">
+    {b.rotulo && <span class="t-rotulo">{String(numero).padStart(2, "0")} · {b.rotulo}</span>}
+    <h2 class={`t-gigante decifra titulo--${tamanhoDoTitulo(b.titulo)}`} data-texto={b.titulo}>{b.titulo}</h2>
+    {b.citacao && <blockquote>“{b.citacao}”</blockquote>}
+    {(b.paragrafos ?? []).map((p) => <p set:html={ctx.txt(p)} />)}
+    {b.nota && <p class="mona__nota">{b.nota}</p>}
+  </div>
+</section>

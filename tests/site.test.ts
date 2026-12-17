@@ -3,13 +3,16 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   ancora,
-  aulaEmHtml,
   autorCurto,
   definicaoEmHtml,
   obraLadoALado,
   slugAula,
+  textoCorridoEmHtml,
   trechosDa,
 } from "../src/lib/cerebro.ts";
+
+// Desenho simples de citação, só para os testes do texto corrido.
+const marca = (c: { fonte: string; local: string | null }) => `<a class="cita">${c.fonte}|${c.local}</a>`;
 
 test("endereço da aula tira o número de ordem", () => {
   assert.equal(slugAula("celtas/aulas/02-druidas"), "druidas");
@@ -23,18 +26,10 @@ test("âncora do local vira texto simples, sem ponto nem acento", () => {
   );
 });
 
-test("mesma fonte no mesmo local ganha o mesmo número em toda a aula", () => {
-  const md = "Um [[fonte:cesar, VI.13]].\n\nDois [[fonte:cesar, VI.14]] [[fonte:cesar, VI.13]].";
-  const { html, citacoes } = aulaEmHtml(md);
-  assert.deepEqual(
-    citacoes.map((c) => [c.n, c.local]),
-    [
-      [1, "VI.13"],
-      [2, "VI.14"],
-    ],
-  );
-  // O número é um link para o trecho na biblioteca, e duas citações seguidas ficam coladas.
-  assert.match(html, /href="\/biblioteca\/cesar#vi-14"[^>]*>2<\/a><a class="cita"[^>]*>1<\/a>/);
+test("texto corrido: citação vira o link desenhado e o título ## desce para h3", () => {
+  const html = textoCorridoEmHtml("## Quem fala\n\nUm [[fonte:cesar, VI.13]].", marca);
+  assert.match(html, /<h3>Quem fala<\/h3>/);
+  assert.match(html, /Um <a class="cita">cesar\|VI\.13<\/a>\./);
   assert.doesNotMatch(html, /\[\[/);
 });
 
@@ -46,8 +41,9 @@ test("trechos do fichamento trazem a certeza à parte e sem a linha no texto", (
 });
 
 test("HTML cru e link javascript: do Markdown não viram código na página", () => {
-  const { html } = aulaEmHtml(
+  const html = textoCorridoEmHtml(
     'Texto <img src=x onerror=alert(1)> e [clique](javascript:alert(2)) [[fonte:cesar, VI" onmouseover="x]].',
+    (c) => `<a data-cita="${c.local?.replace(/"/g, "&quot;")}">`,
   );
   assert.doesNotMatch(html, /<img/);
   assert.doesNotMatch(html, /javascript:/);
@@ -93,6 +89,6 @@ test("citações vizinhas do glossário dividem um parêntese; autor curto", () 
 
 test("citação dentro de link ou citação malformada param o build com mensagem clara", () => {
   assert.throws(() => definicaoEmHtml('[c](https://a.b "[[fonte:x, 1]]")', () => "X"), /dentro de link/);
-  assert.throws(() => aulaEmHtml("Texto [[fonte: ]]."), /malformada/);
-  assert.throws(() => aulaEmHtml("Texto CITA9FIM."), /marca interna/);
+  assert.throws(() => textoCorridoEmHtml("Texto [[fonte: ]].", marca), /malformada/);
+  assert.throws(() => textoCorridoEmHtml("Texto CITA9FIM.", marca), /marca interna/);
 });

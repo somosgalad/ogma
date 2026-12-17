@@ -1,0 +1,40 @@
+---
+// Escolhe o componente de cada tipo de bloco (o "tipo" do JSON). A abertura não passa por aqui: ela abre a
+// página antes do corpo da aula (ver src/pages/[cultura]/[aula].astro).
+import type { Contexto } from "../../lib/contexto.ts";
+import type { Bloco } from "../../lib/esquema-vivas.ts";
+import Abas from "./Abas.astro";
+import Baralho from "./Baralho.astro";
+import Cena from "./Cena.astro";
+import Curiosidade from "./Curiosidade.astro";
+import Galeria from "./Galeria.astro";
+import Numero from "./Numero.astro";
+import Quiz from "./Quiz.astro";
+import Repare from "./Repare.astro";
+import Tempo from "./Tempo.astro";
+import Termos from "./Termos.astro";
+import Texto from "./Texto.astro";
+import Video from "./Video.astro";
+import Vira from "./Vira.astro";
+
+interface Props {
+  b: Bloco;
+  numero: number; // número do rótulo ("03 · ...")
+  id: string; // id único do bloco na página
+  ctx: Contexto;
+}
+const { b, numero, id, ctx } = Astro.props;
+---
+{b.tipo === "texto" && <Texto b={b} numero={numero} ctx={ctx} />}
+{b.tipo === "baralho" && <Baralho b={b} numero={numero} ctx={ctx} />}
+{b.tipo === "abas" && <Abas b={b} numero={numero} id={id} ctx={ctx} />}
+{b.tipo === "numero" && <Numero b={b} ctx={ctx} />}
+{b.tipo === "repare" && <Repare b={b} ctx={ctx} />}
+{b.tipo === "curiosidade" && <Curiosidade b={b} ctx={ctx} />}
+{b.tipo === "video" && <Video b={b} numero={numero} ctx={ctx} />}
+{b.tipo === "quiz" && <Quiz b={b} numero={numero} ctx={ctx} />}
+{b.tipo === "galeria" && <Galeria b={b} numero={numero} ctx={ctx} />}
+{b.tipo === "tempo" && <Tempo b={b} numero={numero} ctx={ctx} />}
+{b.tipo === "termos" && <Termos b={b} numero={numero} ctx={ctx} />}
+{b.tipo === "cena" && <Cena b={b} numero={numero} ctx={ctx} />}
+{b.tipo === "vira" && <Vira b={b} numero={numero} ctx={ctx} />}
